@@ -40,9 +40,10 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeJsonLd} />
-      <SiteHeader>
+      <SiteHeader />
+      <div className="hero-band">
         <Hero />
-      </SiteHeader>
+      </div>
       <main id="main-content">
         <StatsBand />
         <Overview />

@@ -1,11 +1,49 @@
-import type { ReactNode } from 'react'
+'use client'
+
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { LogoMark } from '@/components/logo-mark'
 import { APPLY_HREF, SITE_NAME } from '@/lib/site'
 
-export function SiteHeader({ children, current }: { children?: ReactNode; current?: 'faq' }) {
+export function SiteHeader({ current }: { current?: 'faq' }) {
+  const [hidden, setHidden] = useState(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let lastY = window.scrollY
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      const delta = y - lastY
+      if (Math.abs(delta) < 6) return
+
+      if (y < 96) {
+        setHidden(false)
+      } else if (delta > 0) {
+        setHidden(true)
+      } else {
+        setHidden(false)
+      }
+      lastY = y
+    }
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
-    <header id="top">
+    <header id="top" className={hidden ? 'is-hidden' : undefined} onFocus={() => setHidden(false)}>
       <div className="navline">
         <nav aria-label="Primary">
           <Link className="logo" href="/">
@@ -22,7 +60,6 @@ export function SiteHeader({ children, current }: { children?: ReactNode; curren
           </a>
         </nav>
       </div>
-      {children}
     </header>
   )
 }
