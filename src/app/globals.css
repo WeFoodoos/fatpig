@@ -90,6 +90,14 @@ nav{height:clamp(64px,11svh,90px)}
 .pitch-art{max-width:340px}
 .faq-art{max-width:315px}
 .support-intro .section-art{max-width:330px}
+@media(min-width:761px){
+.row.row-flip{grid-template-columns:1fr 42%}
+.row-flip>.row-intro{order:2;align-items:flex-end;padding-right:0;padding-left:clamp(24px,4vw,56px);text-align:right}
+.row-flip>:not(.row-intro){order:1}
+}
+@media(min-width:761px) and (max-width:960px){
+.row-flip>.row-intro{padding-left:32px}
+}
 @media(max-width:960px){
 .row-intro{padding-right:32px}
 }
