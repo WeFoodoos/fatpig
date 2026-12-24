@@ -22,7 +22,7 @@ export function SupportSection() {
             alt="Fatpig mascot in overalls holding a checklist and wrench while standing on a cloud"
             width={667}
             height={820}
-            sizes="(max-width: 760px) 300px, 330px"
+            sizes="(max-width: 760px) 46vw, 330px"
           />
         </div>
       </div>

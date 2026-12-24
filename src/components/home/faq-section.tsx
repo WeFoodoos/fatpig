@@ -13,7 +13,7 @@ export function FaqSection() {
             alt="Fatpig mascot sitting on a cloud with a magnifying glass and question bubbles"
             width={769}
             height={820}
-            sizes="(max-width: 760px) 300px, 315px"
+            sizes="(max-width: 760px) 46vw, 315px"
           />
         </div>
       </div>

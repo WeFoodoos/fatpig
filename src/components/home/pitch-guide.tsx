@@ -16,7 +16,7 @@ export function PitchGuide() {
             alt="Fatpig mascot pointing at a flipchart with a bar chart and lightbulb while standing on a cloud"
             width={773}
             height={760}
-            sizes="(max-width: 760px) 300px, 340px"
+            sizes="(max-width: 760px) 46vw, 340px"
           />
         </div>
       </div>
