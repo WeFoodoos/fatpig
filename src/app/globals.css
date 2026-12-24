@@ -51,10 +51,14 @@ nav{height:clamp(64px,11svh,90px)}
 .end-art{justify-self:start;max-width:460px}
 }
 @media(max-width:760px){
-.end section{gap:32px;padding:52px 0}
-.end h2{max-width:none}
-.end-cta{justify-content:center;width:100%;padding:17px 24px}
-.end-art{width:100%;max-width:420px;justify-self:center}
+.end section{gap:28px;padding:52px 0}
+.end-copy{text-align:center}
+.end-kicker{justify-content:center;font-size:12px;letter-spacing:.12em}
+.end h2{max-width:none;margin-top:14px;font-size:clamp(32px,10.5vw,40px);line-height:1.02}
+.end-lead{margin:16px auto 0;max-width:34ch;font-size:clamp(16px,4.6vw,18px);line-height:1.6}
+.end-cta{justify-content:center;width:100%;padding:16px 24px;margin-top:24px}
+.end-legal{margin:14px auto 0;max-width:32ch;font-size:13px;line-height:1.55}
+.end-art{width:100%;max-width:min(72vw,280px);justify-self:center}
 }
 @media(min-width:761px){
 .hero{padding:clamp(60px,9svh,112px) 0 clamp(68px,10svh,124px);align-items:center;min-height:min(720px,calc(100svh - 92px))}
@@ -123,9 +127,34 @@ nav{height:clamp(64px,11svh,90px)}
 .row-intro{padding-right:32px}
 }
 @media(max-width:760px){
-.row-intro{padding-right:0;margin-bottom:34px}
-.row-intro h2{margin-bottom:22px}
-.section-art,.support-intro .section-art,.pitch-art,.faq-art{max-width:clamp(170px,46vw,230px)}.section-art{margin-left:auto;margin-right:0}
+.row-intro,.support-intro{align-items:center;padding-right:0;text-align:center}
+.row-intro{margin-bottom:28px}
+.row-intro h2,#support h2{max-width:none;margin-bottom:16px;font-size:clamp(32px,10.5vw,40px);line-height:1.02}
+#support .support-lead{max-width:32ch;margin:14px auto 0;font-size:clamp(16px,4.6vw,18px);line-height:1.55}
+.support-kicker{margin-bottom:14px;font-size:11px;letter-spacing:.12em}
+.section-art,.support-intro .section-art,.pitch-art,.faq-art{max-width:clamp(170px,46vw,230px);margin-left:auto;margin-right:auto}
 .row-intro .section-art{margin-top:0}
-.support-intro .section-art{margin-top:24px}
+.support-intro .section-art{margin-top:20px}
+article h3{font-size:clamp(20px,6vw,24px);line-height:1.25}
+.faq-question{font-size:clamp(20px,6.4vw,24px)}
+nav{gap:10px;padding:18px 0}
+.logo{flex:none;white-space:nowrap;font-size:clamp(17px,5.8vw,20px);letter-spacing:-1.1px;gap:7px}
+.logo svg{width:clamp(24px,8vw,30px)}
+nav .cta{flex:none;white-space:nowrap;padding:9px clamp(12px,4.4vw,18px);font-size:clamp(14px,4.5vw,16px)}
+.overview h2{font-size:clamp(30px,9.5vw,50px);line-height:1.04}
+.overview h3{font-size:clamp(19px,5.8vw,24px);line-height:1.25}
+.eligibility-card{padding:24px;border-radius:24px;gap:24px}
+.eligibility-card p{font-size:clamp(15px,4.6vw,17px);line-height:1.58}
+.overview-kicker{margin-bottom:14px;padding:7px 12px;font-size:11px;letter-spacing:.12em}
+.process h2{margin-bottom:22px}
+.overview li p{font-size:clamp(15px,4.4vw,16px);line-height:1.55}
+.guide-link{display:flex;align-self:stretch;width:100%;justify-content:space-between;gap:6px;margin-top:0;padding:12px clamp(10px,4vw,16px);font-size:clamp(13px,4.8vw,16px);line-height:1.25;white-space:nowrap}
+.guide-link svg{flex:none;width:clamp(15px,5.2vw,17px);height:clamp(15px,5.2vw,17px)}
+footer{flex-wrap:wrap;gap:12px 20px;padding:24px 0 28px}
+footer>a:not(.logo){font-size:15px;line-height:1.4}
+}
+@media(max-width:560px){
+footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:12px}
+footer .logo{grid-column:1/-1;justify-self:start;margin:0 0 4px}
+footer>a:not(.logo){justify-self:start}
 }
