@@ -1,0 +1,87 @@
+export const stats = [
+  { value: '10+', label: 'Startups funded' },
+  { value: '300+', label: 'Applications received' },
+  { value: '20+', label: 'Sectors' },
+]
+
+export const processSteps = [
+  {
+    title: 'Send your pitch',
+    description:
+      'Use the application form to introduce your team, your startup and how much you’re raising.',
+  },
+  {
+    title: 'Review and follow-up',
+    description:
+      'We review your pitch and may reach out to discuss your plans or request more details.',
+  },
+  {
+    title: 'Agree on terms and receive funding',
+    description:
+      'If selected, you’ll agree on the amount and sign an investment agreement before funds are released.',
+  },
+]
+
+export const supportServices = [
+  {
+    title: 'Hiring',
+    description:
+      'Decide which role to fill first, write the job description and plan interviews around the skills you need.',
+  },
+  {
+    title: 'Operations',
+    description:
+      'Set up a weekly routine to track spending, assign responsibilities and spot delays before they affect customers.',
+  },
+  {
+    title: 'Compliance',
+    description:
+      'Organise business records and build a calendar of filing deadlines with a clear owner for each task.',
+  },
+  {
+    title: 'Legal support',
+    description:
+      'Prepare for conversations with a lawyer by gathering documents and identifying questions about founder agreements, contracts and ownership.',
+  },
+]
+
+export const pitchTips = [
+  {
+    title: 'The problem you know well',
+    description:
+      'Start with one person who needs your product. What are they trying to do, and where does their current solution fall short?',
+  },
+  {
+    title: 'What you’ve learned so far',
+    description:
+      'Share a customer conversation, a prototype test or a first sale. Explain how it changed what you’re building and why your team can deliver it.',
+  },
+  {
+    title: 'What funding would unlock',
+    description:
+      'Tell us how much you’re raising and what it would pay for. Pick a concrete milestone, like getting a working prototype into the hands of five customers.',
+  },
+]
+
+export const faqs = [
+  {
+    question: 'How much funding can my startup receive?',
+    answer:
+      'Fatpig Fund offers up to ₹25 lakh (₹25,00,000) per selected startup. The final amount and terms are set out in the investment agreement.',
+  },
+  {
+    question: 'What should I prepare?',
+    answer:
+      'Write a short pitch covering your team, your customer and your next milestone. Have a link to a demo or deck handy if you have one.',
+  },
+  {
+    question: 'What if we don’t have revenue yet?',
+    answer:
+      'Explain how you’ve tested demand. A conversation with a potential customer can help illustrate why the problem matters.',
+  },
+  {
+    question: 'Does applying guarantee funding?',
+    answer:
+      'No. An application introduces your startup for consideration. Any investment requires a separate agreement.',
+  },
+]
