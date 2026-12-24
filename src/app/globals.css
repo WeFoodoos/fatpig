@@ -20,7 +20,7 @@
 .overview li:before{content:counter(step);position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#ffcee0;font:bold 18px/1 Arial;color:#191716}
 .overview li:not(:last-child):after{content:'';position:absolute;left:21px;top:52px;bottom:-16px;border-left:2px dotted #ffcee0}
 .overview h3{font-size:clamp(21px,1.85vw,24px);line-height:1.2;letter-spacing:-.035em;margin-bottom:5px}
-.overview li p{max-width:54ch;font-size:16px;line-height:1.55}
+.overview li p{max-width:none;font-size:16px;line-height:1.55}
 @media(max-width:860px){.overview{grid-template-columns:1fr;gap:36px;padding:48px 0 0}.eligibility-card{gap:28px}.process h2{margin-bottom:22px}}
 
 @media(min-width:761px){
