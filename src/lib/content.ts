@@ -1,7 +1,7 @@
 export const stats = [
   { value: '10+', label: 'Startups funded' },
   { value: '300+', label: 'Applications received' },
-  { value: '20+', label: 'Sectors' },
+  { value: 'All', label: 'Sectors' },
 ]
 
 export const processSteps = [

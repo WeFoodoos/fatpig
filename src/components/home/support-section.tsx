@@ -11,9 +11,10 @@ const serviceIcons: Record<string, LucideIcon> = {
 export function SupportSection() {
   return (
     <section id="support" className="row">
-      <div>
+      <div className="support-intro">
+        <p className="support-kicker">Hands-on support</p>
         <h2>Beyond funding</h2>
-        <p>Here’s how we can help as you build your company.</p>
+        <p className="support-lead">Here’s how we can help as you build your company.</p>
       </div>
       <div className="services">
         {supportServices.map((service) => {
@@ -21,12 +22,10 @@ export function SupportSection() {
           return (
             <div className="service" key={service.title}>
               <span className="service-icon" aria-hidden="true">
-                <Icon size={18} strokeWidth={2.25} />
+                <Icon size={20} strokeWidth={2.25} />
               </span>
-              <div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
             </div>
           )
         })}
