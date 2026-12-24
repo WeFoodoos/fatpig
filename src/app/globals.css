@@ -218,4 +218,4 @@ html{background:#fffef8;scroll-behavior:smooth}
 .faq-page-cta p a{text-decoration:underline;overflow-wrap:anywhere}
 .faq-page-actions{display:flex;flex-wrap:wrap;gap:10px}
 .faq-page-actions .guide-link{margin-top:0}
-@media(max-width:760px){.faq-page-cta{justify-content:center;text-align:center}.faq-page-cta p{margin-left:auto;margin-right:auto}.faq-page-actions{justify-content:center}}
+@media(max-width:760px){.faq-page-cta{justify-content:center;text-align:center}.faq-page-cta p{margin-left:auto;margin-right:auto}.faq-page-actions{width:100%;flex-direction:column;justify-content:center}.faq-page-actions .cta,.faq-page-actions .guide-link{width:100%;justify-content:center;text-align:center;padding:16px}}
