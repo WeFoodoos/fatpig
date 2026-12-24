@@ -43,7 +43,7 @@ export function SiteHeader({ current }: { current?: 'faq' }) {
   }, [])
 
   return (
-    <header id="top" className={hidden ? 'is-hidden' : undefined} onFocus={() => setHidden(false)}>
+    <header className={hidden ? 'is-hidden' : undefined} onFocus={() => setHidden(false)}>
       <div className="navline">
         <nav aria-label="Primary">
           <Link className="logo" href="/">

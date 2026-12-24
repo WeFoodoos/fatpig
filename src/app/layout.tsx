@@ -54,6 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <body>
+        <div id="top" aria-hidden="true" />
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
