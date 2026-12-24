@@ -47,3 +47,14 @@ nav{height:clamp(64px,11svh,90px)}
 .end-guide{padding:4px 20px 6px}
 .end-guide a{font-size:19px;padding:17px 0}
 }
+@media(min-width:761px){
+.hero{padding:clamp(60px,9svh,112px) 0 clamp(68px,10svh,124px);align-items:center;min-height:min(720px,calc(100svh - 92px))}
+.hero h1{font-size:clamp(48px,min(7vw,12svh),96px)}
+.hero p{margin:clamp(20px,3.4svh,28px) 0 clamp(26px,4.6svh,38px);line-height:1.5}
+.hero .art{max-height:clamp(300px,58svh,500px)}
+}
+@media(max-width:760px){
+.hero{padding:clamp(36px,6svh,56px) 0 clamp(40px,7svh,64px)}
+.hero p{margin:22px auto 28px}
+.hero .art{margin:24px auto 0}
+}
