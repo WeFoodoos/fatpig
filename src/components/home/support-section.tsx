@@ -11,7 +11,7 @@ const serviceIcons: Record<string, LucideIcon> = {
 
 export function SupportSection() {
   return (
-    <section id="support" className="row">
+    <section id="support" className="row" data-reveal>
       <div className="support-intro">
         <p className="support-kicker">Hands-on support</p>
         <h2>Beyond funding</h2>

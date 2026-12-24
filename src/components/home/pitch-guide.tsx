@@ -3,7 +3,7 @@ import { pitchTips } from '@/lib/content'
 
 export function PitchGuide() {
   return (
-    <section className="row row-flip" id="pitch">
+    <section className="row row-flip" id="pitch" data-reveal>
       <div className="row-intro">
         <h2>
           What to share

@@ -1,9 +1,10 @@
 import Image from 'next/image'
 import { faqs } from '@/lib/content'
+import { FaqAccordion } from './faq-accordion'
 
 export function FaqSection() {
   return (
-    <section className="row" id="faq">
+    <section className="row" id="faq" data-reveal>
       <div className="row-intro">
         <h2>Founder FAQ</h2>
         <div className="section-art faq-art">
@@ -16,14 +17,7 @@ export function FaqSection() {
           />
         </div>
       </div>
-      <div>
-        {faqs.map((faq) => (
-          <details key={faq.question}>
-            <summary>{faq.question}</summary>
-            <p>{faq.answer}</p>
-          </details>
-        ))}
-      </div>
+      <FaqAccordion items={faqs} />
     </section>
   )
 }

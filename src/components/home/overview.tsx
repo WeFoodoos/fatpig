@@ -5,7 +5,7 @@ import { processSteps } from '@/lib/content'
 export function Overview() {
   return (
     <div className="overview">
-      <section id="eligibility" className="eligibility-card">
+      <section id="eligibility" className="eligibility-card" data-reveal>
         <div>
           <p className="overview-kicker">Eligibility</p>
           <h2>Who can apply?</h2>
@@ -19,7 +19,7 @@ export function Overview() {
           <ArrowRight size={17} strokeWidth={2.5} aria-hidden="true" />
         </Link>
       </section>
-      <section id="process" className="process">
+      <section id="process" className="process" data-reveal>
         <p className="overview-kicker">Process</p>
         <h2>How it works</h2>
         <ol>

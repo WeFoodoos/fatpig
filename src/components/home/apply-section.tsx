@@ -8,7 +8,7 @@ export function ApplySection() {
 
   return (
     <div className="end" id="apply">
-      <section aria-labelledby="apply-title">
+      <section aria-labelledby="apply-title" data-reveal>
         <div className="end-copy">
           <p className="end-kicker">Applications open</p>
           <h2 id="apply-title">Ready to pitch for funding?</h2>

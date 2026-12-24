@@ -8,6 +8,7 @@ import { StatsBand } from '@/components/home/stats-band'
 import { SupportSection } from '@/components/home/support-section'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { ScrollReveal } from '@/components/scroll-reveal'
 import { buildPageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildPageMetadata({
@@ -35,6 +36,7 @@ export default function HomePage() {
         <ApplySection />
       </main>
       <SiteFooter />
+      <ScrollReveal />
     </>
   )
 }
