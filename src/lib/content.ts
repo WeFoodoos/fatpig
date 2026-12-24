@@ -3,7 +3,7 @@ import { APPLICATION_FORM_URL } from './site'
 export const stats = [
   { value: '10+', label: 'Startups funded' },
   { value: '300+', label: 'Applications received' },
-  { value: 'All', label: 'Sectors' },
+  { value: '48 Hours', label: 'Response time' },
 ]
 
 export const processSteps = [

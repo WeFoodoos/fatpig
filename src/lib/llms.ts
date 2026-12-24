@@ -36,9 +36,10 @@ Last updated: ${CONTENT_LAST_UPDATED_LABEL}.
 - Sectors: all sectors.
 - Support: hiring, operations, compliance and legal support.
 - Track record published on the site: ${stats
-    .filter((stat) => stat.label !== 'Sectors')
+    .filter((stat) => stat.label !== 'Response time')
     .map((stat) => `${stat.value} ${stat.label.toLowerCase()}`)
     .join(', ')}.
+- Response time: ${stats.find((stat) => stat.label === 'Response time')?.value ?? 'not published'}.
 - Applications: ${applicationStatus()}
 
 ## Pages

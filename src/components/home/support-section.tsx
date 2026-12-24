@@ -13,9 +13,11 @@ export function SupportSection() {
   return (
     <section id="support" className="row" data-reveal>
       <div className="support-intro">
-        <p className="support-kicker">Hands-on support</p>
-        <h2>Beyond funding</h2>
-        <p className="support-lead">Here’s how we can help as you build your company.</p>
+        <div className="support-copy">
+          <p className="support-kicker">Hands-on support</p>
+          <h2>Beyond funding</h2>
+          <p className="support-lead">Here’s how we can help as you build your company.</p>
+        </div>
         <div className="section-art">
           <Image
             src="/images/support-pig.png"

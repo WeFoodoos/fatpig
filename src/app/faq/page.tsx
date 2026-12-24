@@ -53,7 +53,7 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqJsonLd} />
-      <SiteHeader />
+      <SiteHeader current="faq" />
       <main className="faq-page" id="main-content">
         <nav className="faq-crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
@@ -82,7 +82,7 @@ export default function FaqPage() {
               width={1024}
               height={1024}
               priority
-              sizes="(max-width: 860px) 84vw, 430px"
+              sizes="(max-width: 640px) 34vw, clamp(190px, calc(100svh - 520px), 340px)"
             />
           </div>
         </div>

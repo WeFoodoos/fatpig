@@ -73,7 +73,10 @@ export default function TermsPage() {
         <h2>External services</h2>
         <p>
           When you follow a link to Google Forms, Google’s own{' '}
-          <a href="https://policies.google.com/terms">terms</a> also apply. Our{' '}
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">
+            terms
+          </a>{' '}
+          also apply. Our{' '}
           <Link href="/privacy">Privacy Policy</Link> explains how we handle information.
         </p>
         <h2>Changes and questions</h2>
