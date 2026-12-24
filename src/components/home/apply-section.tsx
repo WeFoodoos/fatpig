@@ -26,7 +26,7 @@ export function ApplySection() {
             </a>
           ) : (
             <Link className="cta end-cta" href="#pitch">
-              Prepare your pitch
+              Pitch Now
               <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
             </Link>
           )}
