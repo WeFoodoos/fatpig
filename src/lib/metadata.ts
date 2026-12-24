@@ -47,7 +47,7 @@ export function buildPageMetadata({
       card: 'summary_large_image',
       title: socialTitle,
       description: socialDescription,
-      images: [OG_IMAGE.url],
+      images: [OG_IMAGE],
     },
     robots: indexableRobots,
   }

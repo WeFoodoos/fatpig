@@ -44,7 +44,7 @@ export function websiteSchema() {
     url: absoluteUrl('/'),
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
-    inLanguage: 'en',
+    inLanguage: 'en-IN',
     publisher: { '@id': organizationId },
   }
 }
@@ -68,7 +68,7 @@ export function webPageSchema({
     url,
     name,
     description,
-    inLanguage: 'en',
+    inLanguage: 'en-IN',
     isPartOf: { '@id': websiteId },
     about: { '@id': organizationId },
     publisher: { '@id': organizationId },

@@ -7,7 +7,7 @@ export function Hero() {
     <section className="hero">
       <div>
         <h1>
-          Funding up to
+          Funding up to{' '}
           <br />
           ₹25 lakh.
         </h1>

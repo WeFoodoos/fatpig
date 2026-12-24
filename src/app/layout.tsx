@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: defaultTitle,
     description: SITE_DESCRIPTION,
-    images: [OG_IMAGE.url],
+    images: [OG_IMAGE],
   },
 }
 
@@ -51,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body>
         <a className="skip-link" href="#main-content">
           Skip to main content
