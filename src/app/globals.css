@@ -166,11 +166,8 @@ nav .cta{flex:none;white-space:nowrap;padding:9px clamp(12px,4.4vw,18px);font-si
 .footer-top{display:inline-flex;align-items:center;gap:5px;font-weight:bold;color:#191716;white-space:nowrap}
 .footer-top:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:480px){
-.site-footer .footer-nav{display:flex;flex-wrap:nowrap;gap:5px;width:100%}
-.site-footer .footer-nav a{flex:0 1 auto;min-height:40px;padding:6px 5px;border-width:1px;font-size:clamp(11.5px,4vw,14px);letter-spacing:-.02em}
-}
-@media(max-width:275px){
-.site-footer .footer-nav{flex-wrap:wrap}
+.site-footer .footer-nav{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.site-footer .footer-nav a{flex:0 0 auto;min-height:40px;padding:8px 12px;border-width:1.5px;font-size:clamp(12.5px,4vw,14px);letter-spacing:-.01em}
 }
 body{font-size:clamp(15px,calc(0.38vw + 14.2px),17px)}
 .logo{font-size:clamp(17px,calc(2vw + 12px),24px);letter-spacing:-1.2px}
