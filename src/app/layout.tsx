@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: 'Business',
-  formatDetection: { email: false, address: false, telephone: false },
+  formatDetection: { email: false, address: false, telephone: false, date: false },
   openGraph: {
     type: 'website',
     locale: 'en_IN',

@@ -63,6 +63,7 @@ export function ClickFlow() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let lastPointerType = ''
 
     const spawnRipple = (x: number, y: number) => {
       if (reducedMotion.matches) return
@@ -76,7 +77,10 @@ export function ClickFlow() {
     }
 
     const onPointerDown = (event: PointerEvent) => {
+      lastPointerType = event.pointerType
       if (event.button !== 0) return
+      // Taps spawn their ripple on click instead, since a scroll drag never fires click on iOS.
+      if (event.pointerType === 'touch') return
       const target = (event.target as Element | null)?.closest(INTERACTIVE_SELECTOR)
       if (!target) return
       spawnRipple(event.clientX, event.clientY)
@@ -91,6 +95,8 @@ export function ClickFlow() {
       if (event.detail === 0) {
         const rect = target.getBoundingClientRect()
         spawnRipple(rect.left + rect.width / 2, rect.top + rect.height / 2)
+      } else if (lastPointerType === 'touch') {
+        spawnRipple(event.clientX, event.clientY)
       }
 
       if (reducedMotion.matches) return

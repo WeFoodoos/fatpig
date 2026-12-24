@@ -86,7 +86,7 @@ export default function FaqPage() {
             <a
               key={topic.id}
               href={`#${topic.id}`}
-              aria-label={`${topic.label}, ${topic.items.length} answers`}
+              aria-label={`${topic.label} ${topic.items.length} answers`}
             >
               <span>{topic.label}</span>
               <span className="faq-topic-count" aria-hidden="true">
