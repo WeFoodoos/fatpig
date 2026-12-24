@@ -1,11 +1,19 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
+import { FaqAnswer } from '@/components/faq/faq-answer'
 import { JsonLd } from '@/components/json-ld'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { faqs } from '@/lib/content'
+import { faqTopics, faqs } from '@/lib/content'
 import { buildPageMetadata } from '@/lib/metadata'
-import { APPLY_HREF, CONTACT_EMAIL, CONTACT_HREF, CONTENT_LAST_UPDATED } from '@/lib/site'
+import {
+  APPLY_HREF,
+  CONTACT_EMAIL,
+  CONTACT_HREF,
+  CONTENT_LAST_UPDATED,
+  CONTENT_LAST_UPDATED_LABEL,
+} from '@/lib/site'
 import { breadcrumbSchema, faqPageSchema, graphSchema, webPageSchema } from '@/lib/structured-data'
 
 const title = 'Startup Funding FAQ for Early-Stage Founders | Fatpig Fund'
@@ -34,6 +42,13 @@ const faqJsonLd = graphSchema([
   ]),
 ])
 
+const faqGroups = faqTopics
+  .map((topic) => ({
+    ...topic,
+    items: faqs.filter((faq) => faq.topic === topic.id),
+  }))
+  .filter((topic) => topic.items.length > 0)
+
 export default function FaqPage() {
   return (
     <>
@@ -45,20 +60,72 @@ export default function FaqPage() {
           <span aria-hidden="true">/</span>
           <span aria-current="page">Founder FAQ</span>
         </nav>
-        <p className="faq-page-kicker">Founder FAQ</p>
-        <h1>Startup funding questions, answered.</h1>
-        <p className="faq-page-lead">
-          How much you can raise, who can apply, what to put in your pitch and what happens after
-          you apply.
-        </p>
-        <div className="faq-page-list">
-          {faqs.map((faq) => (
-            <article className="faq-page-item" key={faq.question}>
-              <h2>{faq.question}</h2>
-              <p>{faq.answer}</p>
-            </article>
+
+        <div className="faq-hero">
+          <div className="faq-hero-copy">
+            <p className="faq-page-kicker">Founder FAQ</p>
+            <h1>Startup funding questions, answered.</h1>
+            <p className="faq-page-lead">
+              How much you can raise, who can apply, what to put in your pitch and what happens
+              after you apply.
+            </p>
+            <p className="faq-hero-meta">
+              <strong>{faqs.length} answers</strong>
+              <span aria-hidden="true">·</span>
+              <span>Updated {CONTENT_LAST_UPDATED_LABEL}</span>
+            </p>
+          </div>
+          <div className="faq-hero-art">
+            <Image
+              src="/images/faq-desk-pig.webp"
+              alt="Fatpig Fund mascot in round glasses at an answer desk, holding up a card with a question mark"
+              width={1024}
+              height={1024}
+              priority
+              sizes="(max-width: 860px) 84vw, 430px"
+            />
+          </div>
+        </div>
+
+        <nav className="faq-topics" aria-label="FAQ topics">
+          {faqGroups.map((topic) => (
+            <a
+              key={topic.id}
+              href={`#${topic.id}`}
+              aria-label={`${topic.label}, ${topic.items.length} answers`}
+            >
+              <span>{topic.label}</span>
+              <span className="faq-topic-count" aria-hidden="true">
+                {topic.items.length}
+              </span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="faq-groups">
+          {faqGroups.map((topic) => (
+            <section
+              className="faq-group"
+              id={topic.id}
+              key={topic.id}
+              aria-labelledby={`${topic.id}-title`}
+            >
+              <div className="faq-group-head">
+                <h2 id={`${topic.id}-title`}>{topic.label}</h2>
+                <p>{topic.description}</p>
+              </div>
+              <div className="faq-group-items">
+                {topic.items.map((faq) => (
+                  <article className="faq-page-item" key={faq.question}>
+                    <h3>{faq.question}</h3>
+                    <FaqAnswer text={faq.answer} />
+                  </article>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
+
         <section className="faq-page-cta" aria-labelledby="faq-page-cta-title">
           <div>
             <h2 id="faq-page-cta-title">Ready to pitch?</h2>

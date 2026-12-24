@@ -65,38 +65,65 @@ export const pitchTips = [
   },
 ]
 
+export const faqTopics = [
+  {
+    id: 'funding',
+    label: 'Funding & eligibility',
+    description: 'How much Fatpig Fund invests and who can apply.',
+  },
+  {
+    id: 'pitch',
+    label: 'Pitch & support',
+    description: 'What to prepare before you apply and the help that follows funding.',
+  },
+  {
+    id: 'applying',
+    label: 'Applying & next steps',
+    description: 'What sending an application does and what happens after it.',
+  },
+] as const
+
+export type FaqTopicId = (typeof faqTopics)[number]['id']
+
 export const faqs = [
   {
+    topic: 'funding' as FaqTopicId,
     question: 'How much startup funding can my startup receive?',
     answer:
       'Fatpig Fund invests up to ₹25 lakh (₹25,00,000) in each selected startup. The final amount and terms are set out in the investment agreement before any funds are released.',
   },
   {
+    topic: 'funding' as FaqTopicId,
     question: 'Who can apply for funding?',
     answer:
       'Early-stage founders in any sector can apply if they are building or growing a startup and seeking funding. Tell us who needs your product, what you’ve learned so far and what funding would help you achieve next.',
   },
   {
+    topic: 'pitch' as FaqTopicId,
     question: 'What should I prepare for my pitch?',
     answer:
       'Prepare a short pitch covering your team, your customer and your next milestone. Have a link to a demo or deck handy if you have one, and explain how much you’re raising and what it would pay for.',
   },
   {
+    topic: 'funding' as FaqTopicId,
     question: 'Can I apply if my startup has no revenue yet?',
     answer:
       'Yes. If you don’t have revenue yet, explain how you’ve tested demand. A customer conversation, a prototype or a first sale can show why the problem matters and how you plan to solve it.',
   },
   {
+    topic: 'pitch' as FaqTopicId,
     question: 'What support do you offer beyond funding?',
     answer:
       'Alongside funding, Fatpig Fund offers practical help with hiring, operations, compliance and legal work, from writing your first job description to building a calendar of filing deadlines.',
   },
   {
+    topic: 'applying' as FaqTopicId,
     question: 'Does applying guarantee funding?',
     answer:
       'No. An application introduces your startup for consideration. We review every pitch and may follow up for more details, but any investment requires a separate signed agreement.',
   },
   {
+    topic: 'applying' as FaqTopicId,
     question: 'How do I apply for startup funding?',
     answer: APPLICATION_FORM_URL
       ? `Submit your pitch through our online application form: ${APPLICATION_FORM_URL}. We review every application and may reach out to discuss your plans or request more details.`
