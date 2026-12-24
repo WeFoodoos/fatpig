@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ListChecks, Scale, ShieldCheck, UserPlus, type LucideIcon } from 'lucide-react'
 import { supportServices } from '@/lib/content'
 
@@ -15,6 +16,15 @@ export function SupportSection() {
         <p className="support-kicker">Hands-on support</p>
         <h2>Beyond funding</h2>
         <p className="support-lead">Here’s how we can help as you build your company.</p>
+        <div className="section-art">
+          <Image
+            src="/images/support-pig.png"
+            alt="Fatpig mascot in overalls holding a checklist and wrench while standing on a cloud"
+            width={667}
+            height={820}
+            sizes="(max-width: 760px) 300px, 330px"
+          />
+        </div>
       </div>
       <div className="services">
         {supportServices.map((service) => {

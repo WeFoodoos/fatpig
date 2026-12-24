@@ -82,3 +82,21 @@ nav{height:clamp(64px,11svh,90px)}
 .service-icon{width:38px;height:38px}
 .service-icon svg{width:18px;height:18px}
 }
+.row-intro{display:flex;flex-direction:column;align-items:flex-start;padding-right:clamp(24px,4vw,56px)}
+.row-intro h2{margin-bottom:30px}
+.section-art{width:100%;max-width:340px;margin-top:32px}
+.section-art img{display:block;width:100%;height:auto}
+.row-intro .section-art{margin-top:0}
+.pitch-art{max-width:340px}
+.faq-art{max-width:315px}
+.support-intro .section-art{max-width:330px}
+@media(max-width:960px){
+.row-intro{padding-right:32px}
+}
+@media(max-width:760px){
+.row-intro{padding-right:0;margin-bottom:34px}
+.row-intro h2{margin-bottom:22px}
+.section-art,.support-intro .section-art,.pitch-art,.faq-art{max-width:300px}
+.row-intro .section-art{margin-top:0}
+.support-intro .section-art{margin-top:24px}
+}

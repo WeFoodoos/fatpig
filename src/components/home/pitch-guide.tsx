@@ -1,13 +1,25 @@
+import Image from 'next/image'
 import { pitchTips } from '@/lib/content'
 
 export function PitchGuide() {
   return (
     <section className="row" id="pitch">
-      <h2>
-        What to share
-        <br />
-        in your pitch
-      </h2>
+      <div className="row-intro">
+        <h2>
+          What to share
+          <br />
+          in your pitch
+        </h2>
+        <div className="section-art pitch-art">
+          <Image
+            src="/images/pitch-pig.png"
+            alt="Fatpig mascot pointing at a flipchart with a bar chart and lightbulb while standing on a cloud"
+            width={773}
+            height={760}
+            sizes="(max-width: 760px) 300px, 340px"
+          />
+        </div>
+      </div>
       <div>
         {pitchTips.map((tip) => (
           <article key={tip.title}>
