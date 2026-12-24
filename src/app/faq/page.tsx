@@ -71,12 +71,12 @@ export default function FaqPage() {
           </div>
           <div className="faq-hero-art">
             <Image
-              src="/images/faq-desk-pig.webp"
+              src="/images/faq-answer-pig.webp"
               alt="Fatpig Fund mascot in round glasses at an answer desk, holding up a card with a question mark"
-              width={1024}
-              height={1024}
+              width={852}
+              height={898}
               priority
-              sizes="(max-width: 640px) 34vw, clamp(190px, calc(100svh - 520px), 340px)"
+              sizes="(max-width: 640px) 40vw, clamp(220px, calc(100svh - 455px), 390px)"
             />
           </div>
         </div>
