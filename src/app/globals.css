@@ -150,11 +150,45 @@ nav .cta{flex:none;white-space:nowrap;padding:9px clamp(12px,4.4vw,18px);font-si
 .overview li p{font-size:clamp(15px,4.4vw,16px);line-height:1.55}
 .guide-link{display:flex;align-self:stretch;width:100%;justify-content:space-between;gap:6px;margin-top:0;padding:12px clamp(10px,4vw,16px);font-size:clamp(13px,4.8vw,16px);line-height:1.25;white-space:nowrap}
 .guide-link svg{flex:none;width:clamp(15px,5.2vw,17px);height:clamp(15px,5.2vw,17px)}
-footer{flex-wrap:wrap;gap:12px 20px;padding:24px 0 28px}
-footer>a:not(.logo){font-size:15px;line-height:1.4}
 }
-@media(max-width:560px){
-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:12px}
-footer .logo{grid-column:1/-1;justify-self:start;margin:0 0 4px}
-footer>a:not(.logo){justify-self:start}
+.end{border-bottom:0}
+.site-footer{display:block;width:100%;max-width:none;margin:0;padding:0;border-top:2px solid #191716;background:#ffcee0;color:#191716}
+.legal+.site-footer{border-top:2px solid #191716}
+.footer-inner{width:min(88%,1220px);margin:auto;padding:clamp(40px,5.5vw,64px) 0 26px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.site-footer .logo{margin:0;color:#191716}
+.site-footer .logo:hover{text-decoration:none}
+.footer-tagline{margin:14px auto 0;max-width:52ch;font-size:clamp(14px,3.8vw,16px);line-height:1.6;color:#3b3431;text-wrap:balance}
+.site-footer .footer-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 12px;width:auto;height:auto;margin:24px 0 0;padding:0}
+.site-footer .footer-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:1.5px solid #191716;border-radius:999px;font-size:clamp(14px,4vw,15px);font-weight:bold;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;transition:background-color .18s,color .18s}
+.site-footer .footer-nav a:hover{background:#191716;color:#fffef8;text-decoration:none}
+.footer-bottom{width:100%;margin-top:28px;padding-top:18px;border-top:1px solid #19171633;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;font-size:14px;line-height:1.5;color:#3b3431}
+.footer-bottom p{text-wrap:balance}
+.footer-top{display:inline-flex;align-items:center;gap:5px;font-weight:bold;color:#191716;white-space:nowrap}
+.footer-top:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){
+.site-footer .footer-nav{display:grid;grid-template-columns:auto auto;justify-items:center;gap:10px 12px}
 }
+@media(max-width:280px){
+.site-footer .footer-nav a{padding:7px 9px}
+}
+body{font-size:clamp(15px,calc(0.38vw + 14.2px),17px)}
+.logo{font-size:clamp(17px,calc(2vw + 12px),24px);letter-spacing:-1.2px}
+.logo svg{width:clamp(24px,calc(3vw + 15px),38px)}
+.cta{font-size:clamp(16px,4.2vw,17px)}
+.stats{font-size:clamp(14px,4vw,17px)}
+.legal{padding:clamp(32px,6vw,60px) 0}
+.legal h1{font-size:clamp(38px,7vw,80px)}
+.legal h2{font-size:clamp(23px,calc(2.3vw + 14px),29px);margin:clamp(26px,4vw,36px) 0 12px}
+.faq-question{font-size:clamp(18.5px,6.4vw,24px)}
+.faq-trigger{gap:clamp(12px,4vw,20px)}
+.faq-panel p{font-size:clamp(15px,4.3vw,17px);line-height:1.55}
+article h3{font-size:clamp(18.5px,6vw,24px)}
+article p{font-size:clamp(15px,4.2vw,17px);line-height:1.55}
+.service h3{font-size:clamp(18.5px,5.4vw,24px)}
+#support .service p{font-size:clamp(15px,4.3vw,17px);line-height:1.55}
+.overview-kicker,.support-kicker{font-size:clamp(11px,2.8vw,12px)}
+.end-kicker{font-size:clamp(11px,3vw,13px)}
+.overview li:before{font-size:clamp(15px,4.6vw,18px)}
+.overview li p{font-size:clamp(15px,4.4vw,16px)}
+.guide-link{font-size:clamp(14px,4.8vw,16px)}
+.end-legal{font-size:clamp(14px,3.8vw,15px)}
