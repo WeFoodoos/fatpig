@@ -202,9 +202,6 @@ html{background:#fffef8;scroll-behavior:smooth}
 .faq-more{display:inline-flex;align-items:center;gap:8px;padding-bottom:2px;border-bottom:2px solid #191716;font-size:16px;font-weight:bold;letter-spacing:-.01em;transition:border-color .18s ease}
 .faq-more:hover{border-bottom-color:#ff84ae;text-decoration:none}
 .faq-page{width:min(88%,1100px);margin:auto;padding:clamp(14px,2.2svh,26px) 0 clamp(40px,6vw,72px)}
-.faq-page .faq-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;height:auto;margin:0;padding:0;font-size:13px;color:#49433f}
-.faq-page .faq-crumbs a{display:inline;text-decoration:underline;text-underline-offset:3px}
-.faq-crumbs [aria-current]{color:#191716}
 .faq-hero{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:clamp(24px,4vw,52px);align-items:center;padding:clamp(12px,2.2svh,26px) 0 clamp(18px,3svh,34px)}
 .faq-hero-copy{min-width:0}
 .faq-page-kicker{display:inline-block;margin:0 0 clamp(10px,1.6svh,14px);padding:6px 12px;border-radius:999px;background:#ffcee0;font-size:11px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase}

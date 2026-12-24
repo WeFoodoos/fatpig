@@ -55,12 +55,6 @@ export default function FaqPage() {
       <JsonLd data={faqJsonLd} />
       <SiteHeader current="faq" />
       <main className="faq-page" id="main-content">
-        <nav className="faq-crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Founder FAQ</span>
-        </nav>
-
         <div className="faq-hero">
           <div className="faq-hero-copy">
             <p className="faq-page-kicker">Founder FAQ</p>
