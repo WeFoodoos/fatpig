@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
+import { FaqAnswer } from './faq-answer'
 
 type Faq = {
   question: string
@@ -9,13 +10,14 @@ type Faq = {
 
 export function FaqAccordion({ items }: { items: Faq[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const baseId = useId()
 
   return (
     <div className="faq-accordion">
       {items.map((faq, index) => {
         const isOpen = openIndex === index
-        const triggerId = `faq-trigger-${index}`
-        const panelId = `faq-panel-${index}`
+        const triggerId = `${baseId}-faq-trigger-${index}`
+        const panelId = `${baseId}-faq-panel-${index}`
 
         return (
           <div className={`faq-item${isOpen ? ' is-open' : ''}`} key={faq.question}>
@@ -40,7 +42,7 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
               inert={!isOpen}
             >
               <div className="faq-panel-inner">
-                <p>{faq.answer}</p>
+                <FaqAnswer text={faq.answer} />
               </div>
             </div>
           </div>

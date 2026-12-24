@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FaqAnswer } from '@/components/faq/faq-answer'
+import { FaqAccordion } from '@/components/faq/faq-accordion'
 import { JsonLd } from '@/components/json-ld'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
@@ -109,12 +109,7 @@ export default function FaqPage() {
                 <p>{topic.description}</p>
               </div>
               <div className="faq-group-items">
-                {topic.items.map((faq) => (
-                  <article className="faq-page-item" key={faq.question}>
-                    <h3>{faq.question}</h3>
-                    <FaqAnswer text={faq.answer} />
-                  </article>
-                ))}
+                <FaqAccordion items={topic.items} />
               </div>
             </section>
           ))}
