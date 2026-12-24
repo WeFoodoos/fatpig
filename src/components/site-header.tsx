@@ -14,7 +14,7 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
           </Link>
           <Link href="/#support">Support</Link>
           <Link href="/#pitch">Pitch guide</Link>
-          <Link href="/#faq">FAQ</Link>
+          <Link href="/faq">FAQ</Link>
           <Link className="cta" href={APPLY_HREF}>
             Apply
           </Link>

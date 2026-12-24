@@ -11,8 +11,8 @@ import { ScrollReveal } from '@/components/scroll-reveal'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { buildPageMetadata } from '@/lib/metadata'
-import { LEGAL_LAST_UPDATED, SITE_DESCRIPTION } from '@/lib/site'
-import { faqPageSchema, graphSchema, webPageSchema } from '@/lib/structured-data'
+import { CONTENT_LAST_UPDATED, SITE_DESCRIPTION } from '@/lib/site'
+import { graphSchema, webPageSchema } from '@/lib/structured-data'
 
 const title = 'Early-Stage Startup Funding up to ₹25 Lakh | Fatpig Fund'
 const socialTitle = 'Early-Stage Startup Funding | Fatpig Fund'
@@ -32,9 +32,8 @@ const homeJsonLd = graphSchema([
     path: '/',
     name: title,
     description: SITE_DESCRIPTION,
-    dateModified: LEGAL_LAST_UPDATED,
+    dateModified: CONTENT_LAST_UPDATED,
   }),
-  faqPageSchema(),
 ])
 
 export default function HomePage() {

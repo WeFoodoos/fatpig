@@ -20,6 +20,11 @@ export function organizationSchema() {
     url: absoluteUrl('/'),
     description: SITE_DESCRIPTION,
     email: CONTACT_EMAIL,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: CONTACT_EMAIL,
+      contactType: 'general enquiries',
+    },
     logo: {
       '@type': 'ImageObject',
       url: SITE_LOGO.url,
@@ -83,11 +88,13 @@ export function webPageSchema({
   }
 }
 
-export function faqPageSchema() {
+export function faqPageSchema(path = '/faq') {
+  const url = absoluteUrl(path)
+
   return {
     '@type': 'FAQPage',
-    '@id': `${absoluteUrl('/')}#faq`,
-    url: `${absoluteUrl('/')}#faq`,
+    '@id': `${url}#faq`,
+    url,
     inLanguage: 'en-IN',
     isPartOf: { '@id': websiteId },
     mainEntity: faqs.map((faq) => ({

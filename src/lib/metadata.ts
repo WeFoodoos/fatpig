@@ -33,7 +33,12 @@ export function buildPageMetadata({
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: {
+        'text/markdown': [{ url: absoluteUrl('/llms.txt'), title: 'LLM-readable site summary' }],
+      },
+    },
     openGraph: {
       title: socialTitle,
       description: socialDescription,

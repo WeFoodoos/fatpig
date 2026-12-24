@@ -7,9 +7,9 @@ export function Hero() {
     <section className="hero">
       <div>
         <h1>
-          Funding up to{' '}
+          Startup funding
           <br />
-          ₹25 lakh.
+          up to ₹25 lakh.
         </h1>
         <p>
           Fatpig Fund backs early-stage founders with capital and practical help with hiring,

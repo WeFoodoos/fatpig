@@ -56,7 +56,7 @@ export default function PrivacyPage() {
         </p>
         <h2>When you apply</h2>
         <p>
-          Applications will open on Google Forms. Opening a link alone does not submit a pitch.
+          Applications are submitted through Google Forms. Opening a link alone does not submit a pitch.
           Review the fields and email collection notice on the form before submitting. Google
           processes information under its{' '}
           <a href="https://policies.google.com/privacy">Privacy Policy</a>.

@@ -3,6 +3,8 @@ import {
   absoluteUrl,
   APPLICATION_FORM_URL,
   CONTACT_EMAIL,
+  CONTENT_LAST_UPDATED,
+  CONTENT_LAST_UPDATED_LABEL,
   LEGAL_LAST_UPDATED,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -25,7 +27,7 @@ export function buildLlmsTxt() {
 
 > ${SITE_DESCRIPTION}
 
-${SITE_NAME} provides early-stage startup funding of up to ₹25 lakh per selected startup, plus hands-on support with hiring, operations, compliance and legal needs.
+Last updated: ${CONTENT_LAST_UPDATED_LABEL}.
 
 ## Key facts
 
@@ -41,7 +43,8 @@ ${SITE_NAME} provides early-stage startup funding of up to ₹25 lakh per select
 
 ## Pages
 
-- [Home](${absoluteUrl('/')}): funding overview, eligibility, process, support, pitch guide, founder FAQ and application status.
+- [Home](${absoluteUrl('/')}): funding overview, eligibility, process, support, pitch guide and application status.
+- [Founder FAQ](${absoluteUrl('/faq')}): how much funding is available, who can apply, what to prepare for a pitch, support beyond funding and how to apply.
 - [Terms of Use](${absoluteUrl('/terms')}): rules for using the site and applying for funding.
 - [Privacy Policy](${absoluteUrl('/privacy')}): how founder information and application responses are handled.
 - [Full site reference](${absoluteUrl('/llms-full.txt')}): detailed funding, support, pitch and FAQ information in one file.
@@ -71,6 +74,8 @@ export function buildLlmsFullTxt() {
   return `# ${SITE_NAME} — full site reference
 
 > ${SITE_DESCRIPTION}
+
+Last updated: ${CONTENT_LAST_UPDATED_LABEL}.
 
 ## About
 
@@ -106,7 +111,8 @@ ${faqBlock()}
 
 ## Pages
 
-- Home: ${absoluteUrl('/')}
+- Home: ${absoluteUrl('/')} (updated ${CONTENT_LAST_UPDATED})
+- Founder FAQ: ${absoluteUrl('/faq')} (updated ${CONTENT_LAST_UPDATED})
 - Terms of Use: ${absoluteUrl('/terms')} (updated ${LEGAL_LAST_UPDATED})
 - Privacy Policy: ${absoluteUrl('/privacy')} (updated ${LEGAL_LAST_UPDATED})
 

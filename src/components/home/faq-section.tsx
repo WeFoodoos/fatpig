@@ -1,6 +1,10 @@
 import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { faqs } from '@/lib/content'
 import { FaqAccordion } from './faq-accordion'
+
+const homeFaqs = faqs.slice(0, 4)
 
 export function FaqSection() {
   return (
@@ -21,7 +25,13 @@ export function FaqSection() {
           />
         </div>
       </div>
-      <FaqAccordion items={faqs} />
+      <div className="faq-col">
+        <FaqAccordion items={homeFaqs} />
+        <Link className="faq-more" href="/faq">
+          Read all founder FAQs
+          <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
+        </Link>
+      </div>
     </section>
   )
 }

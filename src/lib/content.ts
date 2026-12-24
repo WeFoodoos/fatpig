@@ -100,6 +100,6 @@ export const faqs = [
     question: 'How do I apply for startup funding?',
     answer: APPLICATION_FORM_URL
       ? `Submit your pitch through our online application form: ${APPLICATION_FORM_URL}. We review every application and may reach out to discuss your plans or request more details.`
-      : 'Applications are open. Use the pitch guide on this page to prepare your team, your customer and your next milestone.',
+      : 'Applications are open. Start with the pitch guide to prepare your team, your customer and your next milestone.',
   },
 ]
