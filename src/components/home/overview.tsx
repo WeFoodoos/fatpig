@@ -1,18 +1,26 @@
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { processSteps } from '@/lib/content'
 
 export function Overview() {
   return (
     <div className="overview">
-      <section id="eligibility">
-        <h2>Who can apply?</h2>
-        <p>
-          Early-stage founders seeking funding to build or grow a startup. Tell us who needs your
-          product, what you’ve learned so far and what funding would help you achieve next.
-        </p>
-        <Link href="#pitch">See the pitch guide</Link>
+      <section id="eligibility" className="eligibility-card">
+        <div>
+          <p className="overview-kicker">Eligibility</p>
+          <h2>Who can apply?</h2>
+          <p>
+            Early-stage founders seeking funding to build or grow a startup. Tell us who needs your
+            product, what you’ve learned so far and what funding would help you achieve next.
+          </p>
+        </div>
+        <Link className="guide-link" href="#pitch">
+          See the pitch guide
+          <ArrowRight size={17} strokeWidth={2.5} aria-hidden="true" />
+        </Link>
       </section>
-      <section id="process">
+      <section id="process" className="process">
+        <p className="overview-kicker">Process</p>
         <h2>How it works</h2>
         <ol>
           {processSteps.map((step) => (
