@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { ClickFlow } from '@/components/click-flow'
 import { JsonLd } from '@/components/json-ld'
+import { ScrollReset } from '@/components/scroll-reset'
 import { absoluteUrl, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import { graphSchema, organizationSchema, websiteSchema } from '@/lib/structured-data'
 import './globals.css'
@@ -60,6 +61,7 @@ export default function RootLayout({
         </a>
         <JsonLd data={siteJsonLd} />
         {children}
+        <ScrollReset />
         <ClickFlow />
       </body>
     </html>
