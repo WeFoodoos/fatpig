@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { buildPageMetadata } from '@/lib/metadata'
+import { CONTACT_HREF } from '@/lib/site'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Terms of Use | Fatpig Fund',
@@ -56,7 +57,7 @@ export default function TermsPage() {
         <h2>Changes and questions</h2>
         <p>
           We’ll post changes here with a revised date. If you have a question,{' '}
-          <Link href="/privacy#contact">contact Fatpig Fund</Link>.
+          <a href={CONTACT_HREF}>contact Fatpig Fund</a>.
         </p>
       </main>
       <SiteFooter />

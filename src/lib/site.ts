@@ -1,5 +1,8 @@
 export const SITE_NAME = 'Fatpig Fund'
 
+export const CONTACT_EMAIL = 'connect.foodoos@gmail.com'
+export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`
+
 function resolveSiteUrl() {
   const configured = process.env.NEXT_PUBLIC_SITE_URL
   if (configured) return configured.replace(/\/$/, '')

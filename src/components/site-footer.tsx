@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowUp } from 'lucide-react'
 import { LogoMark } from '@/components/logo-mark'
-import { SITE_NAME } from '@/lib/site'
+import { CONTACT_HREF, SITE_NAME } from '@/lib/site'
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -21,7 +21,7 @@ export function SiteFooter() {
           <Link href="/#faq">FAQ</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/privacy#contact">Contact</Link>
+          <a href={CONTACT_HREF}>Contact</a>
         </nav>
         <div className="footer-bottom">
           <p>

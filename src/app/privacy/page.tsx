@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { ContactForm } from '@/components/contact-form'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { buildPageMetadata } from '@/lib/metadata'
+import { CONTACT_EMAIL, CONTACT_HREF } from '@/lib/site'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy | Fatpig Fund',
@@ -47,22 +47,16 @@ export default function PrivacyPage() {
         <p>
           People reviewing applications for Fatpig Fund and service providers supporting our forms
           and hosting may process your information. Application responses are stored through Google
-          Forms. Contact requests are stored separately in the site database with your email,
-          message and submission time so we can respond.
+          Forms.
         </p>
         <h2>Retention and your choices</h2>
         <p>
           We keep records for as long as needed to review a pitch, handle follow-up questions or
           meet recordkeeping obligations. You can ask to access, correct or delete information,
-          withdraw an application or raise a privacy concern. We may need to verify your identity
-          before acting.
+          withdraw an application or raise a privacy concern by emailing{' '}
+          <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>. We may need to verify your identity before
+          acting.
         </p>
-        <h2 id="contact">Contact Fatpig Fund</h2>
-        <p>
-          For questions about these terms or your data, use the email associated with your request.
-          Please don’t send pitches through this form.
-        </p>
-        <ContactForm />
       </main>
       <SiteFooter />
     </>
