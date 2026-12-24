@@ -1,3 +1,5 @@
+import { APPLICATION_FORM_URL } from './site'
+
 export const stats = [
   { value: '10+', label: 'Startups funded' },
   { value: '300+', label: 'Applications received' },
@@ -65,23 +67,39 @@ export const pitchTips = [
 
 export const faqs = [
   {
-    question: 'How much funding can my startup receive?',
+    question: 'How much startup funding can my startup receive?',
     answer:
-      'Fatpig Fund offers up to ₹25 lakh (₹25,00,000) per selected startup. The final amount and terms are set out in the investment agreement.',
+      'Fatpig Fund invests up to ₹25 lakh (₹25,00,000) in each selected startup. The final amount and terms are set out in the investment agreement before any funds are released.',
   },
   {
-    question: 'What should I prepare?',
+    question: 'Who can apply for funding?',
     answer:
-      'Write a short pitch covering your team, your customer and your next milestone. Have a link to a demo or deck handy if you have one.',
+      'Early-stage founders in any sector can apply if they are building or growing a startup and seeking funding. Tell us who needs your product, what you’ve learned so far and what funding would help you achieve next.',
   },
   {
-    question: 'What if we don’t have revenue yet?',
+    question: 'What should I prepare for my pitch?',
     answer:
-      'Explain how you’ve tested demand. A conversation with a potential customer can help illustrate why the problem matters.',
+      'Prepare a short pitch covering your team, your customer and your next milestone. Have a link to a demo or deck handy if you have one, and explain how much you’re raising and what it would pay for.',
+  },
+  {
+    question: 'Can I apply if my startup has no revenue yet?',
+    answer:
+      'Yes. If you don’t have revenue yet, explain how you’ve tested demand. A customer conversation, a prototype or a first sale can show why the problem matters and how you plan to solve it.',
+  },
+  {
+    question: 'What support do you offer beyond funding?',
+    answer:
+      'Alongside funding, Fatpig Fund offers practical help with hiring, operations, compliance and legal work, from writing your first job description to building a calendar of filing deadlines.',
   },
   {
     question: 'Does applying guarantee funding?',
     answer:
-      'No. An application introduces your startup for consideration. Any investment requires a separate agreement.',
+      'No. An application introduces your startup for consideration. We review every pitch and may follow up for more details, but any investment requires a separate signed agreement.',
+  },
+  {
+    question: 'How do I apply for startup funding?',
+    answer: APPLICATION_FORM_URL
+      ? `Submit your pitch through our online application form: ${APPLICATION_FORM_URL}. We review every application and may reach out to discuss your plans or request more details.`
+      : 'Applications are open. Use the pitch guide on this page to prepare your team, your customer and your next milestone.',
   },
 ]

@@ -87,6 +87,8 @@ export function faqPageSchema() {
   return {
     '@type': 'FAQPage',
     '@id': `${absoluteUrl('/')}#faq`,
+    url: `${absoluteUrl('/')}#faq`,
+    inLanguage: 'en-IN',
     isPartOf: { '@id': websiteId },
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',

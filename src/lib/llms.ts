@@ -13,7 +13,7 @@ function applicationStatus() {
     return `Applications are accepted through Google Forms: ${APPLICATION_FORM_URL}`
   }
 
-  return 'The Google Forms application link is opening soon. Until it is published, founders can use the pitch guide on the homepage to prepare.'
+  return 'Applications are open. Founders can use the pitch guide on the homepage to prepare a pitch covering their team, customer and next milestone.'
 }
 
 function faqBlock() {
