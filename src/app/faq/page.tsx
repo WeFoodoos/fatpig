@@ -71,9 +71,9 @@ export default function FaqPage() {
             <Link className="cta" href="/#pitch">
               Read the pitch guide
             </Link>
-            <Link className="guide-link" href={APPLY_HREF}>
+            <a className="guide-link" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
               Apply for funding
-            </Link>
+            </a>
           </div>
         </section>
       </main>

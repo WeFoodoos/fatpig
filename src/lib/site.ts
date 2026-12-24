@@ -40,6 +40,6 @@ export const SITE_LOGO = {
   alt: 'Fatpig Fund logo',
 }
 
-export const APPLICATION_FORM_URL: string = ''
+export const APPLICATION_FORM_URL = 'https://forms.gle/QwZy4QU1fZTsfV6e9'
 
 export const APPLY_HREF = APPLICATION_FORM_URL || '/#apply'
