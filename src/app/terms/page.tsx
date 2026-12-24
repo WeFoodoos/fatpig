@@ -1,27 +1,49 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { JsonLd } from '@/components/json-ld'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { buildPageMetadata } from '@/lib/metadata'
-import { CONTACT_HREF } from '@/lib/site'
+import {
+  CONTACT_HREF,
+  LEGAL_LAST_UPDATED,
+  LEGAL_LAST_UPDATED_LABEL,
+} from '@/lib/site'
+import { breadcrumbSchema, graphSchema, webPageSchema } from '@/lib/structured-data'
+
+const title = 'Terms of Use | Fatpig Fund'
+const description =
+  'Terms for using the Fatpig Fund website and applying for early-stage startup funding of up to ₹25 lakh.'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Terms of Use | Fatpig Fund',
-  description:
-    'Read the terms for using Fatpig Fund’s website and applying for early-stage startup funding.',
+  title,
+  description,
   path: '/terms',
-  socialTitle: 'Terms of Use | Fatpig Fund',
-  socialDescription:
-    'Read the terms for using Fatpig Fund’s website and applying for early-stage startup funding.',
+  socialTitle: title,
+  socialDescription: description,
 })
+
+const termsJsonLd = graphSchema([
+  webPageSchema({
+    path: '/terms',
+    name: title,
+    description,
+    dateModified: LEGAL_LAST_UPDATED,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Terms of Use', path: '/terms' },
+  ]),
+])
 
 export default function TermsPage() {
   return (
     <>
+      <JsonLd data={termsJsonLd} />
       <SiteHeader />
-      <main className="legal">
+      <main className="legal" id="main-content">
         <h1>Terms of Use</h1>
-        <p>Updated 24 December 2026</p>
+        <p>Updated {LEGAL_LAST_UPDATED_LABEL}</p>
         <p>
           These terms cover your use of the Fatpig Fund website and any application you send
           through a form linked here.

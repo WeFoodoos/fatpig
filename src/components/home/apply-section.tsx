@@ -10,20 +10,23 @@ export function ApplySection() {
     <div className="end" id="apply">
       <section aria-labelledby="apply-title" data-reveal>
         <div className="end-copy">
-          <p className="end-kicker">Applications open</p>
-          <h2 id="apply-title">Ready to pitch for funding?</h2>
+          <p className="end-kicker">{hasForm ? 'Applications open' : 'Applications opening soon'}</p>
+          <h2 id="apply-title">
+            {hasForm ? 'Ready to pitch for funding?' : 'Get your pitch ready'}
+          </h2>
           <p className="end-lead">
-            Tell us about your team, your customer and what you’re raising. Share who needs your
-            product, what you’ve learned and what funding would unlock.
+            {hasForm
+              ? 'Tell us about your team, your customer and what you’re raising. Share who needs your product, what you’ve learned and what funding would unlock.'
+              : 'Our Google Forms application link is opening soon. In the meantime, use the pitch guide to shape who needs your product, what you’ve learned and what funding would unlock.'}
           </p>
           {hasForm ? (
-            <a className="cta end-cta" href={APPLICATION_FORM_URL}>
-              Pitch Now
+            <a className="cta end-cta" href={APPLICATION_FORM_URL} target="_blank" rel="noopener noreferrer">
+              Open application form
               <ArrowUpRight size={18} strokeWidth={2.5} aria-hidden="true" />
             </a>
           ) : (
             <Link className="cta end-cta" href="#pitch">
-              Pitch Now
+              Prepare your pitch
               <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
             </Link>
           )}

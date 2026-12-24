@@ -7,7 +7,7 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
   return (
     <header id="top">
       <div className="navline">
-        <nav>
+        <nav aria-label="Primary">
           <Link className="logo" href="/">
             <LogoMark />
             {SITE_NAME}

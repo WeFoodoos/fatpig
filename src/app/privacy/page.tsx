@@ -1,26 +1,49 @@
 import type { Metadata } from 'next'
+import { JsonLd } from '@/components/json-ld'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { buildPageMetadata } from '@/lib/metadata'
-import { CONTACT_EMAIL, CONTACT_HREF } from '@/lib/site'
+import {
+  CONTACT_EMAIL,
+  CONTACT_HREF,
+  LEGAL_LAST_UPDATED,
+  LEGAL_LAST_UPDATED_LABEL,
+} from '@/lib/site'
+import { breadcrumbSchema, graphSchema, webPageSchema } from '@/lib/structured-data'
+
+const title = 'Privacy Policy | Fatpig Fund'
+const description =
+  'How Fatpig Fund handles founder information, Google Forms application responses, hosting logs and privacy requests.'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Privacy Policy | Fatpig Fund',
-  description:
-    'Learn how Fatpig Fund handles founder information, Google Forms submissions and privacy requests.',
+  title,
+  description,
   path: '/privacy',
-  socialTitle: 'Privacy Policy | Fatpig Fund',
-  socialDescription:
-    'Learn how Fatpig Fund handles founder information, Google Forms submissions and privacy requests.',
+  socialTitle: title,
+  socialDescription: description,
 })
+
+const privacyJsonLd = graphSchema([
+  webPageSchema({
+    path: '/privacy',
+    name: title,
+    description,
+    dateModified: LEGAL_LAST_UPDATED,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy' },
+  ]),
+])
 
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd data={privacyJsonLd} />
       <SiteHeader />
-      <main className="legal">
+      <main className="legal" id="main-content">
         <h1>Privacy Policy</h1>
-        <p>Updated 24 December 2026</p>
+        <p>Updated {LEGAL_LAST_UPDATED_LABEL}</p>
         <p>
           This policy explains how Fatpig Fund handles information from website visitors and
           founders seeking early-stage funding.

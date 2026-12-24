@@ -1,26 +1,49 @@
 import type { Metadata, Viewport } from 'next'
-import { SITE_NAME, SITE_URL } from '@/lib/site'
+import { JsonLd } from '@/components/json-ld'
+import { absoluteUrl, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
+import { graphSchema, organizationSchema, websiteSchema } from '@/lib/structured-data'
 import './globals.css'
+
+const defaultTitle = 'Early-Stage Startup Funding up to ₹25 Lakh | Fatpig Fund'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Early-Stage Startup Funding up to ₹25 Lakh | Fatpig Fund',
-  description:
-    'Fatpig Fund backs early-stage startups with up to ₹25 lakh in funding and practical support for hiring, operations, compliance and legal needs.',
+  title: {
+    default: defaultTitle,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: absoluteUrl('/') }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: 'Business',
+  formatDetection: { email: false, address: false, telephone: false },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: absoluteUrl('/'),
+    siteName: SITE_NAME,
+    title: defaultTitle,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: defaultTitle,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
 }
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  colorScheme: 'light',
   themeColor: '#ffcee0',
 }
 
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: SITE_NAME,
-  url: `${SITE_URL}/`,
-}
+const siteJsonLd = graphSchema([organizationSchema(), websiteSchema()])
 
 export default function RootLayout({
   children,
@@ -30,10 +53,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
+        <JsonLd data={siteJsonLd} />
         {children}
       </body>
     </html>

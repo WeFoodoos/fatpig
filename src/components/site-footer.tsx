@@ -18,7 +18,6 @@ export function SiteFooter() {
           operations, compliance and legal needs.
         </p>
         <nav className="footer-nav" aria-label="Footer">
-          <Link href="/#faq">FAQ</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <a href={CONTACT_HREF}>Contact</a>

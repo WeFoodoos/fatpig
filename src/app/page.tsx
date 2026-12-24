@@ -6,28 +6,45 @@ import { Overview } from '@/components/home/overview'
 import { PitchGuide } from '@/components/home/pitch-guide'
 import { StatsBand } from '@/components/home/stats-band'
 import { SupportSection } from '@/components/home/support-section'
+import { JsonLd } from '@/components/json-ld'
+import { ScrollReveal } from '@/components/scroll-reveal'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { ScrollReveal } from '@/components/scroll-reveal'
 import { buildPageMetadata } from '@/lib/metadata'
+import { LEGAL_LAST_UPDATED, SITE_DESCRIPTION } from '@/lib/site'
+import { faqPageSchema, graphSchema, webPageSchema } from '@/lib/structured-data'
+
+const title = 'Early-Stage Startup Funding up to ₹25 Lakh | Fatpig Fund'
+const socialTitle = 'Early-Stage Startup Funding | Fatpig Fund'
+const socialDescription =
+  'Get up to ₹25 lakh in early-stage funding plus help with hiring, operations, compliance and legal needs.'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Early-Stage Startup Funding up to ₹25 Lakh | Fatpig Fund',
-  description:
-    'Fatpig Fund backs early-stage startups with up to ₹25 lakh in funding and practical support for hiring, operations, compliance and legal needs.',
+  title,
+  description: SITE_DESCRIPTION,
   path: '/',
-  socialTitle: 'Early-Stage Startup Funding | Fatpig Fund',
-  socialDescription:
-    'Get up to ₹25 lakh in early-stage funding plus help with hiring, operations, compliance and legal needs.',
+  socialTitle,
+  socialDescription,
 })
+
+const homeJsonLd = graphSchema([
+  webPageSchema({
+    path: '/',
+    name: title,
+    description: SITE_DESCRIPTION,
+    dateModified: LEGAL_LAST_UPDATED,
+  }),
+  faqPageSchema(),
+])
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       <SiteHeader>
         <Hero />
       </SiteHeader>
-      <main>
+      <main id="main-content">
         <StatsBand />
         <Overview />
         <SupportSection />

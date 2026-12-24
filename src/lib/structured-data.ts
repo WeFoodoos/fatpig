@@ -1,0 +1,116 @@
+import { faqs } from './content'
+import {
+  absoluteUrl,
+  CONTACT_EMAIL,
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_LOGO,
+  SITE_NAME,
+  SITE_URL,
+} from './site'
+
+const organizationId = `${SITE_URL}/#organization`
+const websiteId = `${SITE_URL}/#website`
+
+export function organizationSchema() {
+  return {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: SITE_NAME,
+    url: absoluteUrl('/'),
+    description: SITE_DESCRIPTION,
+    email: CONTACT_EMAIL,
+    logo: {
+      '@type': 'ImageObject',
+      url: SITE_LOGO.url,
+      width: SITE_LOGO.width,
+      height: SITE_LOGO.height,
+      caption: SITE_LOGO.alt,
+    },
+    image: {
+      '@type': 'ImageObject',
+      url: OG_IMAGE.url,
+      width: OG_IMAGE.width,
+      height: OG_IMAGE.height,
+      caption: OG_IMAGE.alt,
+    },
+  }
+}
+
+export function websiteSchema() {
+  return {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: absoluteUrl('/'),
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    inLanguage: 'en',
+    publisher: { '@id': organizationId },
+  }
+}
+
+export function webPageSchema({
+  path,
+  name,
+  description,
+  dateModified,
+}: {
+  path: string
+  name: string
+  description: string
+  dateModified?: string
+}) {
+  const url = absoluteUrl(path)
+
+  return {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': organizationId },
+    publisher: { '@id': organizationId },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: OG_IMAGE.url,
+      width: OG_IMAGE.width,
+      height: OG_IMAGE.height,
+      caption: OG_IMAGE.alt,
+    },
+    ...(dateModified ? { dateModified } : {}),
+  }
+}
+
+export function faqPageSchema() {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${absoluteUrl('/')}#faq`,
+    isPartOf: { '@id': websiteId },
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  }
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  }
+}
+
+export function graphSchema(nodes: Record<string, unknown>[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': nodes,
+  }
+}
