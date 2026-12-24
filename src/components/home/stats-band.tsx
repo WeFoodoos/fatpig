@@ -1,12 +1,15 @@
+import { CountUp } from '@/components/count-up'
 import { stats } from '@/lib/content'
 
 export function StatsBand() {
   return (
     <div className="band">
       <section className="stats" aria-label="Fatpig Fund in numbers" data-reveal>
-        {stats.map((stat) => (
+        {stats.map((stat, index) => (
           <div key={stat.label}>
-            <strong>{stat.value}</strong>
+            <strong>
+              <CountUp value={stat.value} delay={index * 140} />
+            </strong>
             {stat.label}
           </div>
         ))}

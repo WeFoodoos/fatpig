@@ -258,3 +258,4 @@ nav{gap:20px}
 .end-lead{margin-inline:auto;max-width:44ch}
 .end-art{justify-self:center;max-width:min(46vw,340px)}
 }
+.stats .count-up{font-variant-numeric:tabular-nums}
