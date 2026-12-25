@@ -12,10 +12,10 @@ import { buildPageMetadata } from '@/lib/metadata'
 import { CONTENT_LAST_UPDATED, SITE_DESCRIPTION } from '@/lib/site'
 import { graphSchema, webPageSchema } from '@/lib/structured-data'
 
-const title = 'Early-Stage Startup Funding up to ₹25 Lakh | Fatpig Fund'
-const socialTitle = 'Early-Stage Startup Funding | Fatpig Fund'
+const title = 'Pre-seed Startup Funding up to ₹25 Lakh | Fatpig Fund'
+const socialTitle = 'Pre-seed Startup Funding | Fatpig Fund'
 const socialDescription =
-  'Get up to ₹25 lakh in early-stage funding plus help with hiring, operations, compliance and legal needs.'
+  'Get up to ₹25 lakh in pre-seed funding plus help with hiring, operations, compliance and legal needs.'
 
 export const metadata: Metadata = buildPageMetadata({
   title,

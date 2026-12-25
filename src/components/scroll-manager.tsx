@@ -1,6 +1,11 @@
 'use client'
 
 import { useEffect } from 'react'
+import { NAVIGATE_EVENT } from '@/lib/events'
+
+function announceNavigation() {
+  window.dispatchEvent(new Event(NAVIGATE_EVENT))
+}
 
 function decodeHash(hash: string) {
   try {
@@ -31,8 +36,10 @@ export function ScrollManager() {
 
       if (!url.hash || url.hash === '#') {
         event.preventDefault()
+        event.stopPropagation()
         if (window.location.hash) window.history.pushState(null, '', url.pathname + url.search)
         window.scrollTo({ top: 0, behavior })
+        announceNavigation()
         return
       }
 
@@ -40,12 +47,17 @@ export function ScrollManager() {
       if (!target) return
 
       event.preventDefault()
+      // Stop the event before next/link's own click handler (which calls preventDefault and
+      // jumps instantly) sees it. Capture phase runs before handlers bound on the anchor.
+      event.stopPropagation()
 
       target.scrollIntoView({ behavior, block: 'start' })
 
       if (url.hash !== window.location.hash) {
         window.history.pushState(null, '', url.hash)
       }
+
+      announceNavigation()
 
       if (target.getAttribute('aria-hidden') === 'true') return
 
@@ -56,8 +68,8 @@ export function ScrollManager() {
       target.focus({ preventScroll: true })
     }
 
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
   }, [])
 
   return null

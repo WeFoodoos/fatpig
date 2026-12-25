@@ -1,20 +1,36 @@
 export const SITE_NAME = 'Fatpig Fund'
 export const SITE_DESCRIPTION =
-  'Fatpig Fund backs early-stage startups with up to ₹25 lakh in funding and practical support for hiring, operations, compliance and legal needs.'
-export const LEGAL_LAST_UPDATED = '2026-12-24'
-export const LEGAL_LAST_UPDATED_LABEL = '24 December 2026'
-export const CONTENT_LAST_UPDATED = '2026-12-24'
-export const CONTENT_LAST_UPDATED_LABEL = '24 December 2026'
+  'Fatpig Fund backs early-stage founders with pre-seed funding of up to ₹25 lakh plus practical support for hiring, operations, compliance and legal needs.'
+export const LEGAL_LAST_UPDATED = '2026-12-25'
+export const LEGAL_LAST_UPDATED_LABEL = '25 December 2026'
+export const CONTENT_LAST_UPDATED = '2026-12-25'
+export const CONTENT_LAST_UPDATED_LABEL = '25 December 2026'
 
 export const CONTACT_EMAIL = 'connect.foodoos@gmail.com'
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`
 
-function resolveSiteUrl() {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim()
-  if (configured) return configured.replace(/\/+$/, '')
+function normalizeSiteUrl(value: string) {
+  const withProtocol = /^https?:\/\//i.test(value) ? value : `https://${value}`
+  return withProtocol.replace(/\/+$/, '')
+}
 
-  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL
-  if (vercelHost) return `https://${vercelHost.replace(/\/+$/, '')}`
+function resolveSiteUrl() {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.SITE_URL?.trim()
+  if (configured) return normalizeSiteUrl(configured)
+
+  // Vercel exposes the production domain on every deployment (including previews) so shared
+  // preview links still get a real canonical instead of localhost.
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+    process.env.VERCEL_BRANCH_URL ??
+    process.env.VERCEL_URL
+  if (vercelHost) return normalizeSiteUrl(vercelHost)
+
+  if (process.env.NODE_ENV === 'production' && !process.env.VERCEL) {
+    throw new Error(
+      'Set NEXT_PUBLIC_SITE_URL (for example https://your-domain.com) before running a production build outside Vercel. Canonical, Open Graph, sitemap and robots URLs all depend on it.',
+    )
+  }
 
   return 'http://localhost:3000'
 }
@@ -26,8 +42,10 @@ export function absoluteUrl(path = '/') {
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 }
 
+export const OG_IMAGE_PATH = '/og-image.png?v=2'
+
 export const OG_IMAGE = {
-  url: `${SITE_URL}/og-image.png?v=2`,
+  url: absoluteUrl(OG_IMAGE_PATH),
   width: 1200,
   height: 630,
   alt: 'Fatpig Fund — pre-seed funding up to ₹25 lakh',

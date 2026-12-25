@@ -8,7 +8,7 @@ The single source of truth for how the Fatpig Fund site looks, sounds and is bui
 
 ## 1. The idea in one line
 
-**A plain-speaking funding partner with a playful pig as its mascot.** Serious, honest money copy set in heavy tight black type on warm paper — broken up by blush-pink bands and one hand-drawn pig doing founder work on a cloud.
+**A plain-speaking pre-seed funding partner with a playful pig as its mascot.** Serious, honest money copy set in heavy tight black type on warm paper — broken up by blush-pink bands and one hand-drawn pig doing founder work on a cloud.
 
 Design principles, in priority order:
 
@@ -75,6 +75,7 @@ Rules:
 
 - **Shell:** `width: min(88%, 1220px); margin-inline: auto`. FAQ page uses `min(88%, 1100px)`; legal pages `width: 88%; max-width: 760px`. Nothing is full-bleed except the coloured bands (`.hero-band`, `.band`, `.end`, `.site-footer`).
 - **Header:** sticky, `z-index: 60`, white surface, 1px ink hairline under the nav line, nav height `clamp(64px, 11svh, 90px)` (mobile `padding: 18px 0`). It **hides on scroll down** (`.is-hidden` → `translateY(-100%)`) and reappears on scroll up or focus. Global `scroll-padding-top: calc(clamp(64px, 11svh, 90px) + 28px)` (`104px` on mobile) clears the header for anchor jumps. `html` keeps `scroll-behavior: auto` so route changes reset scroll instantly; `ScrollManager` handles smooth same-page jumps.
+  - **Mobile header (≤580px):** the three text links (`.nav-links`) are hidden and a 44px pill `.menu-toggle` button (lucide `Menu`/`X`, 2px ink border, paper fill) toggles a `.mobile-menu` panel below the nav line. The panel lists Support, Pitch guide and FAQ as full-width outline pills (48px tall); `aria-expanded`/`aria-controls` are set, Escape closes it and returns focus to the toggle, and it closes after any link (including same-page `#hash` links, via the `site:navigate` event). The Apply CTA stays visible in the nav row.
 - **Hero:** two-column grid `52% / 48%` on ≥761px, vertically centred, `min-height: min(720px, calc(100svh - 92px))`; art on the right capped at `min(61svh, 476px)` tall. On mobile it stacks and centres (headline → copy → CTA → mascot).
 - **Rhythm:** sections breathe hard — `padding: 80px 0` for `.row`, `104px 0` for `#support`, `84px 0` for `.end`. On mobile these drop to 46–64px. Generous vertical padding is the site's main "luxury" cue; do not compress it.
 - **Section patterns:**
@@ -86,7 +87,7 @@ Rules:
 - **Radius:** only two values — `999px` for pills/buttons/chips, `28px` for cards (24px on mobile). Everything else is square.
 - **Borders:** `2px solid #191716` for CTAs, outline pills and structural rules; `1px` hairlines (`#bbb6af` / `#d9d3cd`) between list items; `3px dotted #d64174` only for the process timeline connector.
 - **Grid vs flex:** CSS Grid for the 2D page skeletons above; flexbox for rows of buttons, nav, footer, and inline alignment. Avoid absolute positioning except for the step counter, timeline connector and FAQ plus/minus glyph.
-- **Breakpoints in use:** `960px` (support & flip rows collapse), `860px` (overview, FAQ groups), `760px` (mobile: header simplification, stacked/centred sections, smaller art), `640px` (FAQ page), `480px` (footer pills). Mobile state is centred and stacked; desktop is asymmetric.
+- **Breakpoints in use:** `960px` (support & flip rows collapse), `860px` (overview, FAQ groups), `760px` (mobile: stacked/centred sections, smaller art), `640px` (FAQ page), `580px` (mobile header switches to the `.menu-toggle` + `.mobile-menu` panel), `480px` (footer pills wrap to a second row when needed). Mobile state is centred and stacked; desktop is asymmetric.
 - **Touch targets:** minimum `44px` height for every link, button and pill; `touch-action: manipulation` globally.
 
 ---
@@ -98,15 +99,15 @@ All styling is hand-written plain CSS in `src/app/globals.css` and applied with 
 | Component | File | Key classes | Notes |
 | --- | --- | --- | --- |
 | `Layout` | `src/components/layout/layout.tsx` | — | Wraps every page: header + `<main id="main-content">` + footer + scroll reveal. Props: `current`, `mainClassName`. |
-| `SiteHeader` | `src/components/layout/site-header.tsx` | `header`, `.navline`, `nav`, `.logo`, `.cta` | Client component. Logo + 3 anchor links + "Apply" CTA. Hides on scroll down. |
+| `SiteHeader` | `src/components/layout/site-header.tsx` | `header`, `.navline`, `nav`, `.nav-links`, `.logo`, `.cta`, `.menu-toggle`, `.mobile-menu` | Client component. Logo + 3 anchor links + "Apply" CTA; below 580px the links collapse into a pill menu toggle that opens `.mobile-menu`. Hides on scroll down. |
 | `SiteFooter` | `src/components/layout/site-footer.tsx` | `.site-footer`, `.footer-inner`, `.footer-tagline`, `.footer-nav`, `.footer-bottom` | Blush band, 2px ink top border, centred stack, pill links, "Back to top". |
 | `LogoMark` | `src/components/layout/logo-mark.tsx` | `.logo svg`, `.fill-brand` | Inline pig-head SVG, blush fill, rounded wordmark "Fatpig Fund". |
 | `ScrollReveal` | `src/components/layout/scroll-reveal.tsx` | `[data-reveal]`, `.reveal-ready`, `.is-visible` | Client component, IntersectionObserver. Adds `data-reveal` reveals to all pages via Layout. |
-| `ScrollManager` | `src/components/scroll-manager.tsx` | `[data-scroll-instant]` | Client component mounted once in the root layout. Smooth-scrolls same-page hash links (offset handled by `scroll-padding-top`), scrolls to the top for same-page links without a hash, pushes the new hash to history and moves focus to the target. Native anchor navigation for route changes stays instant. |
+| `ScrollManager` | `src/components/scroll-manager.tsx` | `[data-scroll-instant]` | Client component mounted once in the root layout. Listens in the **capture** phase so it runs before `next/link`'s click handler, then stops propagation: smooth-scrolls same-page hash links (offset handled by `scroll-padding-top`), scrolls to the top for same-page links without a hash, pushes the new hash to history, moves focus to the target and dispatches the `site:navigate` event (`src/lib/events.ts`) so the header menu can close. Native anchor navigation for route changes stays instant. |
 | Primary button | markup `.cta` | `.cta` | Solid ink pill, bold text, 2px ink border, `padding: 19px 31px`, hover → white fill + ink text. Nav variant is smaller. `.end-cta` is the inverted blush version. |
 | Outline button | markup `.guide-link` | `.guide-link` | Paper fill, 2px ink pill, bold, lucide arrow icon; hover → ink fill. |
 | Kicker chip | markup `.overview-kicker`, `.support-kicker`, `.faq-page-kicker` | pill, blush fill | Uppercase 12px bold, letter-spacing `.13em`. Inside the blush card it flips to paper fill. |
-| Stats band | `src/components/home/stats-band.tsx` | `.band`, `.stats`, `CountUp` | Ink band, 3 equal columns, blush tabular numbers counting up, `#ffffff66` dividers. |
+| Stats band | `src/components/home/stats-band.tsx` | `.band`, `.stats`, `CountUp` | Ink band, 3 equal columns, blush tabular numbers counting up, `#ffffff66` dividers. `CountUp` renders the static value in a `.sr-only` span (the animated span is `aria-hidden`), only animates the digits (the full value is restored at the end, so "48 Hours" never counts "1 Hours"), and uses the same `rootMargin` as `ScrollReveal` with threshold 0 so the count always starts before the reveal fades in. |
 | Overview | `src/components/home/overview.tsx` | `.overview`, `.eligibility-card`, `.process` | Eligibility card + numbered steps (44px blush circles, dotted rose connector). |
 | Support list | `src/components/home/support-section.tsx` | `#support`, `.services`, `.service`, `.service-icon` | Rows separated by `#d9d3cd` hairlines; 44px blush circle holds a 20px lucide icon (`strokeWidth 2.25`). |
 | Pitch list | `src/components/home/pitch-guide.tsx` | `.row.row-flip`, `article` | Mirrored row; articles separated by `#bbb6af` hairline. |
@@ -115,7 +116,7 @@ All styling is hand-written plain CSS in `src/app/globals.css` and applied with 
 | Hero art | `src/components/pig-flight-art.tsx` | `.art` | Inline SVG pig in flight (no raster hero). |
 | FAQ page blocks | `src/app/faq/page.tsx` | `.faq-page`, `.faq-hero`, `.faq-topics`, `.faq-group`, `.faq-page-cta` | Narrower shell, pill topic jump links with count badges, blush CTA card. |
 | Legal pages | `src/app/terms/page.tsx`, `src/app/privacy/page.tsx` | `.legal` | 760px column, `h1` + `h2` (29px) + paragraphs, underlined inline links. |
-| 404 | `src/app/not-found.tsx` | `.legal` | Reuses the legal column. |
+| 404 | `src/app/not-found.tsx` | `.legal` | Reuses the legal column. Has its own metadata (title, description, OG/Twitter) and `robots: noindex, follow`. |
 | Interaction flourishes | `src/components/click-flow.tsx` | `.click-flow-bar`, `.click-ripple` | Rose shimmer bar + ripple on click; hidden under reduced motion. |
 
 Icons: **lucide-react only** (`ArrowRight`, `ArrowUpRight`, `ArrowUp`, `UserPlus`, `ListChecks`, `ShieldCheck`, `Scale`), size 17–20px, `strokeWidth 2.25–2.5`, `aria-hidden`. Never emoji, never mixed icon sets.
@@ -161,15 +162,15 @@ Rules: animate only `transform`, `opacity` and `grid-template-rows`; wrap entran
 
 | Fact | Value |
 | --- | --- |
-| Funding | Up to **₹25 lakh (₹25,00,000)** per selected startup; final amount and terms in a signed investment agreement |
-| Stage & sector | Early-stage founders building or growing a startup; all sectors |
+| Funding | **Pre-seed funding** of up to **₹25 lakh (₹25,00,000)** per selected startup; final amount, structure and terms in a signed investment agreement |
+| Stage & sector | Early-stage founders building or growing a startup (pre-seed stage); all sectors |
 | Support | Hiring, operations, compliance, legal support |
-| Stats | 10+ startups funded · 300+ applications received · 48 Hours response time |
+| Stats | 10+ startups funded · 300+ applications received · 48 Hours target response time — always "we aim to reply within 48 hours", never a guarantee |
 | Process | 1. Send your pitch → 2. Review and follow-up → 3. Agree on terms and receive funding |
 | Contact | connect.foodoos@gmail.com |
 | Application | Google Form when `APPLICATION_FORM_URL` is set; otherwise "Applications are open" with a pitch-guide CTA |
 
-**Never invent:** application deadlines, cheque sizes above ₹25 lakh, sector restrictions, office locations, team names, portfolio companies, interest rates, equity percentages. **Never promise funding or imply applying guarantees investment** — always "may follow up", "separate signed agreement".
+**Never invent:** application deadlines, cheque sizes above ₹25 lakh, sector restrictions, office locations, team names, portfolio companies, interest rates, equity percentages, registered entity names or addresses, or equity/debt/grant structures. **Never promise funding or imply applying guarantees investment** — always "may follow up", "separate signed agreement". The FAQ and `llms.ts` say plainly that terms are not published and are set in the investment agreement.
 
 **CTA labels:** `Apply`, `Apply for funding`, `Open application form`, `Pitch Now`, `Read the pitch guide`, `See the pitch guide`. One primary CTA per section; pills, bold, never sentence-case small print.
 
@@ -182,7 +183,8 @@ Rules: animate only `transform`, `opacity` and `grid-template-rows`; wrap entran
 - Skip link to `#main-content`; `Layout` always renders `<main id="main-content">`.
 - One `h1` per page; sections labelled with `aria-labelledby` or `aria-label`.
 - Visible focus: `outline: 2px solid #191716; outline-offset: 3px` (blush outline on ink surfaces).
-- All interactive elements ≥44px tall, keyboard reachable, native `<button>`/`<a>` (accordion trigger is a real button with `aria-expanded`/`aria-controls`).
+- All interactive elements ≥44px tall, keyboard reachable, native `<button>`/`<a>` (accordion trigger is a real button with `aria-expanded`/`aria-controls`; the mobile `.menu-toggle` is a real button with `aria-expanded`/`aria-controls`, closes on Escape and returns focus to itself).
+- Animated stat numbers keep the published value in a `.sr-only` span and hide the counting span with `aria-hidden="true"`, so assistive tech reads "48 Hours" once, never intermediate counts.
 - Decorative icons `aria-hidden="true"`; mascot images have descriptive alt text; alt never repeats adjacent copy.
 - Contrast: ink `#191716` on paper `#fffef8` ≈ 15.7:1; ink on blush ≈ 12.9:1; muted `#49433f` on paper ≈ 9.4:1; `#d9d3cd` on ink ≈ 12.4:1; blush numbers on ink ≈ 12.9:1. Do not put blush/rose text on paper.
 - `prefers-reduced-motion` honoured everywhere; no content hidden behind animation.
@@ -221,24 +223,29 @@ src/
 │   └── click-flow.tsx      Click shimmer / ripple
 └── lib/                    site.ts (constants), content.ts (copy data),
                             routes.ts (public route registry), metadata.ts,
-                            structured-data.ts, llms.ts
+                            structured-data.ts, llms.ts, events.ts (site:navigate)
+tests/e2e/                  Playwright smoke tests (home, FAQ, 404, mobile menu, overflow)
 public/
 ├── images/                 Mascot PNGs (transparent)
 ├── logo.png, og-image.png
+eslint.config.mjs, .prettierrc, playwright.config.ts, .github/workflows/ci.yml
 ```
 
 Rules for new code:
 
 - **Pages never import header/footer directly** — wrap in `<Layout>` and pass `mainClassName`.
 - Page chrome changes happen in `src/components/layout/`; section changes in `src/components/home/` or `src/components/faq/`; copy in `src/lib/`.
-- New CSS goes in `src/app/globals.css` using the palette above, following the existing flat naming (`block`, `.block-part`, `.is-state`). Keep the minified/unformatted style of the file or format consistently — don't mix Tailwind or CSS modules in.
-- Every page: metadata via `buildPageMetadata`, a `JsonLd` graph, and an entry in `src/lib/routes.ts` — sitemap, robots, JSON-LD navigation and `llms.txt` all update from that one entry.
+- New CSS goes in `src/app/globals.css` using the palette above, following the existing flat naming (`block`, `.block-part`, `.is-state`). The file is kept Pretty-printed by Prettier — run `pnpm format` before committing — and never mixes in Tailwind or CSS modules.
+- Every page: metadata via `buildPageMetadata`, a `JsonLd` graph, and an entry in `src/lib/routes.ts` — sitemap, robots, JSON-LD navigation and `llms.txt` all update from that one entry. Pages with a breadcrumb pass `breadcrumb: true` to `webPageSchema` so the WebPage references the BreadcrumbList's `@id`; `inSiteNav` controls whether a route appears in the WebSite navigation (only Home and Founder FAQ do).
+- `alternates.types` (the `llms.txt` links) is only emitted for the homepage; other pages are not markdown alternates of the site-wide files.
+- Every production non-Vercel build needs `NEXT_PUBLIC_SITE_URL` (or `SITE_URL`); `resolveSiteUrl()` falls back to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_BRANCH_URL` / `VERCEL_URL` on Vercel and throws instead of silently emitting `localhost` canonicals.
 
 ---
 
 ## 11. Social & OG image
 
-- Static file `public/og-image.png`, **1200×630**, blush (`#ffcee0`) background, ink headline "Pre-seed funding up to ₹25 lakh.", Fatpig mascot, logo lockup. Referenced from `OG_IMAGE` in `src/lib/site.ts` with `?v=` cache-buster — bump the version whenever the image changes.
+- Static file `public/og-image.png`, **1200×630**, blush (`#ffcee0`) background, ink headline "Pre-seed funding up to ₹25 lakh.", Fatpig mascot, logo lockup. Referenced from `OG_IMAGE` in `src/lib/site.ts` via `OG_IMAGE_PATH` (`/og-image.png?v=2`) — the same constant feeds metadata and the sitemap image list, so bump the version in one place whenever the image changes.
+- `src/app/apple-icon.png` is 180×180; `src/app/icon.png` and `public/logo.png` are 512×512.
 - Alt text lives in `OG_IMAGE.alt`; keep it a plain statement of the offer.
 - Social titles/descriptions are set per page via `socialTitle` / `socialDescription` in `buildPageMetadata` and are shorter than the meta title/description.
 
@@ -274,3 +281,21 @@ When asked to redesign, restyle, or build a new page/section:
 - No default card-grid layouts, left-border accent stripes, or numbered markers unless it is an actual sequence (the funding process is the only numbered sequence on the site).
 - No claims beyond section 8: no promised funding, invented deadlines, offices, portfolio names, or cheque sizes over ₹25 lakh.
 - Don't remove the skip link, focus styles, `aria` attributes, `prefers-reduced-motion` guards, or the layout's single `<main id="main-content">`.
+
+---
+
+## 13. Tooling & quality gates
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` / `pnpm build` / `pnpm start` | Next.js dev, production build, production server |
+| `pnpm lint` / `pnpm lint:fix` | ESLint (flat config, `eslint-config-next` core-web-vitals + TypeScript) |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm format` / `pnpm format:check` | Prettier (`semi: false`, single quotes, width 100) |
+| `pnpm test` | Playwright smoke tests in `tests/e2e/` — spins up `pnpm dev` unless `PW_SERVER=start` (uses the built app via `pnpm start`) |
+
+- **Playwright coverage:** home hero/stats/metadata + WebSite nav list, stat counters settling, same-page hash link focus/hash/scroll, FAQ accordion, FAQ page JSON-LD (`@id` breadcrumb link, ≥10 FAQs) and topic chips, 404 metadata + `noindex`, mobile menu (open, Escape + focus return, navigate, same-page close), no horizontal overflow and footer pills within the viewport at 320/360/390px.
+- **CI:** `.github/workflows/ci.yml` runs `pnpm install --frozen-lockfile` → `format:check` → `lint` → `typecheck` → `build` → Playwright (against `pnpm start`) on every pull request and push to `main`. The CI build sets a placeholder `NEXT_PUBLIC_SITE_URL` (`https://fatpigfund.example`) because the build refuses to fall back to localhost outside Vercel.
+- **CSP:** `next.config.mjs` uses the config `phase` (`PHASE_DEVELOPMENT_SERVER`) — not `NODE_ENV` — to decide whether `'unsafe-eval'` is added, so production servers keep the strict policy even when `NODE_ENV` is unset.
+- **Analytics:** `@vercel/analytics` (`<Analytics />` in the root layout) is cookieless and same-origin, so it works under the current CSP; the Privacy Policy describes it. It only renders when `VERCEL=1` (set on Vercel deployments) — outside Vercel the `/_vercel/insights/script.js` script is not served (404 in local prod builds, external debug script blocked by CSP in dev), so it stays off there.
+- **Manual browser check:** before shipping a visual change, confirm 390px and 1440px layouts, mobile menu, focus rings, reduced-motion, and CSP console (no violations).

@@ -1,4 +1,4 @@
-import { CONTENT_LAST_UPDATED, LEGAL_LAST_UPDATED } from './site'
+import { CONTENT_LAST_UPDATED, LEGAL_LAST_UPDATED, OG_IMAGE_PATH } from './site'
 
 type ChangeFrequency = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'
 
@@ -10,6 +10,8 @@ export type SiteRoute = {
   changeFrequency: ChangeFrequency
   priority: number
   indexable: boolean
+  /** Listed in the WebSite structured-data navigation (primary top-level pages only). */
+  inSiteNav: boolean
   images: string[]
 }
 
@@ -17,13 +19,15 @@ export const siteRoutes: SiteRoute[] = [
   {
     path: '/',
     name: 'Home',
-    description: 'funding overview, eligibility, process, support, pitch guide and application status.',
+    description:
+      'funding overview, eligibility, process, support, pitch guide and application status.',
     lastModified: CONTENT_LAST_UPDATED,
     changeFrequency: 'monthly',
     priority: 1,
     indexable: true,
+    inSiteNav: true,
     images: [
-      '/og-image.png',
+      OG_IMAGE_PATH,
       '/images/support-pig.png',
       '/images/pitch-pig.png',
       '/images/faq-pig.png',
@@ -39,7 +43,8 @@ export const siteRoutes: SiteRoute[] = [
     changeFrequency: 'monthly',
     priority: 0.8,
     indexable: true,
-    images: ['/og-image.png', '/images/faq-pig.png', '/images/faq-answer-pig.webp'],
+    inSiteNav: true,
+    images: [OG_IMAGE_PATH, '/images/faq-answer-pig.webp'],
   },
   {
     path: '/terms',
@@ -49,7 +54,8 @@ export const siteRoutes: SiteRoute[] = [
     changeFrequency: 'yearly',
     priority: 0.3,
     indexable: true,
-    images: ['/og-image.png'],
+    inSiteNav: false,
+    images: [OG_IMAGE_PATH],
   },
   {
     path: '/privacy',
@@ -59,7 +65,8 @@ export const siteRoutes: SiteRoute[] = [
     changeFrequency: 'yearly',
     priority: 0.3,
     indexable: true,
-    images: ['/og-image.png'],
+    inSiteNav: false,
+    images: [OG_IMAGE_PATH],
   },
 ]
 

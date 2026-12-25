@@ -14,8 +14,8 @@ export function SiteFooter() {
           {SITE_NAME}
         </Link>
         <p className="footer-tagline">
-          Early-stage startup funding up to ₹25&nbsp;lakh, with hands-on support for hiring,
-          operations, compliance and legal needs.
+          Pre-seed funding up to ₹25&nbsp;lakh for early-stage founders, with hands-on support for
+          hiring, operations, compliance and legal needs.
         </p>
         <nav className="footer-nav" aria-label="Footer">
           <Link href="/faq">FAQ</Link>

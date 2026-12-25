@@ -107,7 +107,9 @@ export function ClickFlow() {
         const anchor = target as HTMLAnchorElement
         const rawHref = anchor.getAttribute('href') ?? ''
         const isExternal =
-          anchor.target === '_blank' || anchor.hasAttribute('download') || /^(mailto:|tel:)/.test(rawHref)
+          anchor.target === '_blank' ||
+          anchor.hasAttribute('download') ||
+          /^(mailto:|tel:)/.test(rawHref)
 
         if (isExternal) {
           finishFlow(360)

@@ -17,7 +17,12 @@ export function ApplySection() {
               : 'Applications are open. Use the pitch guide to shape who needs your product, what you’ve learned and what funding would unlock.'}
           </p>
           {hasForm ? (
-            <a className="cta end-cta" href={APPLICATION_FORM_URL} target="_blank" rel="noopener noreferrer">
+            <a
+              className="cta end-cta"
+              href={APPLICATION_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Open application form
               <ArrowUpRight size={18} strokeWidth={2.5} aria-hidden="true" />
             </a>
@@ -28,8 +33,9 @@ export function ApplySection() {
             </Link>
           )}
           <p className="end-legal">
-            Read our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>{' '}
-            before applying.
+            Read our <Link href="/terms">Terms</Link> and{' '}
+            <Link href="/privacy">Privacy Policy</Link> before applying. We only use your details to
+            review your pitch and follow up.
           </p>
         </div>
         <div className="end-art">

@@ -3,7 +3,7 @@ import { APPLICATION_FORM_URL } from './site'
 export const stats = [
   { value: '10+', label: 'Startups funded' },
   { value: '300+', label: 'Applications received' },
-  { value: '48 Hours', label: 'Response time' },
+  { value: '48 Hours', label: 'Target response time' },
 ]
 
 export const processSteps = [
@@ -96,7 +96,7 @@ export const faqs = [
     topic: 'funding' as FaqTopicId,
     question: 'Who can apply for funding?',
     answer:
-      'Early-stage founders in any sector can apply if they are building or growing a startup and seeking funding. Tell us who needs your product, what you’ve learned so far and what funding would help you achieve next.',
+      'Early-stage founders in any sector can apply if they are building or growing a startup and raising pre-seed funding. Tell us who needs your product, what you’ve learned so far and what funding would help you achieve next.',
   },
   {
     topic: 'pitch' as FaqTopicId,
@@ -128,5 +128,23 @@ export const faqs = [
     answer: APPLICATION_FORM_URL
       ? `Submit your pitch through our online application form: ${APPLICATION_FORM_URL}. We review every application and may reach out to discuss your plans or request more details.`
       : 'Applications are open. Start with the pitch guide to prepare your team, your customer and your next milestone.',
+  },
+  {
+    topic: 'funding' as FaqTopicId,
+    question: 'How long does it take to hear back?',
+    answer:
+      'We aim to reply within 48 hours of your application. Some pitches need a closer look or follow-up questions, and applying does not guarantee a response, meeting or investment.',
+  },
+  {
+    topic: 'funding' as FaqTopicId,
+    question: 'What can the funding be used for?',
+    answer:
+      'Funding is up to ₹25 lakh for each selected startup. In your pitch, tell us how much you’re raising and what it would pay for — a concrete milestone, like getting a working prototype into the hands of five customers.',
+  },
+  {
+    topic: 'funding' as FaqTopicId,
+    question: 'Is the funding equity, debt or a grant?',
+    answer:
+      'We don’t publish fixed terms on this site. If we invite you to proceed, the amount, structure and terms are set out in an investment agreement that you sign before any funds are released.',
   },
 ]

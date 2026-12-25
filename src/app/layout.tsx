@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { Analytics } from '@vercel/analytics/next'
 import { ClickFlow } from '@/components/click-flow'
 import { JsonLd } from '@/components/json-ld'
 import { ScrollManager } from '@/components/scroll-manager'
@@ -6,7 +7,7 @@ import { absoluteUrl, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/
 import { graphSchema, organizationSchema, websiteSchema } from '@/lib/structured-data'
 import './globals.css'
 
-const defaultTitle = 'Early-Stage Startup Funding up to ₹25 Lakh | Fatpig Fund'
+const defaultTitle = 'Pre-seed Startup Funding up to ₹25 Lakh | Fatpig Fund'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -47,6 +48,10 @@ export const viewport: Viewport = {
 
 const siteJsonLd = graphSchema([organizationSchema(), websiteSchema()])
 
+// The analytics script is only served from /_vercel on Vercel deployments. Outside Vercel it
+// would 404 in production builds and, in dev, request an external debug script the CSP blocks.
+const analyticsEnabled = process.env.VERCEL === '1'
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -63,6 +68,7 @@ export default function RootLayout({
         {children}
         <ScrollManager />
         <ClickFlow />
+        {analyticsEnabled ? <Analytics /> : null}
       </body>
     </html>
   )

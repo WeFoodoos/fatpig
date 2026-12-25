@@ -13,6 +13,10 @@ import {
 const organizationId = `${SITE_URL}/#organization`
 const websiteId = `${SITE_URL}/#website`
 
+export function breadcrumbId(path: string) {
+  return `${absoluteUrl(path)}#breadcrumb`
+}
+
 export function organizationSchema() {
   return {
     '@type': 'Organization',
@@ -52,11 +56,13 @@ export function websiteSchema() {
     description: SITE_DESCRIPTION,
     inLanguage: 'en-IN',
     publisher: { '@id': organizationId },
-    siteNavigationElement: indexableRoutes.map((route) => ({
-      '@type': 'SiteNavigationElement',
-      name: route.name,
-      url: absoluteUrl(route.path),
-    })),
+    siteNavigationElement: indexableRoutes
+      .filter((route) => route.inSiteNav)
+      .map((route) => ({
+        '@type': 'SiteNavigationElement',
+        name: route.name,
+        url: absoluteUrl(route.path),
+      })),
   }
 }
 
@@ -65,11 +71,13 @@ export function webPageSchema({
   name,
   description,
   dateModified,
+  breadcrumb = false,
 }: {
   path: string
   name: string
   description: string
   dateModified?: string
+  breadcrumb?: boolean
 }) {
   const url = absoluteUrl(path)
 
@@ -90,6 +98,7 @@ export function webPageSchema({
       height: OG_IMAGE.height,
       caption: OG_IMAGE.alt,
     },
+    ...(breadcrumb ? { breadcrumb: { '@id': breadcrumbId(path) } } : {}),
     ...(dateModified ? { dateModified } : {}),
   }
 }
@@ -112,8 +121,11 @@ export function faqPageSchema(path = '/faq') {
 }
 
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  const current = items[items.length - 1]
+
   return {
     '@type': 'BreadcrumbList',
+    '@id': current ? breadcrumbId(current.path) : undefined,
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,

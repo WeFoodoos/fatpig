@@ -18,32 +18,48 @@ export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
     const match = value.match(COUNTABLE)
     if (!element || !match) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!('IntersectionObserver' in window)) return
 
     const [, prefix, digits, suffix] = match
     const target = Number(digits)
     if (!Number.isFinite(target) || target <= 0) return
 
+    const full = `${prefix}${digits}${suffix}`
+    const zero = `${prefix}0${suffix}`
     let frame = 0
     let timer: ReturnType<typeof setTimeout> | undefined
+    let started = false
 
     const animate = () => {
       const startedAt = performance.now()
       const step = (now: number) => {
         const progress = Math.min((now - startedAt) / duration, 1)
-        const eased = 1 - (1 - progress) ** 3
-        element.textContent = `${prefix}${Math.round(target * eased)}${suffix}`
-        if (progress < 1) frame = requestAnimationFrame(step)
+        if (progress < 1) {
+          const eased = 1 - (1 - progress) ** 3
+          element.textContent = `${prefix}${Math.round(target * eased)}${suffix}`
+          frame = requestAnimationFrame(step)
+          return
+        }
+        element.textContent = full
       }
       frame = requestAnimationFrame(step)
     }
 
+    // Matches ScrollReveal's rootMargin (0px 0px -8% 0px) with threshold 0, so the count
+    // always starts before the parent reveal fades in — no dependency on the band's height.
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return
+        if (started) return
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          element.textContent = zero
+          return
+        }
+        started = true
         observer.disconnect()
+        element.textContent = zero
         timer = setTimeout(animate, delay)
       },
-      { threshold: 0.4 },
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
     )
     observer.observe(element)
 
@@ -51,12 +67,16 @@ export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
       observer.disconnect()
       clearTimeout(timer)
       cancelAnimationFrame(frame)
+      element.textContent = full
     }
   }, [value, duration, delay])
 
   return (
-    <span ref={ref} className="count-up">
-      {value}
-    </span>
+    <>
+      <span className="sr-only">{value}</span>
+      <span ref={ref} className="count-up" aria-hidden="true">
+        {value}
+      </span>
+    </>
   )
 }

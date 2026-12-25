@@ -6,7 +6,13 @@ export function PigFlightArt() {
       aria-label="A winged pink pig taking flight"
       role="img"
     >
-      <g stroke="#191716" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" fill="#fffef8">
+      <g
+        stroke="#191716"
+        strokeWidth="5"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        fill="#fffef8"
+      >
         <path id="cloud" strokeWidth="3" d="M18 112q-2-20 21-21c1-39 59-45 64 0q27-4 30 21Z" />
         <use href="#cloud" transform="translate(351 243) scale(1.2)" />
         <path

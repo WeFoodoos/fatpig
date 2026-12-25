@@ -15,15 +15,15 @@ import {
 } from '@/lib/site'
 import { breadcrumbSchema, faqPageSchema, graphSchema, webPageSchema } from '@/lib/structured-data'
 
-const title = 'Startup Funding FAQ for Early-Stage Founders | Fatpig Fund'
+const title = 'Pre-seed Funding FAQ for Early-Stage Founders | Fatpig Fund'
 const description =
-  'Answers on how much Fatpig Fund invests, who can apply, what to prepare for a pitch, support beyond funding and how to apply for startup funding.'
+  'Answers on how much pre-seed funding Fatpig Fund offers, who can apply, what to prepare for a pitch, support beyond funding and how to apply.'
 
 export const metadata: Metadata = buildPageMetadata({
   title,
   description,
   path: '/faq',
-  socialTitle: 'Startup Funding FAQ | Fatpig Fund',
+  socialTitle: 'Pre-seed Funding FAQ | Fatpig Fund',
   socialDescription: description,
 })
 
@@ -33,6 +33,7 @@ const faqJsonLd = graphSchema([
     name: title,
     description,
     dateModified: CONTENT_LAST_UPDATED,
+    breadcrumb: true,
   }),
   faqPageSchema('/faq'),
   breadcrumbSchema([
@@ -58,8 +59,8 @@ export default function FaqPage() {
             <p className="faq-page-kicker">Founder FAQ</p>
             <h1>Startup funding questions, answered.</h1>
             <p className="faq-page-lead">
-              How much you can raise, who can apply, what to put in your pitch and what happens
-              after you apply.
+              How much pre-seed funding you can raise, who can apply, what to put in your pitch and
+              what happens after you apply.
             </p>
             <p className="faq-hero-meta">
               <strong>{faqs.length} answers</strong>
@@ -117,8 +118,8 @@ export default function FaqPage() {
           <div>
             <h2 id="faq-page-cta-title">Ready to pitch?</h2>
             <p>
-              Applications are open. Shape your answer with the pitch guide, then apply for
-              funding. Questions can go to <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
+              Applications are open. Shape your answer with the pitch guide, then apply for funding.
+              Questions can go to <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
             </p>
           </div>
           <div className="faq-page-actions">

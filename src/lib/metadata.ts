@@ -29,18 +29,25 @@ export function buildPageMetadata({
   socialDescription,
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path)
+  const isHome = path === '/'
 
   return {
     title: { absolute: title },
     description,
     alternates: {
       canonical: url,
-      types: {
-        'text/markdown': [
-          { url: absoluteUrl('/llms.txt'), title: 'LLM-readable site summary' },
-          { url: absoluteUrl('/llms-full.txt'), title: 'LLM-readable full site reference' },
-        ],
-      },
+      // The site-wide llms.txt files describe the whole site, so they are only an
+      // alternate representation of the homepage — not of every page.
+      ...(isHome
+        ? {
+            types: {
+              'text/markdown': [
+                { url: absoluteUrl('/llms.txt'), title: 'LLM-readable site summary' },
+                { url: absoluteUrl('/llms-full.txt'), title: 'LLM-readable full site reference' },
+              ],
+            },
+          }
+        : {}),
     },
     openGraph: {
       title: socialTitle,
