@@ -172,7 +172,7 @@ Rules: animate only `transform`, `opacity` and `grid-template-rows`; wrap entran
 
 **CTA labels:** `Apply`, `Apply for funding`, `Open application form`, `Pitch Now`, `Read the pitch guide`, `See the pitch guide`. One primary CTA per section; pills, bold, never sentence-case small print.
 
-**Where copy lives:** all shared content (`stats`, `processSteps`, `supportServices`, `pitchTips`, `faqTopics`, `faqs`) in `src/lib/content.ts`; constants, URLs and dates in `src/lib/site.ts`. Update `CONTENT_LAST_UPDATED` / `LEGAL_LAST_UPDATED` whenever visible copy changes; `/llms.txt` and `/llms-full.txt` are generated from these files, so never hard-code facts in JSX.
+**Where copy lives:** all shared content (`stats`, `processSteps`, `supportServices`, `pitchTips`, `faqTopics`, `faqs`) in `src/lib/content.ts`; constants, URLs and dates in `src/lib/site.ts`; the public route list (path, name, description, lastModified, sitemap priority/changeFrequency, images, indexable) in `src/lib/routes.ts`. Update `CONTENT_LAST_UPDATED` / `LEGAL_LAST_UPDATED` whenever visible copy changes; `sitemap.xml`, `robots.txt`, `/llms.txt`, `/llms-full.txt` and the WebSite JSON-LD navigation all read from `routes.ts` plus those dates, so never hard-code page lists or facts in JSX.
 
 ---
 
@@ -185,7 +185,7 @@ Rules: animate only `transform`, `opacity` and `grid-template-rows`; wrap entran
 - Decorative icons `aria-hidden="true"`; mascot images have descriptive alt text; alt never repeats adjacent copy.
 - Contrast: ink `#191716` on paper `#fffef8` ≈ 15.7:1; ink on blush ≈ 12.9:1; muted `#49433f` on paper ≈ 9.4:1; `#d9d3cd` on ink ≈ 12.4:1; blush numbers on ink ≈ 12.9:1. Do not put blush/rose text on paper.
 - `prefers-reduced-motion` honoured everywhere; no content hidden behind animation.
-- SEO surface is part of the design: `buildPageMetadata` for title/description/OG, JSON-LD via `src/lib/structured-data.ts`, `sitemap.ts`, `robots.ts`, `manifest.ts`, `llms.txt` routes.
+- SEO surface is part of the design: `buildPageMetadata` for title/description/OG, JSON-LD via `src/lib/structured-data.ts`, and the central route registry `src/lib/routes.ts` that feeds `sitemap.ts` (with image entries), `robots.ts`, `manifest.ts`, the JSON-LD site navigation and the `llms.txt` routes.
 
 ---
 
@@ -218,7 +218,8 @@ src/
 │   ├── count-up.tsx        Stat counter
 │   └── click-flow.tsx      Click shimmer / ripple
 └── lib/                    site.ts (constants), content.ts (copy data),
-                            metadata.ts, structured-data.ts, llms.ts
+                            routes.ts (public route registry), metadata.ts,
+                            structured-data.ts, llms.ts
 public/
 ├── images/                 Mascot PNGs (transparent)
 ├── logo.png, og-image.png
@@ -229,7 +230,7 @@ Rules for new code:
 - **Pages never import header/footer directly** — wrap in `<Layout>` and pass `mainClassName`.
 - Page chrome changes happen in `src/components/layout/`; section changes in `src/components/home/` or `src/components/faq/`; copy in `src/lib/`.
 - New CSS goes in `src/app/globals.css` using the palette above, following the existing flat naming (`block`, `.block-part`, `.is-state`). Keep the minified/unformatted style of the file or format consistently — don't mix Tailwind or CSS modules in.
-- Every page: metadata via `buildPageMetadata`, a `JsonLd` graph, and an entry in `sitemap.ts` + `llms.ts` when public content changes.
+- Every page: metadata via `buildPageMetadata`, a `JsonLd` graph, and an entry in `src/lib/routes.ts` — sitemap, robots, JSON-LD navigation and `llms.txt` all update from that one entry.
 
 ---
 

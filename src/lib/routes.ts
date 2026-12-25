@@ -1,0 +1,66 @@
+import { CONTENT_LAST_UPDATED, LEGAL_LAST_UPDATED } from './site'
+
+type ChangeFrequency = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'
+
+export type SiteRoute = {
+  path: string
+  name: string
+  description: string
+  lastModified: string
+  changeFrequency: ChangeFrequency
+  priority: number
+  indexable: boolean
+  images: string[]
+}
+
+export const siteRoutes: SiteRoute[] = [
+  {
+    path: '/',
+    name: 'Home',
+    description: 'funding overview, eligibility, process, support, pitch guide and application status.',
+    lastModified: CONTENT_LAST_UPDATED,
+    changeFrequency: 'monthly',
+    priority: 1,
+    indexable: true,
+    images: [
+      '/og-image.png',
+      '/images/support-pig.png',
+      '/images/pitch-pig.png',
+      '/images/faq-pig.png',
+      '/images/cta-pig.png',
+    ],
+  },
+  {
+    path: '/faq',
+    name: 'Founder FAQ',
+    description:
+      'how much funding is available, who can apply, what to prepare for a pitch, support beyond funding and how to apply.',
+    lastModified: CONTENT_LAST_UPDATED,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+    indexable: true,
+    images: ['/og-image.png', '/images/faq-pig.png', '/images/faq-answer-pig.webp'],
+  },
+  {
+    path: '/terms',
+    name: 'Terms of Use',
+    description: 'rules for using the site and applying for funding.',
+    lastModified: LEGAL_LAST_UPDATED,
+    changeFrequency: 'yearly',
+    priority: 0.3,
+    indexable: true,
+    images: ['/og-image.png'],
+  },
+  {
+    path: '/privacy',
+    name: 'Privacy Policy',
+    description: 'how founder information and application responses are handled.',
+    lastModified: LEGAL_LAST_UPDATED,
+    changeFrequency: 'yearly',
+    priority: 0.3,
+    indexable: true,
+    images: ['/og-image.png'],
+  },
+]
+
+export const indexableRoutes = siteRoutes.filter((route) => route.indexable)

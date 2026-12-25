@@ -1,4 +1,5 @@
 import { faqs } from './content'
+import { indexableRoutes } from './routes'
 import {
   absoluteUrl,
   CONTACT_EMAIL,
@@ -51,6 +52,11 @@ export function websiteSchema() {
     description: SITE_DESCRIPTION,
     inLanguage: 'en-IN',
     publisher: { '@id': organizationId },
+    siteNavigationElement: indexableRoutes.map((route) => ({
+      '@type': 'SiteNavigationElement',
+      name: route.name,
+      url: absoluteUrl(route.path),
+    })),
   }
 }
 

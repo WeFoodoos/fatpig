@@ -1,11 +1,10 @@
 import { faqs, pitchTips, processSteps, stats, supportServices } from './content'
+import { indexableRoutes } from './routes'
 import {
   absoluteUrl,
   APPLICATION_FORM_URL,
   CONTACT_EMAIL,
-  CONTENT_LAST_UPDATED,
   CONTENT_LAST_UPDATED_LABEL,
-  LEGAL_LAST_UPDATED,
   SITE_DESCRIPTION,
   SITE_NAME,
 } from './site'
@@ -20,6 +19,18 @@ function applicationStatus() {
 
 function faqBlock() {
   return faqs.map((faq) => `### ${faq.question}\n\n${faq.answer}`).join('\n\n')
+}
+
+function pageList() {
+  return indexableRoutes
+    .map((route) => `- [${route.name}](${absoluteUrl(route.path)}): ${route.description}`)
+    .join('\n')
+}
+
+function pageIndex() {
+  return indexableRoutes
+    .map((route) => `- ${route.name}: ${absoluteUrl(route.path)} (updated ${route.lastModified})`)
+    .join('\n')
 }
 
 export function buildLlmsTxt() {
@@ -44,10 +55,7 @@ Last updated: ${CONTENT_LAST_UPDATED_LABEL}.
 
 ## Pages
 
-- [Home](${absoluteUrl('/')}): funding overview, eligibility, process, support, pitch guide and application status.
-- [Founder FAQ](${absoluteUrl('/faq')}): how much funding is available, who can apply, what to prepare for a pitch, support beyond funding and how to apply.
-- [Terms of Use](${absoluteUrl('/terms')}): rules for using the site and applying for funding.
-- [Privacy Policy](${absoluteUrl('/privacy')}): how founder information and application responses are handled.
+${pageList()}
 - [Full site reference](${absoluteUrl('/llms-full.txt')}): detailed funding, support, pitch and FAQ information in one file.
 
 ## Contact
@@ -112,10 +120,7 @@ ${faqBlock()}
 
 ## Pages
 
-- Home: ${absoluteUrl('/')} (updated ${CONTENT_LAST_UPDATED})
-- Founder FAQ: ${absoluteUrl('/faq')} (updated ${CONTENT_LAST_UPDATED})
-- Terms of Use: ${absoluteUrl('/terms')} (updated ${LEGAL_LAST_UPDATED})
-- Privacy Policy: ${absoluteUrl('/privacy')} (updated ${LEGAL_LAST_UPDATED})
+${pageIndex()}
 
 ## Contact
 
