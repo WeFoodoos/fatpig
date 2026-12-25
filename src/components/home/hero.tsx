@@ -6,7 +6,7 @@ export function Hero() {
     <section className="hero">
       <div>
         <h1>
-          Startup funding
+          Pre-seed funding
           <br />
           up to ₹25 lakh.
         </h1>
