@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { JsonLd } from '@/components/json-ld'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
+import { Layout } from '@/components/layout'
 import { buildPageMetadata } from '@/lib/metadata'
 import {
   CONTACT_EMAIL,
@@ -40,8 +39,7 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLd data={privacyJsonLd} />
-      <SiteHeader />
-      <main className="legal" id="main-content">
+      <Layout mainClassName="legal">
         <h1>Privacy Policy</h1>
         <p>Updated {LEGAL_LAST_UPDATED_LABEL}</p>
         <p>
@@ -83,8 +81,7 @@ export default function PrivacyPage() {
           <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>. We may need to verify your identity before
           acting.
         </p>
-      </main>
-      <SiteFooter />
+      </Layout>
     </>
   )
 }

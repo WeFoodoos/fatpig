@@ -1,0 +1,273 @@
+# Fatpig Fund — Design Guide
+
+The single source of truth for how the Fatpig Fund site looks, sounds and is built. Read this before any redesign, restyle or new page. When this file and a personal preference disagree, this file wins unless the user explicitly overrides it.
+
+> Companion command: the skill `fatpig-design-guide` (stored in `v0_memories/user/skills/fatpig-design-guide`) loads these rules automatically whenever a redesign is requested.
+
+---
+
+## 1. The idea in one line
+
+**A plain-speaking funding partner with a playful pig as its mascot.** Serious, honest money copy set in heavy tight black type on warm paper — broken up by blush-pink bands and one hand-drawn pig doing founder work on a cloud.
+
+Design principles, in priority order:
+
+1. **Say the true thing simply.** Big type, short sentences, no hype adjectives.
+2. **Two colours do the talking.** Ink on cream, with blush pink for moments of warmth. Nothing else.
+3. **One character.** The Fatpig mascot is the only illustration; never stock photos, never icon confetti.
+4. **Fast and quiet.** Motion exists to guide the eye once (entrance, reveal), never to decorate.
+5. **Small-screen first.** Every section has a centred, single-column mobile state that is designed, not squeezed.
+
+---
+
+## 2. Colour system
+
+Exactly **five colours**, plus hairlines. Do not introduce a sixth.
+
+| Role | Hex | Where it is used |
+| --- | --- | --- |
+| Paper (cream) | `#fffef8` | Page background, text on ink, card surface inside blush, outline-button fill |
+| Ink | `#191716` | All headings and body text, `.band` and `.end` backgrounds, primary CTA fill, 2px structural borders |
+| Blush (brand pink) | `#ffcee0` | Hero band, footer, stats numbers, kickers, eligibility card, icon circles, step counters, inverted CTA in `.end`, FAQ page CTA card |
+| Rose (accent) | `#ff84ae` | Mascot skin and accents only (deeper variants `#d64174`, `#f55d91`). Also the process connector dots (`#d64174`) and hover underline (`#d64174`) |
+| White | `#fff` | Header bar surface, hover fill for primary CTAs |
+
+Derived / text tints:
+
+- Muted body copy: `#49433f`
+- Muted copy on ink: `#d9d3cd`; footer secondary copy: `#3b3431`
+- Hairline rules: `#bbb6af` (FAQ/article lists), `#d9d3cd` (support services), `#19171680` (nav bottom), `#ffffff66` (stat dividers), `#19171633` (footer bottom)
+
+Usage rules:
+
+- **Ink is the default text colour; paper is the default background.** Blush is a surface/emphasis colour, not a text colour — never set pink text on cream.
+- Pink backgrounds always carry ink text; ink backgrounds carry paper text with `#d9d3cd` leads.
+- Hover states **invert**: ink button → white/cream, outline button → ink fill with paper text, footer pill → ink fill.
+- No gradients, no glows, no box-shadows (the only glow is the click-flow indicator), no glass blur. The design is flat ink-on-paper.
+
+---
+
+## 3. Typography
+
+**One family: Arial** (`font: 17px/1.5 Arial, sans-serif` on `body`). There is no webfont load. Weights: 400 and bold (700) only. The brand's character comes from oversized bold headlines with very tight tracking, not from an exotic typeface.
+
+| Token | Size | Tracking / line-height | Used by |
+| --- | --- | --- | --- |
+| Display XL | `clamp(48px, min(7vw, 12svh), 96px)` desktop, `min(13.5vw, 76px)` mobile | `-0.068em` / `1.02` | Home hero `h1` |
+| Page title | `clamp(34px, min(4.9vw, 7.6svh), 58px)` (FAQ), `clamp(38px, 7vw, 80px)` (legal) | `-0.06em` / `1.02`, `text-wrap: balance` | `/faq` `h1`, legal `h1` |
+| Section heading | `clamp(40px, 4.4vw, 68px)` (`clamp(34px, 3.7vw, 50px)` in overview; `clamp(40px, 5vw, 72px)` in `.end`) | `-0.065em` / `.98–1` | Every section `h2` |
+| Sub-heading | `clamp(20px, 1.8vw, 24px)` | `-0.035em` / `1.2–1.25` | `h3` in steps, services, articles, FAQ questions |
+| Kicker | `12px`, bold, uppercase | `+.13em`, pill (`7px 13px`, radius `999px`, blush fill) | Eyebrows: "Eligibility", "Process", "Hands-on support", "Founder FAQ" |
+| Lead | `clamp(18px, 1.6vw, 22px)` | `-0.015em` / `1.45–1.55` | Hero paragraph, section intros |
+| Body | `17px` desktop, `clamp(15px, calc(0.38vw + 14.2px), 17px)` floor | `1.5–1.6` | Paragraphs, FAQ answers |
+| Small | `14–15px` | `1.5` | Footer, legal meta, `.end-legal` |
+
+Rules:
+
+- Headlines are **bold, tight and short** (max ~13–16 characters per line, enforced with `max-width` in `ch`). Use `text-balance`/`text-pretty` on multi-line copy.
+- Numerals in the stats band use `font-variant-numeric: tabular-nums` and never wrap.
+- Mobile headings get **larger relative to the viewport** (`clamp(32px, 10.5vw, 40px)` for section headings) — never let them shrink below legibility.
+- Never use a decorative or serif display face; the "editorial" feeling comes from tracking and scale.
+
+---
+
+## 4. Layout & spacing
+
+- **Shell:** `width: min(88%, 1220px); margin-inline: auto`. FAQ page uses `min(88%, 1100px)`; legal pages `width: 88%; max-width: 760px`. Nothing is full-bleed except the coloured bands (`.hero-band`, `.band`, `.end`, `.site-footer`).
+- **Header:** sticky, `z-index: 60`, white surface, 1px ink hairline under the nav line, nav height `clamp(64px, 11svh, 90px)` (mobile `padding: 18px 0`). It **hides on scroll down** (`.is-hidden` → `translateY(-100%)`) and reappears on scroll up or focus. Global `scroll-padding-top: 88px` clears anchor jumps.
+- **Hero:** two-column grid `52% / 48%` on ≥761px, vertically centred, `min-height: min(720px, calc(100svh - 92px))`; art on the right capped at `min(61svh, 476px)` tall. On mobile it stacks and centres (headline → copy → CTA → mascot).
+- **Rhythm:** sections breathe hard — `padding: 80px 0` for `.row`, `104px 0` for `#support`, `84px 0` for `.end`. On mobile these drop to 46–64px. Generous vertical padding is the site's main "luxury" cue; do not compress it.
+- **Section patterns:**
+  - `.row` — 42% intro (heading, lead, optional art) + 1fr content list.
+  - `.row.row-flip` — mirrored: intro on the right, right-aligned, content on the left.
+  - `.overview` — 0.84fr eligibility card (blush, radius 28px) + 1.16fr numbered process.
+  - `#support` — intro with mascot on the left, hairline service list on the right.
+  - `.faq-group` (FAQ page) — 250px group heading + 1fr accordion, separated by a 2px ink rule.
+- **Radius:** only two values — `999px` for pills/buttons/chips, `28px` for cards (24px on mobile). Everything else is square.
+- **Borders:** `2px solid #191716` for CTAs, outline pills and structural rules; `1px` hairlines (`#bbb6af` / `#d9d3cd`) between list items; `3px dotted #d64174` only for the process timeline connector.
+- **Grid vs flex:** CSS Grid for the 2D page skeletons above; flexbox for rows of buttons, nav, footer, and inline alignment. Avoid absolute positioning except for the step counter, timeline connector and FAQ plus/minus glyph.
+- **Breakpoints in use:** `960px` (support & flip rows collapse), `860px` (overview, FAQ groups), `760px` (mobile: header simplification, stacked/centred sections, smaller art), `640px` (FAQ page), `480px` (footer pills). Mobile state is centred and stacked; desktop is asymmetric.
+- **Touch targets:** minimum `44px` height for every link, button and pill; `touch-action: manipulation` globally.
+
+---
+
+## 5. Component inventory
+
+All styling is hand-written plain CSS in `src/app/globals.css` and applied with flat `className` strings. **There is no Tailwind utility usage and no CSS-in-JS** — do not introduce them. BEM-ish naming with state classes (`.is-open`, `.is-hidden`, `.is-visible`, `.reveal-ready`) is the convention.
+
+| Component | File | Key classes | Notes |
+| --- | --- | --- | --- |
+| `Layout` | `src/components/layout/layout.tsx` | — | Wraps every page: header + `<main id="main-content">` + footer + scroll reveal. Props: `current`, `mainClassName`. |
+| `SiteHeader` | `src/components/layout/site-header.tsx` | `header`, `.navline`, `nav`, `.logo`, `.cta` | Client component. Logo + 3 anchor links + "Apply" CTA. Hides on scroll down. |
+| `SiteFooter` | `src/components/layout/site-footer.tsx` | `.site-footer`, `.footer-inner`, `.footer-tagline`, `.footer-nav`, `.footer-bottom` | Blush band, 2px ink top border, centred stack, pill links, "Back to top". |
+| `LogoMark` | `src/components/layout/logo-mark.tsx` | `.logo svg`, `.fill-brand` | Inline pig-head SVG, blush fill, rounded wordmark "Fatpig Fund". |
+| `ScrollReveal` | `src/components/layout/scroll-reveal.tsx` | `[data-reveal]`, `.reveal-ready`, `.is-visible` | Client component, IntersectionObserver. Adds `data-reveal` reveals to all pages via Layout. |
+| Primary button | markup `.cta` | `.cta` | Solid ink pill, bold text, 2px ink border, `padding: 19px 31px`, hover → white fill + ink text. Nav variant is smaller. `.end-cta` is the inverted blush version. |
+| Outline button | markup `.guide-link` | `.guide-link` | Paper fill, 2px ink pill, bold, lucide arrow icon; hover → ink fill. |
+| Kicker chip | markup `.overview-kicker`, `.support-kicker`, `.faq-page-kicker` | pill, blush fill | Uppercase 12px bold, letter-spacing `.13em`. Inside the blush card it flips to paper fill. |
+| Stats band | `src/components/home/stats-band.tsx` | `.band`, `.stats`, `CountUp` | Ink band, 3 equal columns, blush tabular numbers counting up, `#ffffff66` dividers. |
+| Overview | `src/components/home/overview.tsx` | `.overview`, `.eligibility-card`, `.process` | Eligibility card + numbered steps (44px blush circles, dotted rose connector). |
+| Support list | `src/components/home/support-section.tsx` | `#support`, `.services`, `.service`, `.service-icon` | Rows separated by `#d9d3cd` hairlines; 44px blush circle holds a 20px lucide icon (`strokeWidth 2.25`). |
+| Pitch list | `src/components/home/pitch-guide.tsx` | `.row.row-flip`, `article` | Mirrored row; articles separated by `#bbb6af` hairline. |
+| FAQ accordion | `src/components/faq/faq-accordion.tsx`, `faq-answer.tsx` | `.faq-item`, `.faq-trigger`, `.faq-icon`, `.faq-panel` | Client component. Native button trigger (`aria-expanded`), CSS plus/minus glyph, `grid-template-rows: 0fr → 1fr` expansion. |
+| Pitch/FAQ art blocks | `src/components/home/pitch-guide.tsx`, `faq-section.tsx`, `apply-section.tsx` | `.section-art`, `.pitch-art`, `.faq-art`, `.end-art` | `next/image` mascot PNGs with descriptive alt text. |
+| Hero art | `src/components/pig-flight-art.tsx` | `.art` | Inline SVG pig in flight (no raster hero). |
+| FAQ page blocks | `src/app/faq/page.tsx` | `.faq-page`, `.faq-hero`, `.faq-topics`, `.faq-group`, `.faq-page-cta` | Narrower shell, pill topic jump links with count badges, blush CTA card. |
+| Legal pages | `src/app/terms/page.tsx`, `src/app/privacy/page.tsx` | `.legal` | 760px column, `h1` + `h2` (29px) + paragraphs, underlined inline links. |
+| 404 | `src/app/not-found.tsx` | `.legal` | Reuses the legal column. |
+| Interaction flourishes | `src/components/click-flow.tsx` | `.click-flow-bar`, `.click-ripple` | Rose shimmer bar + ripple on click; hidden under reduced motion. |
+
+Icons: **lucide-react only** (`ArrowRight`, `ArrowUpRight`, `ArrowUp`, `UserPlus`, `ListChecks`, `ShieldCheck`, `Scale`), size 17–20px, `strokeWidth 2.25–2.5`, `aria-hidden`. Never emoji, never mixed icon sets.
+
+---
+
+## 6. Illustration & imagery
+
+The Fatpig mascot is the brand's only illustration. One character, one drawing style:
+
+- **Style:** flat vector, thin ink outlines (`#191716`), pink body (`#ff84ae` → `#ff98ba` fills, `#ffcee0` highlights, `#f55d91` snout), cream accents, always standing/flying on a soft blush cloud.
+- **Always doing founder work:** hero — flying with a paper plane (`PigFlightArt` SVG); support — overalls, clipboard and wrench; pitch guide — pointing at a flipchart with bar chart and lightbulb; FAQ — sitting with magnifying glass and question bubbles; apply CTA — aviator goggles and scarf, holding a paper airplane.
+- **Formats:** hero is inline SVG; section mascots are transparent PNGs in `public/images/` (`support-pig.png`, `pitch-pig.png`, `faq-pig.png`, `cta-pig.png`, `faq-answer-pig.webp`) rendered with `next/image` (`width`/`height` set, `sizes` matching the CSS max-width: 330px / 340px / 315px / 420px desktop, ≈46vw mobile).
+- **Alt text** describes the character + action + scene, e.g. *"Fatpig mascot in overalls holding a checklist and wrench while standing on a cloud"*. Never "pig illustration".
+- **New art:** generate in the same flat pink-and-ink style on a transparent background, portrait-ish (~4:5), ≥700px wide; add it to `public/images/`, register its alt text, and keep the CSS art cap in the 170–420px range. One mascot per section, maximum.
+- **Never:** stock photography, 3D renders, gradient blobs, abstract SVG shapes as filler, emoji, or a second mascot style.
+
+Brand marks: `public/logo.png` (512×512), `src/app/icon.png`, `src/app/apple-icon.png`, and the inline `LogoMark` in the header/footer.
+
+---
+
+## 7. Motion & interaction
+
+| Motion | Spec |
+| --- | --- |
+| Easing | `cubic-bezier(.22,.61,.36,1)` for entrances, `ease`/`ease-out` for colour & opacity, `linear` for the click shimmer |
+| Hero entrance | `hero-in` `.7s both` — opacity 0→1, `translateY(20px)`→0 |
+| Scroll reveal | `[data-reveal]` `.65s` — opacity 0→1, `translateY(28px)`→0, triggered at 10% visibility via IntersectionObserver |
+| Header hide | `.3s` `translateY(-100%)`, threshold 6px delta, disabled under reduced motion |
+| FAQ accordion | `.28s ease` on `grid-template-rows` + visibility |
+| Hover colour | `.18s` |
+| Click feedback | `.click-flow-bar` rose shimmer `.9s` loop while navigating; `.click-ripple` `.62s` scale to 9.5× |
+
+Rules: animate only `transform`, `opacity` and `grid-template-rows`; wrap entrances in `@media (prefers-reduced-motion: no-preference)`; disable transitions, smooth scroll, click effects and hover transforms under `prefers-reduced-motion: reduce`; never autoplay video or looping decorative animation.
+
+---
+
+## 8. Voice & content rules
+
+**Tone:** plain, specific, reassuring. Short declarative sentences. Second person ("you", "your startup"). British/Indian English spellings used on site (`organise`, `programme` avoided, `lakh`). Curly apostrophes (`’`) and em dashes (`—`) in JSX text.
+
+**Fixed facts — never contradict or embellish:**
+
+| Fact | Value |
+| --- | --- |
+| Funding | Up to **₹25 lakh (₹25,00,000)** per selected startup; final amount and terms in a signed investment agreement |
+| Stage & sector | Early-stage founders building or growing a startup; all sectors |
+| Support | Hiring, operations, compliance, legal support |
+| Stats | 10+ startups funded · 300+ applications received · 48 Hours response time |
+| Process | 1. Send your pitch → 2. Review and follow-up → 3. Agree on terms and receive funding |
+| Contact | connect.foodoos@gmail.com |
+| Application | Google Form when `APPLICATION_FORM_URL` is set; otherwise "Applications are open" with a pitch-guide CTA |
+
+**Never invent:** application deadlines, cheque sizes above ₹25 lakh, sector restrictions, office locations, team names, portfolio companies, interest rates, equity percentages. **Never promise funding or imply applying guarantees investment** — always "may follow up", "separate signed agreement".
+
+**CTA labels:** `Apply`, `Apply for funding`, `Open application form`, `Pitch Now`, `Read the pitch guide`, `See the pitch guide`. One primary CTA per section; pills, bold, never sentence-case small print.
+
+**Where copy lives:** all shared content (`stats`, `processSteps`, `supportServices`, `pitchTips`, `faqTopics`, `faqs`) in `src/lib/content.ts`; constants, URLs and dates in `src/lib/site.ts`. Update `CONTENT_LAST_UPDATED` / `LEGAL_LAST_UPDATED` whenever visible copy changes; `/llms.txt` and `/llms-full.txt` are generated from these files, so never hard-code facts in JSX.
+
+---
+
+## 9. Accessibility checklist (non-negotiable)
+
+- Skip link to `#main-content`; `Layout` always renders `<main id="main-content">`.
+- One `h1` per page; sections labelled with `aria-labelledby` or `aria-label`.
+- Visible focus: `outline: 2px solid #191716; outline-offset: 3px` (blush outline on ink surfaces).
+- All interactive elements ≥44px tall, keyboard reachable, native `<button>`/`<a>` (accordion trigger is a real button with `aria-expanded`/`aria-controls`).
+- Decorative icons `aria-hidden="true"`; mascot images have descriptive alt text; alt never repeats adjacent copy.
+- Contrast: ink `#191716` on paper `#fffef8` ≈ 15.7:1; ink on blush ≈ 12.9:1; muted `#49433f` on paper ≈ 9.4:1; `#d9d3cd` on ink ≈ 12.4:1; blush numbers on ink ≈ 12.9:1. Do not put blush/rose text on paper.
+- `prefers-reduced-motion` honoured everywhere; no content hidden behind animation.
+- SEO surface is part of the design: `buildPageMetadata` for title/description/OG, JSON-LD via `src/lib/structured-data.ts`, `sitemap.ts`, `robots.ts`, `manifest.ts`, `llms.txt` routes.
+
+---
+
+## 10. Architecture & folder structure
+
+```
+src/
+├── app/
+│   ├── layout.tsx          Root layout (html/body, metadata, viewport)
+│   ├── page.tsx            Home — composes home sections inside <Layout>
+│   ├── globals.css         The entire design system (plain CSS, ~660 rules)
+│   ├── faq/page.tsx        Founder FAQ (Layout current="faq" mainClassName="faq-page")
+│   ├── terms/, privacy/    Legal pages (Layout mainClassName="legal")
+│   ├── not-found.tsx       404 (Layout mainClassName="legal")
+│   ├── icon.png, apple-icon.png, sitemap.ts, robots.ts, manifest.ts
+│   └── llms.txt/, llms-full.txt/  Generated reference routes
+├── components/
+│   ├── layout/             Page chrome — one place, shared by every route
+│   │   ├── layout.tsx      <Layout current? mainClassName?> → header, main, footer, reveal
+│   │   ├── site-header.tsx
+│   │   ├── site-footer.tsx
+│   │   ├── logo-mark.tsx
+│   │   ├── scroll-reveal.tsx
+│   │   └── index.ts        Barrel: import { Layout } from '@/components/layout'
+│   ├── home/               Home-only sections (hero, stats-band, overview,
+│   │                       support-section, pitch-guide, faq-section, apply-section)
+│   ├── faq/                faq-accordion.tsx, faq-answer.tsx
+│   ├── json-ld.tsx         Structured data injector
+│   ├── pig-flight-art.tsx  Hero mascot SVG
+│   ├── count-up.tsx        Stat counter
+│   └── click-flow.tsx      Click shimmer / ripple
+└── lib/                    site.ts (constants), content.ts (copy data),
+                            metadata.ts, structured-data.ts, llms.ts
+public/
+├── images/                 Mascot PNGs (transparent)
+├── logo.png, og-image.png
+```
+
+Rules for new code:
+
+- **Pages never import header/footer directly** — wrap in `<Layout>` and pass `mainClassName`.
+- Page chrome changes happen in `src/components/layout/`; section changes in `src/components/home/` or `src/components/faq/`; copy in `src/lib/`.
+- New CSS goes in `src/app/globals.css` using the palette above, following the existing flat naming (`block`, `.block-part`, `.is-state`). Keep the minified/unformatted style of the file or format consistently — don't mix Tailwind or CSS modules in.
+- Every page: metadata via `buildPageMetadata`, a `JsonLd` graph, and an entry in `sitemap.ts` + `llms.ts` when public content changes.
+
+---
+
+## 11. Social & OG image
+
+- Static file `public/og-image.png`, **1200×630**, blush (`#ffcee0`) background, ink headline "Pre-seed funding up to ₹25 lakh.", Fatpig mascot, logo lockup. Referenced from `OG_IMAGE` in `src/lib/site.ts` with `?v=` cache-buster — bump the version whenever the image changes.
+- Alt text lives in `OG_IMAGE.alt`; keep it a plain statement of the offer.
+- Social titles/descriptions are set per page via `socialTitle` / `socialDescription` in `buildPageMetadata` and are shorter than the meta title/description.
+
+---
+
+## 12. Redesign playbook
+
+When asked to redesign, restyle, or build a new page/section:
+
+1. **Confirm the content contract.** Keep every home section unless told otherwise: hero → stats → eligibility + process → support → pitch guide → FAQ → apply → footer. Don't drop facts or rewrite claims in section 8.
+2. **Decide the colour composition first.** Paper is default; choose where blush and ink bands sit so the page alternates cream / blush / ink. Never more than the five colours.
+3. **Sketch the two-column skeleton and its mobile stack** before touching CSS: 42/58 rows, mirrored rows, or centred stacked mobile.
+4. **Reuse components and classes** before inventing new ones (`.cta`, `.guide-link`, kickers, `.row`, `.service`, `.faq-item`). If you add a pattern, add it to the component table above.
+5. **Keep the mascot.** Reuse existing art; if a new pose is needed, generate it in the same flat pink-and-ink style and give it scene-describing alt text.
+6. **Edit `globals.css`**, check the 960 / 860 / 760 / 640 / 480 breakpoints, and verify text never overflows at 320px.
+7. **Update metadata, OG alt, `llms.ts` and dates** whenever the headline or any fact changes.
+8. **Verify in a browser** at ~390px and ~1440px: keyboard tab order, focus ring, accordion, header hide-on-scroll, reduced-motion mode, contrast.
+
+### Do
+
+- Lead with oversized, bold, tightly tracked headlines on cream or blush.
+- Use pill buttons, pill kickers, 2px ink borders, hairlines between list items, 28px cards for emphasis.
+- Let sections breathe; keep the heavy vertical padding.
+- Use blush for one or two high-emotion moments per page (hero band, stats numbers, footer, eligibility card).
+- Write shorter, plainer copy than you think you need.
+
+### Don't
+
+- No sixth colour, no gradients, no shadows, no glass/blur, no purple/violet.
+- No serif or decorative display font — Arial bold only.
+- No stock photos, no emoji as icons, no third icon set, no abstract SVG blobs.
+- No Tailwind utilities or CSS-in-JS in place of `globals.css`.
+- No default card-grid layouts, left-border accent stripes, or numbered markers unless it is an actual sequence (the funding process is the only numbered sequence on the site).
+- No claims beyond section 8: no promised funding, invented deadlines, offices, portfolio names, or cheque sizes over ₹25 lakh.
+- Don't remove the skip link, focus styles, `aria` attributes, `prefers-reduced-motion` guards, or the layout's single `<main id="main-content">`.

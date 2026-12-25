@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
+import { Layout } from '@/components/layout'
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -10,15 +9,13 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <SiteHeader />
-      <main className="legal" id="main-content">
+      <Layout mainClassName="legal">
         <h1>Page unavailable</h1>
         <p>
           We couldn’t find that page. <Link href="/">Go to the homepage</Link> or read the{' '}
           <Link href="/#pitch">pitch guide</Link>.
         </p>
-      </main>
-      <SiteFooter />
+      </Layout>
     </>
   )
 }

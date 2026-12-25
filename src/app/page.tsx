@@ -7,9 +7,7 @@ import { PitchGuide } from '@/components/home/pitch-guide'
 import { StatsBand } from '@/components/home/stats-band'
 import { SupportSection } from '@/components/home/support-section'
 import { JsonLd } from '@/components/json-ld'
-import { ScrollReveal } from '@/components/scroll-reveal'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
+import { Layout } from '@/components/layout'
 import { buildPageMetadata } from '@/lib/metadata'
 import { CONTENT_LAST_UPDATED, SITE_DESCRIPTION } from '@/lib/site'
 import { graphSchema, webPageSchema } from '@/lib/structured-data'
@@ -40,8 +38,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeJsonLd} />
-      <SiteHeader />
-      <main id="main-content">
+      <Layout>
         <div className="hero-band">
           <Hero />
         </div>
@@ -51,9 +48,7 @@ export default function HomePage() {
         <PitchGuide />
         <FaqSection />
         <ApplySection />
-      </main>
-      <SiteFooter />
-      <ScrollReveal />
+      </Layout>
     </>
   )
 }

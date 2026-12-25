@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { JsonLd } from '@/components/json-ld'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
+import { Layout } from '@/components/layout'
 import { buildPageMetadata } from '@/lib/metadata'
 import {
   CONTACT_HREF,
@@ -40,8 +39,7 @@ export default function TermsPage() {
   return (
     <>
       <JsonLd data={termsJsonLd} />
-      <SiteHeader />
-      <main className="legal" id="main-content">
+      <Layout mainClassName="legal">
         <h1>Terms of Use</h1>
         <p>Updated {LEGAL_LAST_UPDATED_LABEL}</p>
         <p>
@@ -84,8 +82,7 @@ export default function TermsPage() {
           We’ll post changes here with a revised date. If you have a question,{' '}
           <a href={CONTACT_HREF}>contact Fatpig Fund</a>.
         </p>
-      </main>
-      <SiteFooter />
+      </Layout>
     </>
   )
 }

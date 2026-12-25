@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowUp } from 'lucide-react'
-import { LogoMark } from '@/components/logo-mark'
+import { LogoMark } from './logo-mark'
 import { CONTACT_HREF, SITE_NAME } from '@/lib/site'
 
 export function SiteFooter() {

@@ -3,8 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { FaqAccordion } from '@/components/faq/faq-accordion'
 import { JsonLd } from '@/components/json-ld'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
+import { Layout } from '@/components/layout'
 import { faqTopics, faqs } from '@/lib/content'
 import { buildPageMetadata } from '@/lib/metadata'
 import {
@@ -53,8 +52,7 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqJsonLd} />
-      <SiteHeader current="faq" />
-      <main className="faq-page" id="main-content">
+      <Layout current="faq" mainClassName="faq-page">
         <div className="faq-hero">
           <div className="faq-hero-copy">
             <p className="faq-page-kicker">Founder FAQ</p>
@@ -132,8 +130,7 @@ export default function FaqPage() {
             </a>
           </div>
         </section>
-      </main>
-      <SiteFooter />
+      </Layout>
     </>
   )
 }

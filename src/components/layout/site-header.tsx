@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { LogoMark } from '@/components/logo-mark'
+import { LogoMark } from './logo-mark'
 import { APPLY_HREF, SITE_NAME } from '@/lib/site'
 
 export function SiteHeader({ current }: { current?: 'faq' }) {
