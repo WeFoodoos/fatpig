@@ -27,10 +27,10 @@ export function absoluteUrl(path = '/') {
 }
 
 export const OG_IMAGE = {
-  url: `${SITE_URL}/og-image.png`,
+  url: `${SITE_URL}/og-image.png?v=2`,
   width: 1200,
   height: 630,
-  alt: 'Fatpig Fund — early-stage startup funding up to ₹25 lakh',
+  alt: 'Fatpig Fund — pre-seed funding up to ₹25 lakh',
 }
 
 export const SITE_LOGO = {
