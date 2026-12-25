@@ -177,7 +177,7 @@ Rules: animate only `transform`, `opacity` and `grid-template-rows`; wrap entran
 
 **CTA labels:** `Apply`, `Apply for funding`, `Open application form`, `Pitch Now`, `Read the FAQ`. No CTA points at the `#pitch` guide any more: guide-style CTAs (eligibility card, philosophy and FAQ cards) read `Read the FAQ` and link to `/faq` (on the FAQ page itself the closing card leads with `Apply for funding`). One primary CTA per section; pills, bold, never sentence-case small print.
 
-**Where copy lives:** all shared content (`stats`, `processSteps`, `supportServices`, `pitchTips`, `faqTopics`, `faqs`) in `src/lib/content.ts`; constants, URLs and dates in `src/lib/site.ts`; the public route list (path, name, description, lastModified, sitemap priority/changeFrequency, images, indexable) in `src/lib/routes.ts`. Update `CONTENT_LAST_UPDATED` / `LEGAL_LAST_UPDATED` whenever visible copy changes; `sitemap.xml`, `robots.txt`, `/llms.txt`, `/llms-full.txt` and the WebSite JSON-LD navigation all read from `routes.ts` plus those dates, so never hard-code page lists or facts in JSX.
+**Where copy lives:** all shared content (`stats`, `processSteps`, `supportServices`, `pitchTips`, `faqTopics`, `faqs`) in `src/lib/content.ts`; constants, dates and CTA targets in `src/lib/site.ts` (URL helpers in server-only `src/lib/site-url.ts`); the public route list (path, name, description, lastModified, sitemap priority/changeFrequency, images, indexable) in `src/lib/routes.ts`. Update `CONTENT_LAST_UPDATED` / `LEGAL_LAST_UPDATED` whenever visible copy changes; `sitemap.xml`, `robots.txt`, `/llms.txt`, `/llms-full.txt` and the WebSite JSON-LD navigation all read from `routes.ts` plus those dates, so never hard-code page lists or facts in JSX.
 
 ---
 
@@ -226,7 +226,7 @@ src/
 │   ├── pig-flight-art.tsx  Hero mascot SVG
 │   ├── count-up.tsx        Stat counter
 │   └── click-flow.tsx      Click shimmer / ripple
-└── lib/                    site.ts (constants), content.ts (copy data),
+└── lib/                    site.ts (constants), site-url.ts (server-only URLs), content.ts (copy data),
                             routes.ts (public route registry), metadata.ts,
                             structured-data.ts, llms.ts, events.ts (site:navigate)
 tests/e2e/                  Playwright smoke tests (home, FAQ, 404, mobile menu, overflow)
@@ -244,12 +244,13 @@ Rules for new code:
 - Every page: metadata via `buildPageMetadata`, a `JsonLd` graph, and an entry in `src/lib/routes.ts` — sitemap, robots, JSON-LD navigation and `llms.txt` all update from that one entry. Pages with a breadcrumb pass `breadcrumb: true` to `webPageSchema` so the WebPage references the BreadcrumbList's `@id`; `inSiteNav` controls whether a route appears in the WebSite navigation (Home, Our Philosophy and Founder FAQ do).
 - `alternates.types` (the `llms.txt` links) is only emitted for the homepage; other pages are not markdown alternates of the site-wide files.
 - Every production non-Vercel build needs `NEXT_PUBLIC_SITE_URL` (or `SITE_URL`); `resolveSiteUrl()` falls back to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_BRANCH_URL` / `VERCEL_URL` on Vercel and throws instead of silently emitting `localhost` canonicals.
+- URL helpers (`SITE_URL`, `absoluteUrl`, `OG_IMAGE`, `SITE_LOGO`, `OG_IMAGE_PATH`) live in `src/lib/site-url.ts`, which is **server-only** — it reads server env vars that do not exist in the browser. Client components import only the plain constants from `src/lib/site.ts`; importing `site-url.ts` from a `'use client'` file crashes the production page at module evaluation.
 
 ---
 
 ## 11. Social & OG image
 
-- Static file `public/og-image.png`, **1200×630**, blush (`#ffcee0`) background, ink headline "Pre-seed funding up to ₹25 lakh.", Fatpig mascot, logo lockup. Referenced from `OG_IMAGE` in `src/lib/site.ts` via `OG_IMAGE_PATH` (`/og-image.png?v=2`) — the same constant feeds metadata and the sitemap image list, so bump the version in one place whenever the image changes.
+- Static file `public/og-image.png`, **1200×630**, blush (`#ffcee0`) background, ink headline "Pre-seed funding up to ₹25 lakh.", Fatpig mascot, logo lockup. Referenced from `OG_IMAGE` in `src/lib/site-url.ts` via `OG_IMAGE_PATH` (`/og-image.png?v=2`) — the same constant feeds metadata and the sitemap image list, so bump the version in one place whenever the image changes.
 - `src/app/apple-icon.png` is 180×180; `src/app/icon.png` and `public/logo.png` are 512×512.
 - Alt text lives in `OG_IMAGE.alt`; keep it a plain statement of the offer.
 - Social titles/descriptions are set per page via `socialTitle` / `socialDescription` in `buildPageMetadata` and are shorter than the meta title/description.

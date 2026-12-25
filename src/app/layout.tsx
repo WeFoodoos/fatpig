@@ -3,14 +3,8 @@ import { Analytics } from '@vercel/analytics/next'
 import { ClickFlow } from '@/components/click-flow'
 import { JsonLd } from '@/components/json-ld'
 import { ScrollManager } from '@/components/scroll-manager'
-import {
-  absoluteUrl,
-  HOME_TITLE,
-  OG_IMAGE,
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_URL,
-} from '@/lib/site'
+import { HOME_TITLE, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site'
+import { absoluteUrl, OG_IMAGE, SITE_URL } from '@/lib/site-url'
 import { graphSchema, organizationSchema, websiteSchema } from '@/lib/structured-data'
 import './globals.css'
 

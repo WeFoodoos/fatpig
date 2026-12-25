@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { siteRoutes } from '@/lib/routes'
-import { absoluteUrl, SITE_URL } from '@/lib/site'
+import { absoluteUrl, SITE_URL } from '@/lib/site-url'
 
 /** `robots.txt`, generated from the route registry so opt-outs stay in one place. */
 export default function robots(): MetadataRoute.Robots {

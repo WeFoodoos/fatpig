@@ -15,13 +15,13 @@ import {
 } from './content'
 import { indexableRoutes } from './routes'
 import {
-  absoluteUrl,
   APPLICATION_FORM_URL,
   CONTACT_EMAIL,
   CONTENT_LAST_UPDATED_LABEL,
   SITE_DESCRIPTION,
   SITE_NAME,
 } from './site'
+import { absoluteUrl } from './site-url'
 
 const RESPONSE_TIME_LABEL = 'Target response time'
 

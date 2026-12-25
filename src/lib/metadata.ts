@@ -3,7 +3,8 @@
  */
 
 import type { Metadata } from 'next'
-import { absoluteUrl, OG_IMAGE, SITE_NAME } from './site'
+import { SITE_NAME } from './site'
+import { absoluteUrl, OG_IMAGE } from './site-url'
 
 type PageMetadataInput = {
   /** Full document title (used verbatim, bypassing the root layout's title template). */

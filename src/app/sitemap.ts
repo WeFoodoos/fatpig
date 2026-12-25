@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { indexableRoutes } from '@/lib/routes'
-import { absoluteUrl } from '@/lib/site'
+import { absoluteUrl } from '@/lib/site-url'
 
 /** `sitemap.xml`, including each route's `lastModified` date and image list. */
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Layout } from '@/components/layout'
-import { OG_IMAGE, SITE_NAME } from '@/lib/site'
+import { SITE_NAME } from '@/lib/site'
+import { OG_IMAGE } from '@/lib/site-url'
 
 const title = `Page not found | ${SITE_NAME}`
 const description =
