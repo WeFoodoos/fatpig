@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
 import { SiteLogo } from './logo'
 import { NAVIGATE_EVENT } from '@/lib/events'
 import { APPLY_HREF } from '@/lib/site'
@@ -124,33 +123,39 @@ export function SiteHeader({ current }: { current?: HeaderSection }) {
           <button
             ref={toggleRef}
             type="button"
-            className="menu-toggle"
+            className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMenuOpenPath(menuOpen ? null : pathname)}
           >
-            {menuOpen ? (
-              <X size={20} strokeWidth={2.5} aria-hidden="true" />
-            ) : (
-              <Menu size={20} strokeWidth={2.5} aria-hidden="true" />
-            )}
+            <span className="menu-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
         </nav>
-        {menuOpen ? (
-          <div className="mobile-menu" id="mobile-menu">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={ariaCurrent(item)}
-                onClick={closeMenu}
-              >
-                {item.label}
-              </Link>
-            ))}
+        <div
+          className={`mobile-menu${menuOpen ? ' is-open' : ''}`}
+          id="mobile-menu"
+          inert={!menuOpen}
+        >
+          <div className="mobile-menu-inner">
+            <div className="mobile-menu-panel">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={ariaCurrent(item)}
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
-        ) : null}
+        </div>
       </div>
     </header>
   )

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Eye } from 'lucide-react'
 import { JsonLd } from '@/components/json-ld'
 import { Layout } from '@/components/layout'
 import { philosophyBelief, philosophyPrinciples } from '@/lib/content'
@@ -65,8 +65,8 @@ export default function PhilosophyPage() {
               <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
                 Apply for funding
               </a>
-              <Link className="guide-link" href="/#pitch">
-                Read the pitch guide
+              <Link className="guide-link" href="/faq">
+                Read the FAQ
                 <ArrowRight size={17} strokeWidth={2.5} aria-hidden="true" />
               </Link>
             </div>
@@ -87,7 +87,12 @@ export default function PhilosophyPage() {
           <section className="philosophy-statement" aria-labelledby="philosophy-statement-title">
             <p className="philosophy-kicker">What we believe</p>
             <h2 id="philosophy-statement-title">{philosophyBelief.statement}</h2>
-            <p>{philosophyBelief.body}</p>
+            <div className="philosophy-statement-aside">
+              <span className="philosophy-statement-icon" aria-hidden="true">
+                <Eye size={20} strokeWidth={2.5} aria-hidden="true" />
+              </span>
+              <p>{philosophyBelief.body}</p>
+            </div>
           </section>
         </div>
 
@@ -119,8 +124,8 @@ export default function PhilosophyPage() {
             <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
               Apply for funding
             </a>
-            <Link className="guide-link" href="/#pitch">
-              Read the pitch guide
+            <Link className="guide-link" href="/faq">
+              Read the FAQ
             </Link>
           </div>
         </section>

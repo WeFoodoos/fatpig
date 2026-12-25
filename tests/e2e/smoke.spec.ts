@@ -111,6 +111,9 @@ test.describe('Our Philosophy page', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/philosophy$/)
     await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveCount(0)
     await expect(page.locator('.philosophy-list article')).toHaveCount(4)
+    await expect(
+      page.locator('.philosophy-hero-actions').getByRole('link', { name: 'Read the FAQ' }),
+    ).toHaveAttribute('href', '/faq')
 
     const graph = await readGraph(page)
     const webPage = graph.find((node) => node['@type'] === 'WebPage')
@@ -199,7 +202,7 @@ test.describe('Mobile layout', () => {
     await page.locator('#mobile-menu').getByRole('link', { name: 'Our Philosophy' }).click()
 
     await expect(page).toHaveURL(/\/philosophy$/)
-    await expect(page.locator('#mobile-menu')).toHaveCount(0)
+    await expect(page.locator('#mobile-menu')).not.toBeVisible()
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Early money')
   })
 
