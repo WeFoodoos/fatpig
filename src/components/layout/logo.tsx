@@ -8,7 +8,7 @@ const I_INDEX = SITE_NAME.indexOf('i')
 
 /**
  * Linked brand lockup used in the header and the footer: pig mark plus the "Fatpig Fund"
- * wordmark, whose i-dot is painted in the rose accent (`.logo-i::after` in `globals.css`).
+ * wordmark, whose i-dot is painted in the rose accent (`.logo-i::before` in `globals.css`).
  *
  * The wordmark is hidden from assistive technology because the dotless "ı" and the painted
  * dot are two elements rather than one glyph; the link carries the plain name instead.

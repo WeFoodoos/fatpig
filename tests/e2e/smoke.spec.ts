@@ -150,13 +150,30 @@ test.describe('Mobile layout', () => {
     await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'false')
   })
 
-  test('closes the menu after a same-page hash link', async ({ page }) => {
+  test('closes the menu after a same-page hash link and lands on the section', async ({ page }) => {
     await page.goto('/')
+    const heroTop = () =>
+      page.locator('.hero-band').evaluate((el) => Math.round(el.getBoundingClientRect().top))
+    const heroTopBefore = await heroTop()
+
     await page.locator('.menu-toggle').click()
+    await expect(page.locator('#mobile-menu')).toBeVisible()
+    // The panel overlays the page instead of pushing it down.
+    expect(await heroTop()).toBe(heroTopBefore)
+
     await page.locator('#mobile-menu').getByRole('link', { name: 'Support' }).click()
 
     await expect(page).toHaveURL(/#support$/)
     await expect(page.locator('#mobile-menu')).toHaveCount(0)
+    // Closing the panel must not move the page: the section settles just below the sticky header.
+    await page.waitForFunction(
+      () => {
+        const top = document.getElementById('support')?.getBoundingClientRect().top ?? -999
+        return top >= 90 && top <= 160
+      },
+      undefined,
+      { timeout: 5000 },
+    )
   })
 
   test('has no horizontal overflow and footer links stay on screen at 320-390px', async ({

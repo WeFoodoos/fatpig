@@ -86,6 +86,18 @@ export function SiteHeader({ current }: { current?: HeaderSection }) {
   useEffect(() => {
     if (!menuOpen) return
 
+    // Above 580px the toggle is hidden, so close the panel if the viewport grows past it.
+    const desktop = window.matchMedia('(min-width: 581px)')
+    const onBreakpoint = () => {
+      if (desktop.matches) closeMenu()
+    }
+    desktop.addEventListener('change', onBreakpoint)
+    return () => desktop.removeEventListener('change', onBreakpoint)
+  }, [menuOpen, closeMenu])
+
+  useEffect(() => {
+    if (!menuOpen) return
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       closeMenu()

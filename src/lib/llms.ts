@@ -73,7 +73,7 @@ Last updated: ${CONTENT_LAST_UPDATED_LABEL}.
     .map((stat) => `${stat.value} ${stat.label.toLowerCase()}`)
     .join(', ')}.
 - Response time: we aim to reply within 48 hours (site stat: ${stats.find((stat) => stat.label === RESPONSE_TIME_LABEL)?.value ?? 'not published'}). Applying does not guarantee a response, meeting or investment.
-- Applications: ${applicationStatus()}
+- Applying: ${applicationStatus()}
 
 ## Pages
 
