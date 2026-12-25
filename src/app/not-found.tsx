@@ -5,7 +5,7 @@ import { OG_IMAGE, SITE_NAME } from '@/lib/site'
 
 const title = `Page not found | ${SITE_NAME}`
 const description =
-  'That page is not available. Head back to the Fatpig Fund homepage or read the pitch guide.'
+  'That page is not available. Head back to the Fatpig Fund homepage or read our FAQ.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -32,8 +32,8 @@ export default function NotFound() {
     <Layout mainClassName="legal">
       <h1>Page unavailable</h1>
       <p>
-        We couldn’t find that page. <Link href="/">Go to the homepage</Link> or read the{' '}
-        <Link href="/#pitch">pitch guide</Link>.
+        We couldn’t find that page. <Link href="/">Go to the homepage</Link> or read our{' '}
+        <Link href="/faq">FAQ</Link>.
       </p>
     </Layout>
   )

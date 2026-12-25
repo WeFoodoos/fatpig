@@ -32,6 +32,7 @@ export function SiteHeader({ current }: { current?: HeaderSection }) {
   // Store the path the menu was opened on, so a route change closes it without an effect.
   const [menuOpenPath, setMenuOpenPath] = useState<string | null>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
   const pathname = usePathname()
   const menuOpen = menuOpenPath === pathname
 
@@ -101,12 +102,25 @@ export function SiteHeader({ current }: { current?: HeaderSection }) {
       toggleRef.current?.focus()
     }
 
+    // Any press outside the header (the page showing around the open panel) dismisses the menu.
+    const onPointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) closeMenu()
+    }
+
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
   }, [menuOpen, closeMenu])
 
   return (
-    <header className={hidden ? 'is-hidden' : undefined} onFocus={() => setHidden(false)}>
+    <header
+      ref={headerRef}
+      className={hidden ? 'is-hidden' : undefined}
+      onFocus={() => setHidden(false)}
+    >
       <div className="navline">
         <nav aria-label="Primary">
           <SiteLogo />
@@ -153,6 +167,15 @@ export function SiteHeader({ current }: { current?: HeaderSection }) {
                   {item.label}
                 </Link>
               ))}
+              <a
+                className="mobile-apply"
+                href={APPLY_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+              >
+                Apply
+              </a>
             </div>
           </div>
         </div>

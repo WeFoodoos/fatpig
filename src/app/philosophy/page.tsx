@@ -6,13 +6,7 @@ import { JsonLd } from '@/components/json-ld'
 import { Layout } from '@/components/layout'
 import { philosophyBelief, philosophyPrinciples } from '@/lib/content'
 import { buildPageMetadata } from '@/lib/metadata'
-import {
-  APPLY_HREF,
-  CONTACT_EMAIL,
-  CONTACT_HREF,
-  CONTENT_LAST_UPDATED,
-  CONTENT_LAST_UPDATED_LABEL,
-} from '@/lib/site'
+import { APPLY_HREF, CONTACT_EMAIL, CONTACT_HREF, CONTENT_LAST_UPDATED } from '@/lib/site'
 import { breadcrumbSchema, graphSchema, webPageSchema } from '@/lib/structured-data'
 
 const title = 'Our Philosophy: Pre-seed Funding for Early-Stage Founders | Fatpig Fund'
@@ -54,13 +48,6 @@ export default function PhilosophyPage() {
               Fatpig Fund backs early-stage founders in every sector with pre-seed funding of up to
               ₹25 lakh — and practical help with the work that follows.
             </p>
-            <p className="philosophy-hero-meta">
-              <strong>Pre-seed funding up to ₹25 lakh</strong>
-              <span className="philosophy-hero-meta-sep" aria-hidden="true">
-                ·
-              </span>
-              <span>Updated {CONTENT_LAST_UPDATED_LABEL}</span>
-            </p>
             <div className="philosophy-hero-actions">
               <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
                 Apply for funding
@@ -78,7 +65,7 @@ export default function PhilosophyPage() {
               width={668}
               height={841}
               priority
-              sizes="(max-width: 760px) 46vw, 380px"
+              sizes="(max-width: 760px) 38vw, 400px"
             />
           </div>
         </section>

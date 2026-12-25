@@ -15,8 +15,8 @@ export function Overview() {
             product, what you’ve learned so far and what funding would help you achieve next.
           </p>
         </div>
-        <Link className="guide-link" href="#pitch">
-          See the pitch guide
+        <Link className="guide-link" href="/faq">
+          Read the FAQ
           <ArrowRight size={17} strokeWidth={2.5} aria-hidden="true" />
         </Link>
       </section>

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import { FaqAccordion } from '@/components/faq/faq-accordion'
 import { JsonLd } from '@/components/json-ld'
 import { Layout } from '@/components/layout'
@@ -77,7 +76,7 @@ export default function FaqPage() {
               width={852}
               height={898}
               priority
-              sizes="(max-width: 640px) 40vw, clamp(220px, calc(100svh - 455px), 390px)"
+              sizes="(max-width: 640px) 38vw, 380px"
             />
           </div>
         </div>
@@ -120,15 +119,12 @@ export default function FaqPage() {
           <div>
             <h2 id="faq-page-cta-title">Ready to pitch?</h2>
             <p>
-              Applications are open. Shape your answer with the pitch guide, then apply for funding.
+              Applications are open. Tell us about your team, your customer and what you’re raising.
               Questions can go to <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
             </p>
           </div>
           <div className="faq-page-actions">
-            <Link className="cta" href="/#pitch">
-              Read the pitch guide
-            </Link>
-            <a className="guide-link" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
+            <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
               Apply for funding
             </a>
           </div>

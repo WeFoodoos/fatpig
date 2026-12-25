@@ -39,15 +39,12 @@ test.describe('Home', () => {
     await expect(page.locator('.stats strong')).toContainText(['10+', '300+', '48 Hours'])
   })
 
-  test('same-page hash link smooth-scrolls, updates the hash and moves focus', async ({ page }) => {
+  test('eligibility card links through to the FAQ page', async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('link', { name: 'See the pitch guide' }).click()
+    await page.locator('#eligibility').getByRole('link', { name: 'Read the FAQ' }).click()
 
-    await expect(page).toHaveURL(/#pitch$/)
-    const pitch = page.locator('#pitch')
-    await expect(pitch).toBeFocused()
-    await expect(pitch).toHaveAttribute('tabindex', '-1')
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200)
+    await expect(page).toHaveURL(/\/faq$/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Startup funding questions')
   })
 
   test('FAQ accordion toggles', async ({ page }) => {
@@ -84,14 +81,23 @@ test.describe('FAQ page', () => {
     expect(String(breadcrumb?.['@id'])).toMatch(/\/faq#breadcrumb$/)
     expect(webPage?.breadcrumb).toEqual({ '@id': breadcrumb?.['@id'] })
     expect((faq?.mainEntity as unknown[]).length).toBeGreaterThanOrEqual(10)
+
+    await expect(
+      page.locator('.faq-page-cta').getByRole('link', { name: 'Apply for funding' }),
+    ).toBeVisible()
   })
 
-  test('topic chip scrolls to its group and focuses it', async ({ page }) => {
+  test('topic chip hash link smooth-scrolls, updates the hash and moves focus', async ({
+    page,
+  }) => {
     await page.goto('/faq')
     await page.getByRole('link', { name: /^Pitch & support/ }).click()
 
     await expect(page).toHaveURL(/#pitch$/)
-    await expect(page.locator('#pitch')).toBeFocused()
+    const target = page.locator('#pitch')
+    await expect(target).toBeFocused()
+    await expect(target).toHaveAttribute('tabindex', '-1')
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(50)
   })
 })
 
@@ -186,6 +192,22 @@ test.describe('Mobile layout', () => {
     await page.locator('#mobile-menu').getByRole('link', { name: 'FAQ' }).click()
     await expect(page).toHaveURL(/\/faq$/)
     await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('keeps Apply inside the menu and closes the menu on an outside press', async ({ page }) => {
+    await page.goto('/')
+
+    await expect(page.locator('header nav > .cta')).toBeHidden()
+    await page.locator('.menu-toggle').click()
+
+    const apply = page.locator('#mobile-menu').getByRole('link', { name: 'Apply' })
+    await expect(apply).toBeVisible()
+    await expect(apply).toHaveAttribute('href', /^https:\/\/forms\.gle\//)
+
+    // A press on the page showing below the open panel dismisses it.
+    await page.mouse.click(20, 700)
+    await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.locator('#mobile-menu')).not.toBeVisible()
   })
 
   test('closes the menu after choosing Our Philosophy and opens the page', async ({ page }) => {
