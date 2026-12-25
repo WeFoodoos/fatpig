@@ -44,7 +44,9 @@ No environment variables are needed for local development. See
 | `SITE_URL`             | Optional                                                    | Accepted alias for `NEXT_PUBLIC_SITE_URL`                                                                 |
 | `VERCEL`               | Set by the platform                                         | `1` enables `@vercel/analytics` and satisfies the build-time origin check                                 |
 
-`resolveSiteUrl()` in [`src/lib/site.ts`](src/lib/site.ts) owns the resolution order:
+`resolveSiteUrl()` in [`src/lib/site-url.ts`](src/lib/site-url.ts) owns the resolution order. That
+module is server-only — client components import plain constants from `src/lib/site.ts`, so the
+origin logic never runs in the browser bundle:
 
 1. `NEXT_PUBLIC_SITE_URL`, then `SITE_URL`.
 2. On Vercel: `VERCEL_PROJECT_PRODUCTION_URL` → `VERCEL_BRANCH_URL` → `VERCEL_URL`, so preview
@@ -83,7 +85,8 @@ src/
 │   ├── json-ld.tsx              Escaped JSON-LD script tag
 │   └── pig-flight-art.tsx       Hero mascot SVG
 ├── lib/
-│   ├── site.ts                  Brand, contact, dates, URL helpers, CTA targets
+│   ├── site.ts                  Brand, contact, dates, CTA targets (client-safe)
+│   ├── site-url.ts              Server-only absolute URLs: SITE_URL, absoluteUrl, OG_IMAGE, SITE_LOGO
 │   ├── content.ts               All marketing copy as data
 │   ├── routes.ts                Registry of public routes (source for sitemap/robots/llms/JSON-LD nav)
 │   ├── metadata.ts              Per-page metadata builder
@@ -189,9 +192,10 @@ read from Vercel's own environment variables, analytics switches on automaticall
 
 ## Documentation map
 
-| Document                                   | Covers                                                                                                  |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `README.md` (this file)                    | Setup, commands, environment, architecture, workflows                                                   |
-| [`DESIGN_GUIDE.md`](DESIGN_GUIDE.md)       | Palette, typography, layout, components, motion, copy voice, accessibility checklist, redesign playbook |
-| [`src/lib/content.ts`](src/lib/content.ts) | The copy itself, typed and commented                                                                    |
-| [`src/lib/site.ts`](src/lib/site.ts)       | Brand constants, dates and URL resolution                                                               |
+| Document                                     | Covers                                                                                                  |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `README.md` (this file)                      | Setup, commands, environment, architecture, workflows                                                   |
+| [`DESIGN_GUIDE.md`](DESIGN_GUIDE.md)         | Palette, typography, layout, components, motion, copy voice, accessibility checklist, redesign playbook |
+| [`src/lib/content.ts`](src/lib/content.ts)   | The copy itself, typed and commented                                                                    |
+| [`src/lib/site.ts`](src/lib/site.ts)         | Brand constants, dates and CTA targets (client-safe)                                                    |
+| [`src/lib/site-url.ts`](src/lib/site-url.ts) | Server-only URL resolution and absolute URL helpers                                                     |

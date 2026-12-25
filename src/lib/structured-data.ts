@@ -6,15 +6,8 @@
 
 import { faqs } from './content'
 import { indexableRoutes } from './routes'
-import {
-  absoluteUrl,
-  CONTACT_EMAIL,
-  OG_IMAGE,
-  SITE_DESCRIPTION,
-  SITE_LOGO,
-  SITE_NAME,
-  SITE_URL,
-} from './site'
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME } from './site'
+import { absoluteUrl, OG_IMAGE, SITE_LOGO, SITE_URL } from './site-url'
 
 const organizationId = `${SITE_URL}/#organization`
 const websiteId = `${SITE_URL}/#website`
