@@ -22,7 +22,8 @@
 .overview li p{max-width:none;font-size:16px;line-height:1.55}
 @media(max-width:860px){.overview{grid-template-columns:1fr;gap:36px;padding:48px 0 0}.eligibility-card{gap:28px}.process h2{margin-bottom:22px}}
 
-html{scroll-padding-top:88px}
+html{scroll-padding-top:calc(clamp(64px,11svh,90px) + 28px)}
+@media(max-width:760px){html{scroll-padding-top:104px}}
 @media(min-width:761px){
 nav{height:clamp(64px,11svh,90px)}
 .hero{padding:clamp(22px,6svh,68px) 0;display:grid;grid-template-columns:52% 48%}
@@ -114,6 +115,7 @@ nav{height:clamp(64px,11svh,90px)}
 .hero{animation:hero-in .7s cubic-bezier(.22,.61,.36,1) both}
 .reveal-ready [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .65s ease-out,transform .65s cubic-bezier(.22,.61,.36,1)}
 .reveal-ready [data-reveal].is-visible{opacity:1;transform:none}
+.reveal-ready [data-reveal]:not(.is-visible){scroll-margin-top:28px}
 }
 @keyframes hero-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .support-intro .section-art{max-width:330px}
@@ -192,10 +194,10 @@ article p{font-size:clamp(15px,4.2vw,17px);line-height:1.55}
 .overview li p{font-size:clamp(15px,4.4vw,16px)}
 .guide-link{font-size:clamp(14px,4.8vw,16px)}
 .end-legal{font-size:clamp(14px,3.8vw,15px)}
-html{background:#fffef8;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html{background:#fffef8;scroll-behavior:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .skip-link{position:fixed;top:12px;left:12px;z-index:100;background:#191716;color:#fffef8;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:bold;transform:translateY(-200%);transition:transform .18s ease}
 .skip-link:focus{transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skip-link{transition:none}}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 .faq-col{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 .faq-more{display:inline-flex;align-items:center;gap:8px;padding-top:16px;margin-top:-16px;padding-bottom:2px;border-bottom:2px solid #191716;font-size:16px;font-weight:bold;letter-spacing:-.01em;transition:border-color .18s ease}
 .faq-page{width:min(88%,1100px);margin:auto;padding:clamp(26px,4svh,40px) 0 clamp(40px,6vw,72px)}
@@ -211,7 +213,7 @@ html{background:#fffef8;scroll-behavior:smooth;-webkit-text-size-adjust:100%;tex
 .faq-page .faq-topics{display:flex;flex-wrap:wrap;gap:10px;width:100%;height:auto;margin:0;padding:0 0 clamp(28px,4vw,44px)}
 .faq-page .faq-topics a{display:inline-flex;align-items:center;min-height:44px;gap:9px;padding:9px 14px 9px 16px;border:1.5px solid #191716;border-radius:999px;background:#fffef8;color:#191716;font-size:clamp(14px,3.8vw,15px);font-weight:bold;line-height:1.2;letter-spacing:-.01em;transition:background-color .18s,color .18s}
 .faq-topic-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ffcee0;color:#191716;font-size:12px;line-height:1}
-.faq-group{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);align-items:center;gap:clamp(24px,4.5vw,64px);width:100%;margin:0;padding:clamp(26px,3.2vw,36px) 0 clamp(30px,4vw,44px);border-top:2px solid #191716;scroll-margin-top:20px}
+.faq-group{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);align-items:center;gap:clamp(24px,4.5vw,64px);width:100%;margin:0;padding:clamp(26px,3.2vw,36px) 0 clamp(30px,4vw,44px);border-top:2px solid #191716}
 .faq-group-head h2{max-width:14ch;font-size:clamp(26px,2.7vw,36px);line-height:1.02;letter-spacing:-.05em}
 .faq-group-head p{margin-top:12px;max-width:30ch;color:#49433f;font-size:clamp(15px,1.3vw,16px);line-height:1.55}
 .faq-group-items{min-width:0}

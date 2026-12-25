@@ -74,7 +74,7 @@ Rules:
 ## 4. Layout & spacing
 
 - **Shell:** `width: min(88%, 1220px); margin-inline: auto`. FAQ page uses `min(88%, 1100px)`; legal pages `width: 88%; max-width: 760px`. Nothing is full-bleed except the coloured bands (`.hero-band`, `.band`, `.end`, `.site-footer`).
-- **Header:** sticky, `z-index: 60`, white surface, 1px ink hairline under the nav line, nav height `clamp(64px, 11svh, 90px)` (mobile `padding: 18px 0`). It **hides on scroll down** (`.is-hidden` → `translateY(-100%)`) and reappears on scroll up or focus. Global `scroll-padding-top: 88px` clears anchor jumps.
+- **Header:** sticky, `z-index: 60`, white surface, 1px ink hairline under the nav line, nav height `clamp(64px, 11svh, 90px)` (mobile `padding: 18px 0`). It **hides on scroll down** (`.is-hidden` → `translateY(-100%)`) and reappears on scroll up or focus. Global `scroll-padding-top: calc(clamp(64px, 11svh, 90px) + 28px)` (`104px` on mobile) clears the header for anchor jumps. `html` keeps `scroll-behavior: auto` so route changes reset scroll instantly; `ScrollManager` handles smooth same-page jumps.
 - **Hero:** two-column grid `52% / 48%` on ≥761px, vertically centred, `min-height: min(720px, calc(100svh - 92px))`; art on the right capped at `min(61svh, 476px)` tall. On mobile it stacks and centres (headline → copy → CTA → mascot).
 - **Rhythm:** sections breathe hard — `padding: 80px 0` for `.row`, `104px 0` for `#support`, `84px 0` for `.end`. On mobile these drop to 46–64px. Generous vertical padding is the site's main "luxury" cue; do not compress it.
 - **Section patterns:**
@@ -102,6 +102,7 @@ All styling is hand-written plain CSS in `src/app/globals.css` and applied with 
 | `SiteFooter` | `src/components/layout/site-footer.tsx` | `.site-footer`, `.footer-inner`, `.footer-tagline`, `.footer-nav`, `.footer-bottom` | Blush band, 2px ink top border, centred stack, pill links, "Back to top". |
 | `LogoMark` | `src/components/layout/logo-mark.tsx` | `.logo svg`, `.fill-brand` | Inline pig-head SVG, blush fill, rounded wordmark "Fatpig Fund". |
 | `ScrollReveal` | `src/components/layout/scroll-reveal.tsx` | `[data-reveal]`, `.reveal-ready`, `.is-visible` | Client component, IntersectionObserver. Adds `data-reveal` reveals to all pages via Layout. |
+| `ScrollManager` | `src/components/scroll-manager.tsx` | `[data-scroll-instant]` | Client component mounted once in the root layout. Smooth-scrolls same-page hash links (offset handled by `scroll-padding-top`), scrolls to the top for same-page links without a hash, pushes the new hash to history and moves focus to the target. Native anchor navigation for route changes stays instant. |
 | Primary button | markup `.cta` | `.cta` | Solid ink pill, bold text, 2px ink border, `padding: 19px 31px`, hover → white fill + ink text. Nav variant is smaller. `.end-cta` is the inverted blush version. |
 | Outline button | markup `.guide-link` | `.guide-link` | Paper fill, 2px ink pill, bold, lucide arrow icon; hover → ink fill. |
 | Kicker chip | markup `.overview-kicker`, `.support-kicker`, `.faq-page-kicker` | pill, blush fill | Uppercase 12px bold, letter-spacing `.13em`. Inside the blush card it flips to paper fill. |
@@ -214,6 +215,7 @@ src/
 │   │                       support-section, pitch-guide, faq-section, apply-section)
 │   ├── faq/                faq-accordion.tsx, faq-answer.tsx
 │   ├── json-ld.tsx         Structured data injector
+│   ├── scroll-manager.tsx  Same-page anchor scrolling (mounted in root layout)
 │   ├── pig-flight-art.tsx  Hero mascot SVG
 │   ├── count-up.tsx        Stat counter
 │   └── click-flow.tsx      Click shimmer / ripple

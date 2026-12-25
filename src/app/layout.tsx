@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { ClickFlow } from '@/components/click-flow'
 import { JsonLd } from '@/components/json-ld'
+import { ScrollManager } from '@/components/scroll-manager'
 import { absoluteUrl, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import { graphSchema, organizationSchema, websiteSchema } from '@/lib/structured-data'
 import './globals.css'
@@ -55,11 +56,12 @@ export default function RootLayout({
     <html lang="en-IN">
       <body>
         <div id="top" aria-hidden="true" />
-        <a className="skip-link" href="#main-content">
+        <a className="skip-link" href="#main-content" data-scroll-instant>
           Skip to main content
         </a>
         <JsonLd data={siteJsonLd} />
         {children}
+        <ScrollManager />
         <ClickFlow />
       </body>
     </html>

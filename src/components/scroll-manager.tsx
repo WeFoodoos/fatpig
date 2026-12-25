@@ -1,0 +1,64 @@
+'use client'
+
+import { useEffect } from 'react'
+
+function decodeHash(hash: string) {
+  try {
+    return decodeURIComponent(hash.slice(1))
+  } catch {
+    return hash.slice(1)
+  }
+}
+
+export function ScrollManager() {
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+      const anchor = (event.target as Element | null)?.closest?.('a[href]')
+      if (!(anchor instanceof HTMLAnchorElement)) return
+      if (anchor.target === '_blank' || anchor.hasAttribute('download')) return
+      if (anchor.matches('[data-scroll-instant]')) return
+
+      const url = new URL(anchor.href, window.location.href)
+      if (url.origin !== window.location.origin) return
+      if (url.pathname !== window.location.pathname || url.search !== window.location.search) return
+
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth'
+
+      if (!url.hash || url.hash === '#') {
+        event.preventDefault()
+        if (window.location.hash) window.history.pushState(null, '', url.pathname + url.search)
+        window.scrollTo({ top: 0, behavior })
+        return
+      }
+
+      const target = document.getElementById(decodeHash(url.hash))
+      if (!target) return
+
+      event.preventDefault()
+
+      target.scrollIntoView({ behavior, block: 'start' })
+
+      if (url.hash !== window.location.hash) {
+        window.history.pushState(null, '', url.hash)
+      }
+
+      if (target.getAttribute('aria-hidden') === 'true') return
+
+      if (!target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1')
+        target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true })
+      }
+      target.focus({ preventScroll: true })
+    }
+
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+
+  return null
+}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 const COUNTABLE = /^(\D*)(\d+)(.*)$/
 
@@ -11,7 +11,6 @@ type CountUpProps = {
 }
 
 export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
-  const [display, setDisplay] = useState(value)
   const ref = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
@@ -22,7 +21,8 @@ export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
 
     const [, prefix, digits, suffix] = match
     const target = Number(digits)
-    const format = (amount: number) => `${prefix}${amount}${suffix}`
+    if (!Number.isFinite(target) || target <= 0) return
+
     let frame = 0
     let timer: ReturnType<typeof setTimeout> | undefined
 
@@ -31,13 +31,11 @@ export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
       const step = (now: number) => {
         const progress = Math.min((now - startedAt) / duration, 1)
         const eased = 1 - (1 - progress) ** 3
-        setDisplay(format(Math.round(target * eased)))
+        element.textContent = `${prefix}${Math.round(target * eased)}${suffix}`
         if (progress < 1) frame = requestAnimationFrame(step)
       }
       frame = requestAnimationFrame(step)
     }
-
-    setDisplay(format(0))
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -58,7 +56,7 @@ export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
 
   return (
     <span ref={ref} className="count-up">
-      {display}
+      {value}
     </span>
   )
 }
