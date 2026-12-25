@@ -1,11 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { faqs } from '@/lib/content'
 import { FaqAccordion } from '@/components/faq/faq-accordion'
+import { faqs } from '@/lib/content'
 
+// The homepage previews the first few questions; the full set lives on /faq.
 const homeFaqs = faqs.slice(0, 4)
 
+/** Homepage FAQ preview linking through to the full founder FAQ page. */
 export function FaqSection() {
   return (
     <section className="row" id="faq" aria-labelledby="faq-title" data-reveal>

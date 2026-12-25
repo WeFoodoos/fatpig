@@ -42,6 +42,8 @@ const faqJsonLd = graphSchema([
   ]),
 ])
 
+// Topics drive both the jump chips and the question groups, so empty topics are dropped to keep
+// the two in sync.
 const faqGroups = faqTopics
   .map((topic) => ({
     ...topic,

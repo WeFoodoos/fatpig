@@ -1,3 +1,9 @@
+/**
+ * JSON-LD schema.org builders. Each function returns a plain node; pages combine them with
+ * `graphSchema` and render the result through `<JsonLd />`. Nodes reference each other by `@id`
+ * so the Organization, WebSite and WebPage entities resolve into one graph.
+ */
+
 import { faqs } from './content'
 import { indexableRoutes } from './routes'
 import {
@@ -13,10 +19,12 @@ import {
 const organizationId = `${SITE_URL}/#organization`
 const websiteId = `${SITE_URL}/#website`
 
+/** `@id` of the BreadcrumbList node for `path`, referenced by `webPageSchema`. */
 export function breadcrumbId(path: string) {
   return `${absoluteUrl(path)}#breadcrumb`
 }
 
+/** The single Organization entity (publisher for the site, pages and logo). */
 export function organizationSchema() {
   return {
     '@type': 'Organization',
@@ -47,6 +55,7 @@ export function organizationSchema() {
   }
 }
 
+/** The WebSite entity, including the primary navigation taken from `routes.ts`. */
 export function websiteSchema() {
   return {
     '@type': 'WebSite',
@@ -66,6 +75,10 @@ export function websiteSchema() {
   }
 }
 
+/**
+ * The WebPage node for `path`. Pass `breadcrumb: true` only when the same graph also renders
+ * `breadcrumbSchema` for that page, so the dangling reference never ships on its own.
+ */
 export function webPageSchema({
   path,
   name,
@@ -103,6 +116,7 @@ export function webPageSchema({
   }
 }
 
+/** FAQPage entity built from every entry in `content.ts`. */
 export function faqPageSchema(path = '/faq') {
   const url = absoluteUrl(path)
 
@@ -120,6 +134,7 @@ export function faqPageSchema(path = '/faq') {
   }
 }
 
+/** BreadcrumbList for the trail ending at the last item (which supplies the node's `@id`). */
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
   const current = items[items.length - 1]
 
@@ -135,6 +150,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
   }
 }
 
+/** Wraps schema nodes into one `@graph` document ready for `<JsonLd />`. */
 export function graphSchema(nodes: Record<string, unknown>[]) {
   return {
     '@context': 'https://schema.org',

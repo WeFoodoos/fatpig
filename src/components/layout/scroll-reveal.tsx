@@ -2,6 +2,11 @@
 
 import { useEffect } from 'react'
 
+/**
+ * Fades and lifts every `[data-reveal]` element as it enters the viewport. Elements already in
+ * view are shown immediately, and reduced motion or missing observer support reveals everything
+ * without animation so no content depends on scroll.
+ */
 export function ScrollReveal() {
   useEffect(() => {
     const root = document.documentElement

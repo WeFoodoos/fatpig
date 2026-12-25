@@ -1,3 +1,8 @@
+/**
+ * All editable page copy in one place: stats, process steps, support services, pitch tips and
+ * FAQs. Components render these arrays; they should never hard-code their own marketing copy.
+ */
+
 import { APPLICATION_FORM_URL } from './site'
 
 export const stats = [
@@ -85,64 +90,71 @@ export const faqTopics = [
 
 export type FaqTopicId = (typeof faqTopics)[number]['id']
 
-export const faqs = [
+type Faq = {
+  /** Topic id used to group the question on the FAQ page and in llms.txt. */
+  topic: FaqTopicId
+  question: string
+  answer: string
+}
+
+export const faqs: Faq[] = [
   {
-    topic: 'funding' as FaqTopicId,
+    topic: 'funding',
     question: 'How much startup funding can my startup receive?',
     answer:
       'Fatpig Fund invests up to ₹25 lakh (₹25,00,000) in each selected startup. The final amount and terms are set out in the investment agreement before any funds are released.',
   },
   {
-    topic: 'funding' as FaqTopicId,
+    topic: 'funding',
     question: 'Who can apply for funding?',
     answer:
       'Early-stage founders in any sector can apply if they are building or growing a startup and raising pre-seed funding. Tell us who needs your product, what you’ve learned so far and what funding would help you achieve next.',
   },
   {
-    topic: 'pitch' as FaqTopicId,
+    topic: 'pitch',
     question: 'What should I prepare for my pitch?',
     answer:
       'Prepare a short pitch covering your team, your customer and your next milestone. Have a link to a demo or deck handy if you have one, and explain how much you’re raising and what it would pay for.',
   },
   {
-    topic: 'funding' as FaqTopicId,
+    topic: 'funding',
     question: 'Can I apply if my startup has no revenue yet?',
     answer:
       'Yes. If you don’t have revenue yet, explain how you’ve tested demand. A customer conversation, a prototype or a first sale can show why the problem matters and how you plan to solve it.',
   },
   {
-    topic: 'pitch' as FaqTopicId,
+    topic: 'pitch',
     question: 'What support do you offer beyond funding?',
     answer:
       'Alongside funding, Fatpig Fund offers practical help with hiring, operations, compliance and legal work, from writing your first job description to building a calendar of filing deadlines.',
   },
   {
-    topic: 'applying' as FaqTopicId,
+    topic: 'applying',
     question: 'Does applying guarantee funding?',
     answer:
       'No. An application introduces your startup for consideration. We review every pitch and may follow up for more details, but any investment requires a separate signed agreement.',
   },
   {
-    topic: 'applying' as FaqTopicId,
+    topic: 'applying',
     question: 'How do I apply for startup funding?',
     answer: APPLICATION_FORM_URL
       ? `Submit your pitch through our online application form: ${APPLICATION_FORM_URL}. We review every application and may reach out to discuss your plans or request more details.`
       : 'Applications are open. Start with the pitch guide to prepare your team, your customer and your next milestone.',
   },
   {
-    topic: 'funding' as FaqTopicId,
+    topic: 'funding',
     question: 'How long does it take to hear back?',
     answer:
       'We aim to reply within 48 hours of your application. Some pitches need a closer look or follow-up questions, and applying does not guarantee a response, meeting or investment.',
   },
   {
-    topic: 'funding' as FaqTopicId,
+    topic: 'funding',
     question: 'What can the funding be used for?',
     answer:
       'Funding is up to ₹25 lakh for each selected startup. In your pitch, tell us how much you’re raising and what it would pay for — a concrete milestone, like getting a working prototype into the hands of five customers.',
   },
   {
-    topic: 'funding' as FaqTopicId,
+    topic: 'funding',
     question: 'Is the funding equity, debt or a grant?',
     answer:
       'We don’t publish fixed terms on this site. If we invite you to proceed, the amount, structure and terms are set out in an investment agreement that you sign before any funds are released.',

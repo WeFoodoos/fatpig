@@ -29,14 +29,12 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <>
-      <Layout mainClassName="legal">
-        <h1>Page unavailable</h1>
-        <p>
-          We couldn’t find that page. <Link href="/">Go to the homepage</Link> or read the{' '}
-          <Link href="/#pitch">pitch guide</Link>.
-        </p>
-      </Layout>
-    </>
+    <Layout mainClassName="legal">
+      <h1>Page unavailable</h1>
+      <p>
+        We couldn’t find that page. <Link href="/">Go to the homepage</Link> or read the{' '}
+        <Link href="/#pitch">pitch guide</Link>.
+      </p>
+    </Layout>
   )
 }

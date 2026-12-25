@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { siteRoutes } from '@/lib/routes'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 
+/** `robots.txt`, generated from the route registry so opt-outs stay in one place. */
 export default function robots(): MetadataRoute.Robots {
   const blocked = siteRoutes.filter((route) => !route.indexable).map((route) => route.path)
 

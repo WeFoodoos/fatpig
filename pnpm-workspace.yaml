@@ -1,5 +1,10 @@
 pmOnFail: ignore
 
+overrides:
+  # Build-time ReDoS advisory (GHSA-rfgr-cjwv-66j6); satisfies @babel/core's ^6.3.1 range.
+  'semver@<6.3.2': 6.3.2
+
 minimumReleaseAgeExclude:
   - '@next/*'
   - next
+  - semver

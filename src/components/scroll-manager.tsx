@@ -15,6 +15,11 @@ function decodeHash(hash: string) {
   }
 }
 
+/**
+ * Handles in-page links across the site: smooth-scrolls to the target (the sticky header offset
+ * comes from `scroll-padding-top`), updates the hash, moves focus for keyboard users and
+ * announces the navigation. Route changes are left to Next's router. Mounted in the root layout.
+ */
 export function ScrollManager() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {

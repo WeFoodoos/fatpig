@@ -3,16 +3,21 @@ import { Analytics } from '@vercel/analytics/next'
 import { ClickFlow } from '@/components/click-flow'
 import { JsonLd } from '@/components/json-ld'
 import { ScrollManager } from '@/components/scroll-manager'
-import { absoluteUrl, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
+import {
+  absoluteUrl,
+  HOME_TITLE,
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site'
 import { graphSchema, organizationSchema, websiteSchema } from '@/lib/structured-data'
 import './globals.css'
-
-const defaultTitle = 'Pre-seed Startup Funding up to ₹25 Lakh | Fatpig Fund'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: defaultTitle,
+    default: HOME_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -27,13 +32,13 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: absoluteUrl('/'),
     siteName: SITE_NAME,
-    title: defaultTitle,
+    title: HOME_TITLE,
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: defaultTitle,
+    title: HOME_TITLE,
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE],
   },
@@ -52,6 +57,10 @@ const siteJsonLd = graphSchema([organizationSchema(), websiteSchema()])
 // would 404 in production builds and, in dev, request an external debug script the CSP blocks.
 const analyticsEnabled = process.env.VERCEL === '1'
 
+/**
+ * Root layout: html shell, site-wide metadata and viewport, the site-level JSON-LD graph, plus
+ * the behaviour mounted on every page (skip link, scroll handling, click flow, analytics).
+ */
 export default function RootLayout({
   children,
 }: Readonly<{

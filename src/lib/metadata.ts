@@ -1,10 +1,16 @@
+/**
+ * Metadata builders shared by every page: canonical URL, Open Graph, Twitter card and robots.
+ */
+
 import type { Metadata } from 'next'
 import { absoluteUrl, OG_IMAGE, SITE_NAME } from './site'
 
 type PageMetadataInput = {
+  /** Full document title (used verbatim, bypassing the root layout's title template). */
   title: string
   description: string
   path: string
+  /** Shorter title for social cards, where the full title would be truncated. */
   socialTitle: string
   socialDescription: string
 }
@@ -21,6 +27,7 @@ export const indexableRobots: Metadata['robots'] = {
   },
 }
 
+/** Builds the complete `<head>` metadata for an indexable page at `path`. */
 export function buildPageMetadata({
   title,
   description,

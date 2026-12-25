@@ -3,6 +3,10 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { APPLICATION_FORM_URL } from '@/lib/site'
 
+/**
+ * Closing CTA band. Links to the application form when `APPLICATION_FORM_URL` is set, and falls
+ * back to the on-page pitch guide when it is empty.
+ */
 export function ApplySection() {
   const hasForm = Boolean(APPLICATION_FORM_URL)
 

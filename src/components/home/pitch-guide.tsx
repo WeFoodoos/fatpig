@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { pitchTips } from '@/lib/content'
 
+/** `#pitch` section: what founders should cover when they send a pitch. */
 export function PitchGuide() {
   return (
     <section className="row row-flip" id="pitch" data-reveal>

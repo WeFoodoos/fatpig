@@ -1,6 +1,9 @@
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js'
 
 /**
+ * Next.js config: response security headers (CSP, HSTS, frame and permission policies),
+ * long-lived image caching and the image formats the mascot art is served in.
+ *
  * @param {string} phase
  * @returns {import('next').NextConfig}
  */
@@ -30,6 +33,7 @@ export default function nextConfig(phase) {
     poweredByHeader: false,
     images: {
       formats: ['image/avif', 'image/webp'],
+      // Optimised images are content-addressed, so they can be cached for 31 days.
       minimumCacheTTL: 2678400,
       deviceSizes: [640, 828, 1080, 1920],
     },

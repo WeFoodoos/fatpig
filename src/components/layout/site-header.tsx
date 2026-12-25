@@ -4,11 +4,32 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
-import { LogoMark } from './logo-mark'
+import { SiteLogo } from './logo'
 import { NAVIGATE_EVENT } from '@/lib/events'
-import { APPLY_HREF, SITE_NAME } from '@/lib/site'
+import { APPLY_HREF } from '@/lib/site'
 
-export function SiteHeader({ current }: { current?: 'faq' }) {
+/** Page that should be marked `aria-current="page"` in the header navigation. */
+export type HeaderSection = 'faq'
+
+type NavItem = {
+  href: string
+  label: string
+  /** Set only for items that are a page of their own (as opposed to a homepage anchor). */
+  section?: HeaderSection
+}
+
+// One list feeds both the desktop links and the mobile panel so they can never diverge.
+const NAV_ITEMS: NavItem[] = [
+  { href: '/#support', label: 'Support' },
+  { href: '/#pitch', label: 'Pitch guide' },
+  { href: '/faq', label: 'FAQ', section: 'faq' },
+]
+
+/**
+ * Sticky header with brand link, primary navigation and the Apply CTA. It hides on scroll down,
+ * reappears on scroll up or focus, and collapses the links into a menu panel below 580px.
+ */
+export function SiteHeader({ current }: { current?: HeaderSection }) {
   const [hidden, setHidden] = useState(false)
   // Store the path the menu was opened on, so a route change closes it without an effect.
   const [menuOpenPath, setMenuOpenPath] = useState<string | null>(null)
@@ -17,6 +38,9 @@ export function SiteHeader({ current }: { current?: 'faq' }) {
   const menuOpen = menuOpenPath === pathname
 
   const closeMenu = useCallback(() => setMenuOpenPath(null), [])
+
+  const ariaCurrent = (item: NavItem) =>
+    item.section && item.section === current ? 'page' : undefined
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -76,16 +100,13 @@ export function SiteHeader({ current }: { current?: 'faq' }) {
     <header className={hidden ? 'is-hidden' : undefined} onFocus={() => setHidden(false)}>
       <div className="navline">
         <nav aria-label="Primary">
-          <Link className="logo" href="/">
-            <LogoMark />
-            {SITE_NAME}
-          </Link>
+          <SiteLogo />
           <div className="nav-links">
-            <Link href="/#support">Support</Link>
-            <Link href="/#pitch">Pitch guide</Link>
-            <Link href="/faq" aria-current={current === 'faq' ? 'page' : undefined}>
-              FAQ
-            </Link>
+            {NAV_ITEMS.map((item) => (
+              <Link key={item.href} href={item.href} aria-current={ariaCurrent(item)}>
+                {item.label}
+              </Link>
+            ))}
           </div>
           <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
             Apply
@@ -108,19 +129,16 @@ export function SiteHeader({ current }: { current?: 'faq' }) {
         </nav>
         {menuOpen ? (
           <div className="mobile-menu" id="mobile-menu">
-            <Link href="/#support" onClick={closeMenu}>
-              Support
-            </Link>
-            <Link href="/#pitch" onClick={closeMenu}>
-              Pitch guide
-            </Link>
-            <Link
-              href="/faq"
-              aria-current={current === 'faq' ? 'page' : undefined}
-              onClick={closeMenu}
-            >
-              FAQ
-            </Link>
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={ariaCurrent(item)}
+                onClick={closeMenu}
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
         ) : null}
       </div>

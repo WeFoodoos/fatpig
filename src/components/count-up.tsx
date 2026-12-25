@@ -10,6 +10,10 @@ type CountUpProps = {
   delay?: number
 }
 
+/**
+ * Counts the digits inside a stat value up from zero the first time it scrolls into view, e.g.
+ * "48 Hours". Values without digits, or with reduced motion requested, render unchanged.
+ */
 export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null)
 

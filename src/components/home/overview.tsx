@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { processSteps } from '@/lib/content'
 
+/** Eligibility card plus the numbered funding process, both rendered from `content.ts`. */
 export function Overview() {
   return (
     <div className="overview">

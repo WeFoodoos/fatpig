@@ -1,3 +1,9 @@
+/**
+ * Builders for the machine-readable site reference at `/llms.txt` and `/llms-full.txt`.
+ * Both documents are generated from the same data as the pages (`content.ts`, `routes.ts`),
+ * so facts cannot drift between the HTML site and the files crawlers read.
+ */
+
 import { faqs, pitchTips, processSteps, stats, supportServices } from './content'
 import { indexableRoutes } from './routes'
 import {
@@ -10,6 +16,19 @@ import {
 } from './site'
 
 const RESPONSE_TIME_LABEL = 'Target response time'
+
+/**
+ * Plain-text response for the generated llms routes. Both files are static, so the browser may
+ * revalidate immediately while the CDN caches them for a day.
+ */
+export function llmsResponse(body: string) {
+  return new Response(body, {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800',
+    },
+  })
+}
 
 function applicationStatus() {
   if (APPLICATION_FORM_URL) {
@@ -35,6 +54,7 @@ function pageIndex() {
     .join('\n')
 }
 
+/** Compact summary served at `/llms.txt`: key facts, page list and assistant guard rails. */
 export function buildLlmsTxt() {
   return `# ${SITE_NAME}
 
@@ -72,6 +92,7 @@ Email: ${CONTACT_EMAIL}
 `
 }
 
+/** Full site reference served at `/llms-full.txt`, including every FAQ answer. */
 export function buildLlmsFullTxt() {
   const steps = processSteps
     .map((step, index) => `${index + 1}. **${step.title}** — ${step.description}`)

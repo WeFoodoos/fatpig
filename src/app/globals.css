@@ -67,6 +67,26 @@ a {
 .logo .fill-brand {
   fill: #ff9fbf;
 }
+.logo-word {
+  white-space: nowrap;
+}
+/* The wordmark's "i" is a dotless "ı" whose dot is drawn here in the rose accent, so the stem
+   keeps its Arial shape while the dot carries brand pink. The dot is an empty inline-block, so
+   it always sits on the text baseline whatever the font's ascent metrics are; the offsets give
+   it Arial Bold's dot (0.14 × 0.105em, 0.63em above the baseline, centred on the stem) and the
+   negative margin cancels its width so the wordmark's tracking and total width are unchanged.
+   Everything is in `em` to scale with the logo font-size. */
+.logo-i::before {
+  content: '';
+  display: inline-block;
+  position: relative;
+  top: -0.625em;
+  left: 0.07em;
+  width: 0.14em;
+  height: 0.105em;
+  margin-right: -0.14em;
+  background: #ff84ae;
+}
 .cta {
   display: inline-flex;
   align-items: center;

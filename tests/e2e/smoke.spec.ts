@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 type JsonLdNode = Record<string, unknown> & { '@type': string }
 
+/** Parses every JSON-LD block on the page into one flat list of schema nodes. */
 async function readGraph(page: Page): Promise<JsonLdNode[]> {
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents()
   return blocks.flatMap((block) => JSON.parse(block)['@graph'] ?? [])
@@ -13,6 +14,8 @@ test.describe('Home', () => {
 
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Pre-seed funding')
     await expect(page.locator('.stats strong')).toHaveCount(3)
+    // The wordmark is decorative markup (dotless "ı" + painted dot), so the name comes from aria-label.
+    await expect(page.locator('header').getByRole('link', { name: 'Fatpig Fund' })).toBeVisible()
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https?:\/\/.+/)
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
       'content',

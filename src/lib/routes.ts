@@ -1,3 +1,9 @@
+/**
+ * Single registry of public routes. Everything crawler-facing is generated from this list:
+ * `sitemap.ts`, `robots.ts`, the WebSite JSON-LD navigation, and `/llms.txt` / `/llms-full.txt`.
+ * Add a page here and its SEO surface updates everywhere.
+ */
+
 import { CONTENT_LAST_UPDATED, LEGAL_LAST_UPDATED, OG_IMAGE_PATH } from './site'
 
 type ChangeFrequency = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'

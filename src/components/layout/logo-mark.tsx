@@ -1,3 +1,7 @@
+/**
+ * Inline pig-head brand mark. Decorative on its own: `SiteLogo` pairs it with the wordmark
+ * and carries the brand name for assistive technology.
+ */
 export function LogoMark() {
   return (
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">

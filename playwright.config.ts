@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test'
 
 const port = Number(process.env.PORT ?? 3000)
 const baseURL = `http://127.0.0.1:${port}`
+// `PW_SERVER=start` runs the suite against the production build (`pnpm build` first); by default
+// Playwright boots the dev server itself.
 const useProductionServer = process.env.PW_SERVER === 'start'
 
 export default defineConfig({

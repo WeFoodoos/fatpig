@@ -6,6 +6,10 @@ import { usePathname } from 'next/navigation'
 const INTERACTIVE_SELECTOR = 'a[href], button, [role="button"]'
 const RIPPLE_LIFETIME = 620
 
+/**
+ * Interaction flourish mounted once in the root layout: a rose ripple on press and a top loading
+ * bar while a navigation or form link is being followed. Both stay silent under reduced motion.
+ */
 export function ClickFlow() {
   const pathname = usePathname()
   const barRef = useRef<HTMLSpanElement>(null)

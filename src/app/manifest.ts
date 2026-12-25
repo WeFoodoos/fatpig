@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/site'
 
+/** Web app manifest; the colours mirror the paper background and blush brand colour. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,

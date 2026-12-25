@@ -1,3 +1,4 @@
+/** Hero illustration: the Fatpig mascot taking flight. Labelled for screen readers as an image. */
 export function PigFlightArt() {
   return (
     <svg

@@ -1,6 +1,7 @@
 import { CountUp } from '@/components/count-up'
 import { stats } from '@/lib/content'
 
+/** Ink band with the published track-record numbers, counted up on first view. */
 export function StatsBand() {
   return (
     <div className="band">

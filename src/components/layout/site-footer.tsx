@@ -1,18 +1,16 @@
 import Link from 'next/link'
 import { ArrowUp } from 'lucide-react'
-import { LogoMark } from './logo-mark'
+import { SiteLogo } from './logo'
 import { CONTACT_HREF, SITE_NAME } from '@/lib/site'
 
+/** Footer band: brand mark, tagline, site links, contact address and a back-to-top link. */
 export function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
     <footer className="site-footer" data-reveal>
       <div className="footer-inner">
-        <Link className="logo" href="/">
-          <LogoMark />
-          {SITE_NAME}
-        </Link>
+        <SiteLogo />
         <p className="footer-tagline">
           Pre-seed funding up to ₹25&nbsp;lakh for early-stage founders, with hands-on support for
           hiring, operations, compliance and legal needs.

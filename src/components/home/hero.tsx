@@ -1,6 +1,7 @@
 import { PigFlightArt } from '@/components/pig-flight-art'
 import { APPLY_HREF } from '@/lib/site'
 
+/** Hero band: headline, one-line offer and the primary Apply CTA beside the flying mascot. */
 export function Hero() {
   return (
     <section className="hero">

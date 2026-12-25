@@ -1,6 +1,6 @@
 # Fatpig Fund — Design Guide
 
-The single source of truth for how the Fatpig Fund site looks, sounds and is built. Read this before any redesign, restyle or new page. When this file and a personal preference disagree, this file wins unless the user explicitly overrides it.
+The single source of truth for how the Fatpig Fund site looks, sounds and is built. Read this before any redesign, restyle or new page. When this file and a personal preference disagree, this file wins unless the user explicitly overrides it. For setup, scripts, environment variables and architecture, see [`README.md`](README.md).
 
 > Companion command: the skill `fatpig-design-guide` (stored in `v0_memories/user/skills/fatpig-design-guide`) loads these rules automatically whenever a redesign is requested.
 
@@ -29,7 +29,7 @@ Exactly **five colours**, plus hairlines. Do not introduce a sixth.
 | Paper (cream) | `#fffef8` | Page background, text on ink, card surface inside blush, outline-button fill |
 | Ink | `#191716` | All headings and body text, `.band` and `.end` backgrounds, primary CTA fill, 2px structural borders |
 | Blush (brand pink) | `#ffcee0` | Hero band, footer, stats numbers, kickers, eligibility card, icon circles, step counters, inverted CTA in `.end`, FAQ page CTA card |
-| Rose (accent) | `#ff84ae` | Mascot skin and accents only (deeper variants `#d64174`, `#f55d91`). Also the process connector dots (`#d64174`) and hover underline (`#d64174`) |
+| Rose (accent) | `#ff84ae` | Mascot skin and accents only (deeper variants `#d64174`, `#f55d91`). Also the i-dot in the logo wordmark (`.logo-i::before`), the process connector dots (`#d64174`) and hover underline (`#d64174`) |
 | White | `#fff` | Header bar surface, hover fill for primary CTAs |
 
 Derived / text tints:
@@ -101,7 +101,8 @@ All styling is hand-written plain CSS in `src/app/globals.css` and applied with 
 | `Layout` | `src/components/layout/layout.tsx` | — | Wraps every page: header + `<main id="main-content">` + footer + scroll reveal. Props: `current`, `mainClassName`. |
 | `SiteHeader` | `src/components/layout/site-header.tsx` | `header`, `.navline`, `nav`, `.nav-links`, `.logo`, `.cta`, `.menu-toggle`, `.mobile-menu` | Client component. Logo + 3 anchor links + "Apply" CTA; below 580px the links collapse into a pill menu toggle that opens `.mobile-menu`. Hides on scroll down. |
 | `SiteFooter` | `src/components/layout/site-footer.tsx` | `.site-footer`, `.footer-inner`, `.footer-tagline`, `.footer-nav`, `.footer-bottom` | Blush band, 2px ink top border, centred stack, pill links, "Back to top". |
-| `LogoMark` | `src/components/layout/logo-mark.tsx` | `.logo svg`, `.fill-brand` | Inline pig-head SVG, blush fill, rounded wordmark "Fatpig Fund". |
+| `SiteLogo` | `src/components/layout/logo.tsx` | `.logo`, `.logo-word`, `.logo-i` | Linked brand lockup used in the header and the footer: `LogoMark` plus the "Fatpig Fund" wordmark, whose **i-dot is rose (`#ff84ae`)** — a dotless "ı" with the dot painted by `.logo-i::before` in Arial Bold's own dot geometry. The link carries `aria-label`, the wordmark is `aria-hidden`, so screen readers still hear "Fatpig Fund". |
+| `LogoMark` | `src/components/layout/logo-mark.tsx` | `.logo svg`, `.fill-brand` | Inline pig-head SVG, blush fill (`#ff9fbf`). Paired with the wordmark by `SiteLogo`. |
 | `ScrollReveal` | `src/components/layout/scroll-reveal.tsx` | `[data-reveal]`, `.reveal-ready`, `.is-visible` | Client component, IntersectionObserver. Adds `data-reveal` reveals to all pages via Layout. |
 | `ScrollManager` | `src/components/scroll-manager.tsx` | `[data-scroll-instant]` | Client component mounted once in the root layout. Listens in the **capture** phase so it runs before `next/link`'s click handler, then stops propagation: smooth-scrolls same-page hash links (offset handled by `scroll-padding-top`), scrolls to the top for same-page links without a hash, pushes the new hash to history, moves focus to the target and dispatches the `site:navigate` event (`src/lib/events.ts`) so the header menu can close. Native anchor navigation for route changes stays instant. |
 | Primary button | markup `.cta` | `.cta` | Solid ink pill, bold text, 2px ink border, `padding: 19px 31px`, hover → white fill + ink text. Nav variant is smaller. `.end-cta` is the inverted blush version. |
@@ -134,7 +135,7 @@ The Fatpig mascot is the brand's only illustration. One character, one drawing s
 - **New art:** generate in the same flat pink-and-ink style on a transparent background, portrait-ish (~4:5), ≥700px wide; add it to `public/images/`, register its alt text, and keep the CSS art cap in the 170–420px range. One mascot per section, maximum.
 - **Never:** stock photography, 3D renders, gradient blobs, abstract SVG shapes as filler, emoji, or a second mascot style.
 
-Brand marks: `public/logo.png` (512×512), `src/app/icon.png`, `src/app/apple-icon.png`, and the inline `LogoMark` in the header/footer.
+Brand marks: `public/logo.png` (512×512), `src/app/icon.png`, `src/app/apple-icon.png`, and the inline `SiteLogo` lockup (`LogoMark` + wordmark, with the rose i-dot) in the header and footer.
 
 ---
 
@@ -210,6 +211,7 @@ src/
 │   │   ├── layout.tsx      <Layout current? mainClassName?> → header, main, footer, reveal
 │   │   ├── site-header.tsx
 │   │   ├── site-footer.tsx
+│   │   ├── logo.tsx        SiteLogo: pig mark + wordmark with the rose i-dot
 │   │   ├── logo-mark.tsx
 │   │   ├── scroll-reveal.tsx
 │   │   └── index.ts        Barrel: import { Layout } from '@/components/layout'

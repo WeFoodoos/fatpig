@@ -9,6 +9,7 @@ const serviceIcons: Record<string, LucideIcon> = {
   'Legal support': Scale,
 }
 
+/** `#support` section: the hands-on help offered after funding, with its mascot. */
 export function SupportSection() {
   return (
     <section id="support" className="row" data-reveal>

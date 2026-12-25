@@ -9,10 +9,10 @@ import { SupportSection } from '@/components/home/support-section'
 import { JsonLd } from '@/components/json-ld'
 import { Layout } from '@/components/layout'
 import { buildPageMetadata } from '@/lib/metadata'
-import { CONTENT_LAST_UPDATED, SITE_DESCRIPTION } from '@/lib/site'
+import { CONTENT_LAST_UPDATED, HOME_TITLE, SITE_DESCRIPTION } from '@/lib/site'
 import { graphSchema, webPageSchema } from '@/lib/structured-data'
 
-const title = 'Pre-seed Startup Funding up to ₹25 Lakh | Fatpig Fund'
+const title = HOME_TITLE
 const socialTitle = 'Pre-seed Startup Funding | Fatpig Fund'
 const socialDescription =
   'Get up to ₹25 lakh in pre-seed funding plus help with hiring, operations, compliance and legal needs.'
