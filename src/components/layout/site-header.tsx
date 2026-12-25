@@ -9,19 +9,18 @@ import { NAVIGATE_EVENT } from '@/lib/events'
 import { APPLY_HREF } from '@/lib/site'
 
 /** Page that should be marked `aria-current="page"` in the header navigation. */
-export type HeaderSection = 'faq'
+export type HeaderSection = 'philosophy' | 'faq'
 
 type NavItem = {
   href: string
   label: string
   /** Set only for items that are a page of their own (as opposed to a homepage anchor). */
-  section?: HeaderSection
+  section: HeaderSection
 }
 
 // One list feeds both the desktop links and the mobile panel so they can never diverge.
 const NAV_ITEMS: NavItem[] = [
-  { href: '/#support', label: 'Support' },
-  { href: '/#pitch', label: 'Pitch guide' },
+  { href: '/philosophy', label: 'Our Philosophy', section: 'philosophy' },
   { href: '/faq', label: 'FAQ', section: 'faq' },
 ]
 
@@ -39,8 +38,7 @@ export function SiteHeader({ current }: { current?: HeaderSection }) {
 
   const closeMenu = useCallback(() => setMenuOpenPath(null), [])
 
-  const ariaCurrent = (item: NavItem) =>
-    item.section && item.section === current ? 'page' : undefined
+  const ariaCurrent = (item: NavItem) => (item.section === current ? 'page' : undefined)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return

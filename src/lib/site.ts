@@ -13,8 +13,8 @@ export const HOME_TITLE = 'Pre-seed Startup Funding up to ₹25 Lakh | Fatpig Fu
 // so bump them whenever visible content or legal text changes (see DESIGN_GUIDE §8).
 export const LEGAL_LAST_UPDATED = '2026-12-25'
 export const LEGAL_LAST_UPDATED_LABEL = '25 December 2026'
-export const CONTENT_LAST_UPDATED = '2026-12-25'
-export const CONTENT_LAST_UPDATED_LABEL = '25 December 2026'
+export const CONTENT_LAST_UPDATED = '2026-12-26'
+export const CONTENT_LAST_UPDATED_LABEL = '26 December 2026'
 
 export const CONTACT_EMAIL = 'connect.foodoos@gmail.com'
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`

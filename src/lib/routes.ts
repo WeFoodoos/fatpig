@@ -41,6 +41,18 @@ export const siteRoutes: SiteRoute[] = [
     ],
   },
   {
+    path: '/philosophy',
+    name: 'Our Philosophy',
+    description:
+      'what Fatpig Fund believes about early-stage founders, plain pitches, hands-on support beyond funding and an honest application process.',
+    lastModified: CONTENT_LAST_UPDATED,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    indexable: true,
+    inSiteNav: true,
+    images: [OG_IMAGE_PATH, '/images/philosophy-pig.png'],
+  },
+  {
     path: '/faq',
     name: 'Founder FAQ',
     description:

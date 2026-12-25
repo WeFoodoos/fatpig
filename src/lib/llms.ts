@@ -4,7 +4,15 @@
  * so facts cannot drift between the HTML site and the files crawlers read.
  */
 
-import { faqs, pitchTips, processSteps, stats, supportServices } from './content'
+import {
+  faqs,
+  philosophyBelief,
+  philosophyPrinciples,
+  pitchTips,
+  processSteps,
+  stats,
+  supportServices,
+} from './content'
 import { indexableRoutes } from './routes'
 import {
   absoluteUrl,
@@ -101,6 +109,9 @@ export function buildLlmsFullTxt() {
     .map((service) => `- **${service.title}:** ${service.description}`)
     .join('\n')
   const tips = pitchTips.map((tip) => `- **${tip.title}:** ${tip.description}`).join('\n')
+  const principles = philosophyPrinciples
+    .map((principle) => `- **${principle.title}:** ${principle.description}`)
+    .join('\n')
 
   return `# ${SITE_NAME} — full site reference
 
@@ -111,6 +122,14 @@ Last updated: ${CONTENT_LAST_UPDATED_LABEL}.
 ## About
 
 ${SITE_NAME} backs early-stage founders with pre-seed capital and practical help with hiring, operations, legal work and compliance.
+
+## Our philosophy
+
+${philosophyBelief.statement}
+
+${philosophyBelief.body}
+
+${principles}
 
 ## Funding at a glance
 

@@ -1,0 +1,130 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import { JsonLd } from '@/components/json-ld'
+import { Layout } from '@/components/layout'
+import { philosophyBelief, philosophyPrinciples } from '@/lib/content'
+import { buildPageMetadata } from '@/lib/metadata'
+import {
+  APPLY_HREF,
+  CONTACT_EMAIL,
+  CONTACT_HREF,
+  CONTENT_LAST_UPDATED,
+  CONTENT_LAST_UPDATED_LABEL,
+} from '@/lib/site'
+import { breadcrumbSchema, graphSchema, webPageSchema } from '@/lib/structured-data'
+
+const title = 'Our Philosophy: Pre-seed Funding for Early-Stage Founders | Fatpig Fund'
+const description =
+  'Why Fatpig Fund backs early-stage founders in every sector with up to ₹25 lakh in pre-seed funding, plain-spoken answers and hands-on support beyond the cheque.'
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path: '/philosophy',
+  socialTitle: 'Our Philosophy | Fatpig Fund',
+  socialDescription: description,
+})
+
+const philosophyJsonLd = graphSchema([
+  webPageSchema({
+    path: '/philosophy',
+    name: title,
+    description,
+    dateModified: CONTENT_LAST_UPDATED,
+    breadcrumb: true,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Our Philosophy', path: '/philosophy' },
+  ]),
+])
+
+export default function PhilosophyPage() {
+  return (
+    <>
+      <JsonLd data={philosophyJsonLd} />
+      <Layout current="philosophy" mainClassName="philosophy-page">
+        <section className="philosophy-hero" aria-labelledby="philosophy-title">
+          <div className="philosophy-hero-copy">
+            <p className="philosophy-kicker">Our philosophy</p>
+            <h1 id="philosophy-title">Early money, honest answers, hands-on help.</h1>
+            <p className="philosophy-lead">
+              Fatpig Fund backs early-stage founders in every sector with pre-seed funding of up to
+              ₹25 lakh — and practical help with the work that follows.
+            </p>
+            <p className="philosophy-hero-meta">
+              <strong>Pre-seed funding up to ₹25 lakh</strong>
+              <span className="philosophy-hero-meta-sep" aria-hidden="true">
+                ·
+              </span>
+              <span>Updated {CONTENT_LAST_UPDATED_LABEL}</span>
+            </p>
+            <div className="philosophy-hero-actions">
+              <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
+                Apply for funding
+              </a>
+              <Link className="guide-link" href="/#pitch">
+                Read the pitch guide
+                <ArrowRight size={17} strokeWidth={2.5} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <div className="philosophy-hero-art">
+            <Image
+              src="/images/philosophy-pig.png"
+              alt="Fatpig mascot in aviator goggles and a scarf standing on a cloud, holding up a compass"
+              width={668}
+              height={841}
+              priority
+              sizes="(max-width: 760px) 46vw, 380px"
+            />
+          </div>
+        </section>
+
+        <div className="philosophy-band">
+          <section className="philosophy-statement" aria-labelledby="philosophy-statement-title">
+            <p className="philosophy-kicker">What we believe</p>
+            <h2 id="philosophy-statement-title">{philosophyBelief.statement}</h2>
+            <p>{philosophyBelief.body}</p>
+          </section>
+        </div>
+
+        <section className="philosophy-principles" aria-labelledby="philosophy-principles-title">
+          <div className="philosophy-principles-head">
+            <p className="philosophy-kicker">Principles</p>
+            <h2 id="philosophy-principles-title">How that shapes our work</h2>
+            <p>Four beliefs guide how we read pitches and what happens after funding.</p>
+          </div>
+          <div className="philosophy-list">
+            {philosophyPrinciples.map((principle) => (
+              <article key={principle.title}>
+                <h3>{principle.title}</h3>
+                <p>{principle.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="philosophy-cta" aria-labelledby="philosophy-cta-title">
+          <div>
+            <h2 id="philosophy-cta-title">Tell us what you’re building.</h2>
+            <p>
+              Applications are open to early-stage founders in every sector. Questions can go to{' '}
+              <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
+            </p>
+          </div>
+          <div className="philosophy-cta-actions">
+            <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
+              Apply for funding
+            </a>
+            <Link className="guide-link" href="/#pitch">
+              Read the pitch guide
+            </Link>
+          </div>
+        </section>
+      </Layout>
+    </>
+  )
+}

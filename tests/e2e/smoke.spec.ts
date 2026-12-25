@@ -26,7 +26,7 @@ test.describe('Home', () => {
     const graph = await readGraph(page)
     const website = graph.find((node) => node['@type'] === 'WebSite')
     const navNames = (website?.siteNavigationElement as { name: string }[]).map((item) => item.name)
-    expect(navNames).toEqual(['Home', 'Founder FAQ'])
+    expect(navNames).toEqual(['Home', 'Our Philosophy', 'Founder FAQ'])
 
     const robots = await request.get('/robots.txt')
     expect(await robots.text()).toContain('Sitemap:')
@@ -41,12 +41,12 @@ test.describe('Home', () => {
 
   test('same-page hash link smooth-scrolls, updates the hash and moves focus', async ({ page }) => {
     await page.goto('/')
-    await page.locator('header').getByRole('link', { name: 'Support' }).click()
+    await page.getByRole('link', { name: 'See the pitch guide' }).click()
 
-    await expect(page).toHaveURL(/#support$/)
-    const support = page.locator('#support')
-    await expect(support).toBeFocused()
-    await expect(support).toHaveAttribute('tabindex', '-1')
+    await expect(page).toHaveURL(/#pitch$/)
+    const pitch = page.locator('#pitch')
+    await expect(pitch).toBeFocused()
+    await expect(pitch).toHaveAttribute('tabindex', '-1')
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200)
   })
 
@@ -95,8 +95,41 @@ test.describe('FAQ page', () => {
   })
 })
 
+test.describe('Our Philosophy page', () => {
+  test('renders the philosophy and links its metadata, graph and sitemap entry', async ({
+    page,
+    request,
+  }) => {
+    await page.goto('/philosophy')
+
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      'Early money, honest answers',
+    )
+    await expect(
+      page.locator('header').getByRole('link', { name: 'Our Philosophy' }),
+    ).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/philosophy$/)
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveCount(0)
+    await expect(page.locator('.philosophy-list article')).toHaveCount(4)
+
+    const graph = await readGraph(page)
+    const webPage = graph.find((node) => node['@type'] === 'WebPage')
+    const breadcrumb = graph.find((node) => node['@type'] === 'BreadcrumbList')
+
+    expect(String(breadcrumb?.['@id'])).toMatch(/\/philosophy#breadcrumb$/)
+    expect(webPage?.breadcrumb).toEqual({ '@id': breadcrumb?.['@id'] })
+
+    const sitemap = await request.get('/sitemap.xml')
+    expect(await sitemap.text()).toContain('/philosophy')
+    const llmsFull = await request.get('/llms-full.txt')
+    expect(await llmsFull.text()).toContain('## Our philosophy')
+  })
+})
+
 test.describe('Runtime health', () => {
-  test('home and FAQ load without console errors or CSP violations', async ({ page }) => {
+  test('home, FAQ and philosophy load without console errors or CSP violations', async ({
+    page,
+  }) => {
     const errors: string[] = []
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text())
@@ -107,6 +140,8 @@ test.describe('Runtime health', () => {
     await page.locator('.stats').scrollIntoViewIfNeeded()
     await page.goto('/faq')
     await page.locator('.faq-trigger').nth(1).click()
+    await page.goto('/philosophy')
+    await page.locator('.philosophy-list').scrollIntoViewIfNeeded()
 
     expect(errors).toEqual([])
   })
@@ -150,7 +185,7 @@ test.describe('Mobile layout', () => {
     await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'false')
   })
 
-  test('closes the menu after a same-page hash link and lands on the section', async ({ page }) => {
+  test('closes the menu after choosing Our Philosophy and opens the page', async ({ page }) => {
     await page.goto('/')
     const heroTop = () =>
       page.locator('.hero-band').evaluate((el) => Math.round(el.getBoundingClientRect().top))
@@ -161,19 +196,11 @@ test.describe('Mobile layout', () => {
     // The panel overlays the page instead of pushing it down.
     expect(await heroTop()).toBe(heroTopBefore)
 
-    await page.locator('#mobile-menu').getByRole('link', { name: 'Support' }).click()
+    await page.locator('#mobile-menu').getByRole('link', { name: 'Our Philosophy' }).click()
 
-    await expect(page).toHaveURL(/#support$/)
+    await expect(page).toHaveURL(/\/philosophy$/)
     await expect(page.locator('#mobile-menu')).toHaveCount(0)
-    // Closing the panel must not move the page: the section settles just below the sticky header.
-    await page.waitForFunction(
-      () => {
-        const top = document.getElementById('support')?.getBoundingClientRect().top ?? -999
-        return top >= 90 && top <= 160
-      },
-      undefined,
-      { timeout: 5000 },
-    )
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Early money')
   })
 
   test('has no horizontal overflow and footer links stay on screen at 320-390px', async ({
@@ -181,23 +208,26 @@ test.describe('Mobile layout', () => {
   }) => {
     for (const width of [320, 360, 390]) {
       await page.setViewportSize({ width, height: 800 })
-      await page.goto('/')
 
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
-      )
-      expect(overflow).toBeLessThanOrEqual(0)
+      for (const path of ['/', '/philosophy']) {
+        await page.goto(path)
 
-      const boxes = await page.locator('.footer-nav a').evaluateAll((links) =>
-        links.map((link) => {
-          const rect = link.getBoundingClientRect()
-          return { left: rect.left, right: rect.right }
-        }),
-      )
-      expect(boxes.length).toBeGreaterThan(0)
-      for (const box of boxes) {
-        expect(box.left).toBeGreaterThanOrEqual(0)
-        expect(box.right).toBeLessThanOrEqual(width)
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        )
+        expect(overflow).toBeLessThanOrEqual(0)
+
+        const boxes = await page.locator('.footer-nav a').evaluateAll((links) =>
+          links.map((link) => {
+            const rect = link.getBoundingClientRect()
+            return { left: rect.left, right: rect.right }
+          }),
+        )
+        expect(boxes.length).toBeGreaterThan(0)
+        for (const box of boxes) {
+          expect(box.left).toBeGreaterThanOrEqual(0)
+          expect(box.right).toBeLessThanOrEqual(width)
+        }
       }
     }
   })
