@@ -32,23 +32,19 @@ export const processSteps = [
 export const supportServices = [
   {
     title: 'Hiring',
-    description:
-      'Decide which role to fill first, write the job description and plan interviews around the skills you need.',
+    description: 'Pick the first role, write the description, plan interviews.',
   },
   {
     title: 'Operations',
-    description:
-      'Set up a weekly routine to track spending, assign responsibilities and spot delays before they affect customers.',
+    description: 'Set a weekly routine for spending, owners and delays.',
   },
   {
     title: 'Compliance',
-    description:
-      'Organise business records and build a calendar of filing deadlines with a clear owner for each task.',
+    description: 'Keep records in order and filing deadlines on a calendar.',
   },
   {
     title: 'Legal support',
-    description:
-      'Prepare for conversations with a lawyer by gathering documents and identifying questions about founder agreements, contracts and ownership.',
+    description: 'Gather documents and questions before you meet a lawyer.',
   },
 ]
 

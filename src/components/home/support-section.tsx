@@ -12,7 +12,7 @@ const serviceIcons: Record<string, LucideIcon> = {
 /** `#support` section: the hands-on help offered after funding, with its mascot. */
 export function SupportSection() {
   return (
-    <section id="support" className="row" data-reveal>
+    <section id="support" data-reveal>
       <div className="support-intro">
         <div className="support-copy">
           <p className="support-kicker">Hands-on support</p>
@@ -25,7 +25,7 @@ export function SupportSection() {
             alt="Fatpig mascot in overalls holding a checklist and wrench while standing on a cloud"
             width={667}
             height={820}
-            sizes="(max-width: 760px) 46vw, 330px"
+            sizes="(max-width: 760px) 46vw, (max-width: 960px) 240px, 300px"
           />
         </div>
       </div>
@@ -34,10 +34,12 @@ export function SupportSection() {
           const Icon = serviceIcons[service.title]
           return (
             <div className="service" key={service.title}>
-              <span className="service-icon" aria-hidden="true">
-                <Icon size={20} strokeWidth={2.25} />
-              </span>
-              <h3>{service.title}</h3>
+              <div className="service-head">
+                <span className="service-icon" aria-hidden="true">
+                  <Icon size={20} strokeWidth={2.25} />
+                </span>
+                <h3>{service.title}</h3>
+              </div>
               <p>{service.description}</p>
             </div>
           )
