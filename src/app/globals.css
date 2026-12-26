@@ -811,7 +811,7 @@ html {
   grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 5vw, 80px);
-  padding: 84px 0;
+  padding: 108px 0 84px;
 }
 .fund-art {
   width: 100%;
@@ -1047,7 +1047,7 @@ html {
   .fund {
     grid-template-columns: 1fr;
     gap: 26px;
-    padding: 60px 0;
+    padding: 80px 0 60px;
   }
   .fund-art {
     max-width: clamp(190px, 56vw, 260px);
