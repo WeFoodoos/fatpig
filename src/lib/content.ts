@@ -71,29 +71,30 @@ export const fundFacts = [
 
 export const philosophyBelief = {
   statement: 'A plain pitch from a real founder beats a polished deck with no customers in it.',
-  body: 'We are a pre-seed fund, not a pitch competition. We read every application to understand who your customer is, what you have learned and what you plan to build next.',
+  label: 'How we read an application',
+  body: 'We are a pre-seed fund, not a pitch competition. Every application is read to understand who your customer is, what you have learned and what you plan to build next.',
 }
 
 export const philosophyPrinciples = [
   {
     title: 'The founder, not the buzzwords',
     description:
-      'We back early-stage founders in every sector. What we look for is simple: a team that knows who needs its product and what it has learned from them.',
+      'We back early-stage founders in every sector. What matters is a team that knows who needs its product and what it has learned from them.',
   },
   {
     title: 'Plain pitches win',
     description:
-      'A short pitch covering your team, your customer and your next milestone tells us more than a long deck. Write it the way you would explain it to a friend.',
+      'A short pitch on your team, your customer and your next milestone tells us more than a long deck.',
   },
   {
     title: 'Money and the work around it',
     description:
-      'Alongside pre-seed funding of up to ₹25 lakh, we help with hiring, operations, compliance and legal support — the everyday work that turns a plan into a company.',
+      'Alongside up to ₹25 lakh in pre-seed funding, we help with hiring, operations, compliance and legal support — the work that turns a plan into a company.',
   },
   {
     title: 'No promises we cannot sign',
     description:
-      'An application starts a conversation. It does not guarantee funding, a meeting or a response. We aim to reply within 48 hours, and if we proceed, the amount and terms are set out in an investment agreement you sign before any funds are released.',
+      'An application is not a promise of funding, a meeting or a reply. We aim to answer within 48 hours, and if we proceed, the amount and terms are set out in an investment agreement you sign before any funds are released.',
   },
 ]
 

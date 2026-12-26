@@ -75,9 +75,12 @@ export default function PhilosophyPage() {
             <p className="philosophy-kicker">What we believe</p>
             <h2 id="philosophy-statement-title">{philosophyBelief.statement}</h2>
             <div className="philosophy-statement-aside">
-              <span className="philosophy-statement-icon" aria-hidden="true">
-                <Eye size={20} strokeWidth={2.5} aria-hidden="true" />
-              </span>
+              <div className="philosophy-statement-label">
+                <span className="philosophy-statement-icon" aria-hidden="true">
+                  <Eye size={20} strokeWidth={2.5} aria-hidden="true" />
+                </span>
+                {philosophyBelief.label}
+              </div>
               <p>{philosophyBelief.body}</p>
             </div>
           </section>
@@ -86,8 +89,8 @@ export default function PhilosophyPage() {
         <section className="philosophy-principles" aria-labelledby="philosophy-principles-title">
           <div className="philosophy-principles-head">
             <p className="philosophy-kicker">Principles</p>
-            <h2 id="philosophy-principles-title">How that shapes our work</h2>
-            <p>Four beliefs guide how we read pitches and what happens after funding.</p>
+            <h2 id="philosophy-principles-title">Four rules we work by</h2>
+            <p>How that belief shapes the way we read pitches and support founders.</p>
           </div>
           <div className="philosophy-list">
             {philosophyPrinciples.map((principle) => (
@@ -103,7 +106,7 @@ export default function PhilosophyPage() {
           <div>
             <h2 id="philosophy-cta-title">Tell us what you’re building.</h2>
             <p>
-              Applications are open to early-stage founders in every sector. Questions can go to{' '}
+              Applications are open to early-stage founders in every sector. Questions? Email{' '}
               <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
             </p>
           </div>

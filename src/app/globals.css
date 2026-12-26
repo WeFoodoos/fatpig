@@ -1661,10 +1661,10 @@ html {
 }
 .philosophy-statement {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  align-items: end;
-  gap: clamp(20px, 3vw, 56px);
-  padding: clamp(48px, 6.5vw, 84px) 0;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(22px, 3vw, 56px);
+  padding: clamp(48px, 6vw, 80px) 0;
 }
 .philosophy-statement .philosophy-kicker {
   grid-column: 1 / -1;
@@ -1677,46 +1677,65 @@ html {
   letter-spacing: -0.06em;
   text-wrap: balance;
 }
+/* The aside hangs from a hairline that lines up with the top of the statement, so the two columns
+   read as one block instead of a floating icon adrift under the headline. */
 .philosophy-statement-aside {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
+  gap: 14px;
   min-width: 0;
+  margin-top: clamp(6px, 1.2vw, 14px);
+  padding-top: clamp(16px, 1.8vw, 24px);
+  border-top: 1px solid #ffffff2e;
+}
+.philosophy-statement-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffcee0;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 .philosophy-statement-icon {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: #ffcee0;
   color: #191716;
 }
+.philosophy-statement-icon svg {
+  width: 18px;
+  height: 18px;
+}
 .philosophy-statement-aside p {
-  max-width: 44ch;
+  max-width: 42ch;
   color: #d9d3cd;
   font-size: clamp(16px, 1.4vw, 19px);
   line-height: 1.55;
 }
 .philosophy-principles {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
   align-items: start;
-  gap: clamp(28px, 5vw, 80px);
+  gap: clamp(28px, 4.4vw, 72px);
   padding: clamp(56px, 6.5vw, 92px) 0 clamp(52px, 5.5vw, 76px);
 }
 .philosophy-principles-head h2 {
-  max-width: 10ch;
+  max-width: 12ch;
   margin-top: 2px;
   font-size: clamp(34px, 3.7vw, 50px);
   line-height: 1;
   letter-spacing: -0.065em;
 }
 .philosophy-principles-head p:last-child {
-  max-width: 32ch;
+  max-width: 30ch;
   margin-top: 16px;
   color: #49433f;
   font-size: 16px;
@@ -1726,11 +1745,20 @@ html {
   min-width: 0;
   border-top: 2px solid #191716;
 }
+.philosophy-list article {
+  padding-bottom: clamp(22px, 2.2vw, 28px);
+}
+.philosophy-list article + article {
+  padding-top: clamp(22px, 2.2vw, 28px);
+}
 .philosophy-list article:first-child {
-  padding-top: 26px;
+  padding-top: clamp(22px, 2.4vw, 28px);
 }
 .philosophy-list article:last-child {
   padding-bottom: 0;
+}
+.philosophy-list p {
+  max-width: 62ch;
 }
 .philosophy-cta {
   display: flex;
@@ -1750,7 +1778,7 @@ html {
   letter-spacing: -0.055em;
 }
 .philosophy-cta p {
-  max-width: 42ch;
+  max-width: 48ch;
   margin-top: 10px;
   color: #3b3431;
   font-size: 15px;
@@ -1780,7 +1808,11 @@ html {
   .philosophy-statement {
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 18px;
+    gap: 20px;
+  }
+  .philosophy-statement-aside {
+    margin-top: 2px;
+    padding-top: 18px;
   }
   .philosophy-principles {
     grid-template-columns: 1fr;
