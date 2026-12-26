@@ -1,7 +1,14 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Eye } from 'lucide-react'
+import {
+  ArrowRight,
+  Eye,
+  FileSignature,
+  HandCoins,
+  MessageSquareText,
+  UserRound,
+} from 'lucide-react'
 import { JsonLd } from '@/components/json-ld'
 import { Layout } from '@/components/layout'
 import { philosophyBelief, philosophyPrinciples } from '@/lib/content'
@@ -34,6 +41,8 @@ const philosophyJsonLd = graphSchema([
     { name: 'Our Philosophy', path: '/philosophy' },
   ]),
 ])
+
+const principleIcons = [UserRound, MessageSquareText, HandCoins, FileSignature]
 
 export default function PhilosophyPage() {
   return (
@@ -93,12 +102,20 @@ export default function PhilosophyPage() {
             <p>How that belief shapes the way we read pitches and support founders.</p>
           </div>
           <div className="philosophy-list">
-            {philosophyPrinciples.map((principle) => (
-              <article key={principle.title}>
-                <h3>{principle.title}</h3>
-                <p>{principle.description}</p>
-              </article>
-            ))}
+            {philosophyPrinciples.map((principle, index) => {
+              const Icon = principleIcons[index] ?? UserRound
+              return (
+                <article key={principle.title}>
+                  <span className="philosophy-list-icon" aria-hidden="true">
+                    <Icon size={20} strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3>{principle.title}</h3>
+                    <p>{principle.description}</p>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </section>
 
