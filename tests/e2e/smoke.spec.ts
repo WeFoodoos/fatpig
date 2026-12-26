@@ -36,7 +36,7 @@ test.describe('Home', () => {
     await page.goto('/')
     const stats = page.locator('.stats')
     await stats.scrollIntoViewIfNeeded()
-    await expect(page.locator('.stats strong')).toContainText(['10+', '300+', '48 Hours'])
+    await expect(page.locator('.stats strong')).toContainText(['10+', '300+', '48h'])
   })
 
   test('eligibility card links through to the FAQ page', async ({ page }) => {

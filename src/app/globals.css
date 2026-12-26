@@ -1976,6 +1976,13 @@ button:focus-visible,
   outline: 2px solid #191716;
   outline-offset: 3px;
 }
+/* Hash jumps focus their target programmatically, so whole blocks (FAQ groups, homepage sections)
+   need a ring of their own; `currentColor` keeps it ink on paper and paper on the ink bands, and
+   the offset keeps it clear of the text it wraps. */
+[tabindex='-1']:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 12px;
+}
 .click-flow-bar {
   position: fixed;
   left: 0;

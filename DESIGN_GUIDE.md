@@ -108,7 +108,7 @@ All styling is hand-written plain CSS in `src/app/globals.css` and applied with 
 | Primary button | markup `.cta` | `.cta` | Solid ink pill, bold text, 2px ink border, `padding: 19px 31px`, hover → white fill + ink text. Nav variant is smaller. `.end-cta` is the inverted blush version. |
 | Outline button | markup `.guide-link` | `.guide-link` | Paper fill, 2px ink pill, bold, lucide arrow icon; hover → ink fill. |
 | Kicker chip | markup `.overview-kicker`, `.support-kicker`, `.fund-kicker`, `.faq-page-kicker` | pill, blush fill | Uppercase 12px bold, letter-spacing `.13em`. Inside the blush card it flips to paper fill. |
-| Stats band | `src/components/home/stats-band.tsx` | `.band`, `.stats`, `CountUp` | Ink band, 3 equal columns, blush tabular numbers counting up, `#ffffff66` dividers. `CountUp` renders the static value in a `.sr-only` span (the animated span is `aria-hidden`), only animates the digits (the full value is restored at the end, so "48 Hours" never counts "1 Hours"), and uses the same `rootMargin` as `ScrollReveal` with threshold 0 so the count always starts before the reveal fades in. |
+| Stats band | `src/components/home/stats-band.tsx` | `.band`, `.stats`, `CountUp` | Ink band, 3 equal columns, blush tabular numbers counting up, `#ffffff66` dividers. `CountUp` renders the static value in a `.sr-only` span (the animated span is `aria-hidden`), only animates the digits (the full value is restored at the end, so "48h" never counts "1h"), and uses the same `rootMargin` as `ScrollReveal` with threshold 0 so the count always starts before the reveal fades in. |
 | Overview | `src/components/home/overview.tsx` | `.overview`, `.eligibility-card`, `.process` | Eligibility card + numbered steps (44px blush circles, dotted rose connector). |
 | Support strip | `src/components/home/support-section.tsx` | `#support`, `.support-intro`, `.support-copy`, `.services`, `.service`, `.service-head`, `.service-icon` | Compact intro row (`.support-intro` grid: copy 1fr + mascot `var(--mascot)`, `align-items: center`) above a full-width 4-column strip (2×2 ≤960px, single column ≤640px) that is closed on all four sides by a `1px #d9d3cd` hairline (the side rules live on `.services`, so the strip reads as a boxed band) with matching cell dividers and 28px cells (20px when single column); 44px blush circle holds a 20px lucide icon (`strokeWidth 2.25`) beside the title, with copy below. |
 | About the fund | `src/components/home/about-fund.tsx` | `.fund`, `.fund-art`, `.fund-copy`, `.fund-kicker`, `.fund-lead`, `.fund-facts`, `.fund-fact` | Sector-agnostic fund section placed directly above `#support`: flipchart mascot on the left, text column on the right (kicker pill, `h2`, lead, then three compact hairline boxes (`16px` radius) with one-line facts). |
@@ -169,7 +169,7 @@ Rules: animate only `transform`, `opacity` and `grid-template-rows`; wrap entran
 | Funding | **Pre-seed funding** of up to **₹25 lakh (₹25,00,000)** per selected startup; final amount, structure and terms in a signed investment agreement |
 | Stage & sector | Early-stage founders building or growing a startup (pre-seed stage); all sectors |
 | Support | Hiring, operations, compliance, legal support |
-| Stats | 10+ startups funded · 300+ applications received · 48 Hours target response time — always "we aim to reply within 48 hours", never a guarantee |
+| Stats | 10+ startups funded · 300+ applications received · 48h target first response time — always "we aim to reply within 48 hours", never a guarantee |
 | Process | 1. Send your pitch → 2. Review and follow-up → 3. Agree on terms and receive funding |
 | Contact | connect.foodoos@gmail.com |
 | Application | Google Form when `APPLICATION_FORM_URL` is set; otherwise "Applications are open" with a `Read the FAQ` CTA to `/faq` |
@@ -186,7 +186,7 @@ Rules: animate only `transform`, `opacity` and `grid-template-rows`; wrap entran
 
 - Skip link to `#main-content`; `Layout` always renders `<main id="main-content">`.
 - One `h1` per page; sections labelled with `aria-labelledby` or `aria-label`.
-- Visible focus: `outline: 2px solid #191716; outline-offset: 3px` (blush outline on ink surfaces).
+- Visible focus: `outline: 2px solid #191716; outline-offset: 3px` (blush outline on ink surfaces); hash-jump targets (`tabindex="-1"` blocks such as `.faq-group`) ring in `currentColor` with `outline-offset: 12px`.
 - All interactive elements ≥44px tall, keyboard reachable, native `<button>`/`<a>` (accordion trigger is a real button with `aria-expanded`/`aria-controls`; the mobile `.menu-toggle` is a real button with `aria-expanded`/`aria-controls`, closes on Escape and returns focus to itself, and closes on a press outside the header).
 - Animated stat numbers keep the published value in a `.sr-only` span and hide the counting span with `aria-hidden="true"`, so assistive tech reads "48 Hours" once, never intermediate counts.
 - Decorative icons `aria-hidden="true"`; mascot images have descriptive alt text; alt never repeats adjacent copy.
