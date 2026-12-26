@@ -26,12 +26,13 @@ export function ApplySection() {
               href={APPLICATION_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-cta="apply_section_form"
             >
               Open application form
               <ArrowUpRight size={18} strokeWidth={2.5} aria-hidden="true" />
             </a>
           ) : (
-            <Link className="cta end-cta" href="/faq">
+            <Link className="cta end-cta" href="/faq" data-cta="apply_section_faq">
               Read the FAQ
               <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
             </Link>

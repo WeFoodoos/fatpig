@@ -15,7 +15,13 @@ export function Hero() {
           Fatpig Fund backs early-stage founders with capital and practical help with hiring,
           operations, legal work and compliance.
         </p>
-        <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
+        <a
+          className="cta"
+          href={APPLY_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta="hero_apply"
+        >
           Apply for funding
         </a>
       </div>

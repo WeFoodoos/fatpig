@@ -38,11 +38,13 @@ No environment variables are needed for local development. See
 
 ## Environment variables
 
-| Variable               | Where                                                       | Purpose                                                                                                   |
-| ---------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Optional locally, required for non-Vercel production builds | Canonical origin used for canonical tags, Open Graph URLs, JSON-LD `@id`s, the sitemap and the llms files |
-| `SITE_URL`             | Optional                                                    | Accepted alias for `NEXT_PUBLIC_SITE_URL`                                                                 |
-| `VERCEL`               | Set by the platform                                         | `1` enables `@vercel/analytics` and satisfies the build-time origin check                                 |
+| Variable                        | Where                                                       | Purpose                                                                                                   |
+| ------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`          | Optional locally, required for non-Vercel production builds | Canonical origin used for canonical tags, Open Graph URLs, JSON-LD `@id`s, the sitemap and the llms files |
+| `SITE_URL`                      | Optional                                                    | Accepted alias for `NEXT_PUBLIC_SITE_URL`                                                                 |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional                                                    | Google Analytics 4 measurement ID (`G-XXXXXXXXXX`). Set it for the Vercel **Production** environment only |
+| `VERCEL`                        | Set by the platform                                         | `1` enables `@vercel/analytics` and satisfies the build-time origin check                                 |
+| `VERCEL_ENV`                    | Set by the platform                                         | Google Analytics only runs when this is `production` (or unset, on a non-Vercel host)                     |
 
 `resolveSiteUrl()` in [`src/lib/site-url.ts`](src/lib/site-url.ts) owns the resolution order. That
 module is server-only — client components import plain constants from `src/lib/site.ts`, so the
@@ -81,11 +83,13 @@ src/
 │   ├── faq/                     Accordion and answer renderer
 │   ├── scroll-manager.tsx       Same-page link handling (mounted in the root layout)
 │   ├── click-flow.tsx           Click ripple + navigation bar
+│   ├── google-analytics.tsx     GA4 loader, page_view on route change, delegated CTA/link events
 │   ├── count-up.tsx             Animated stat numbers
 │   ├── json-ld.tsx              Escaped JSON-LD script tag
 │   └── pig-flight-art.tsx       Hero mascot SVG
 ├── lib/
 │   ├── site.ts                  Brand, contact, dates, CTA targets (client-safe)
+│   ├── analytics.ts             GA4 measurement ID, `trackEvent` / `trackPageView` (no-ops without an ID)
 │   ├── site-url.ts              Server-only absolute URLs: SITE_URL, absoluteUrl, OG_IMAGE, SITE_LOGO
 │   ├── content.ts               All marketing copy as data
 │   ├── routes.ts                Registry of public routes (source for sitemap/robots/llms/JSON-LD nav)
@@ -118,10 +122,17 @@ src/
 - **Styling.** All presentation lives in `src/app/globals.css` as flat, hand-written classes
   (`.block`, `.block-part`, `.is-state`). There is no Tailwind, no CSS modules and no inline style
   system; the rules and palette are documented in [`DESIGN_GUIDE.md`](DESIGN_GUIDE.md).
-- **Client behaviour.** `ScrollManager`, `ClickFlow`, `ScrollReveal`, `CountUp`, the header menu
-  and the FAQ accordion are the only client components. Each degrades safely: reduced-motion users
-  and browsers without `IntersectionObserver` get the final state without animation, and every
-  interactive control is a native button or link.
+- **Client behaviour.** `ScrollManager`, `ClickFlow`, `ScrollReveal`, `CountUp`, `GoogleAnalytics`,
+  the header menu and the FAQ accordion are the only client components. Each degrades safely:
+  reduced-motion users and browsers without `IntersectionObserver` get the final state without
+  animation, and every interactive control is a native button or link.
+- **Analytics.** `GoogleAnalytics` renders only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is a valid
+  `G-…` ID, the build is a production build and `VERCEL_ENV` is not `preview`/`development`. It
+  disables GA4's automatic page_view and reports `page_view` itself on first load and on every App
+  Router navigation, so client-side route changes are counted exactly once. One delegated click
+  listener reports `cta_click` (`cta_id`, `cta_text`, `cta_kind`), `faq_topic_click`, `contact_click`
+  and `outbound_click`; the FAQ accordion calls `trackEvent('faq_open')` directly. Without an ID
+  nothing is loaded, `trackEvent` is a no-op and the CSP keeps its strict Google-free policy.
 
 ## Common tasks
 
@@ -133,6 +144,20 @@ jump chip.
 **Change the application form.** Update `APPLICATION_FORM_URL` in `src/lib/site.ts`. Every CTA
 (`APPLY_HREF`), the closing section and the llms files read from it; setting it to `''` falls back
 to the founder FAQ.
+
+**Add or move a CTA.** Give the link a `data-cta="<section>_<action>"` attribute (for example
+`hero_apply` or `faq_page_email`); the delegated listener in `google-analytics.tsx` reports it as
+`cta_click` with `cta_id`, `cta_text` and `cta_kind` (`apply`, `faq`, `email`, `external`,
+`internal`). Existing IDs: `header_apply`, `header_mobile_apply`, `hero_apply`, `eligibility_faq`,
+`home_faq_more`, `apply_section_form`, `apply_section_faq`, `footer_contact`, `faq_page_apply`,
+`faq_page_email`, `philosophy_hero_apply`, `philosophy_hero_faq`, `philosophy_cta_apply`,
+`philosophy_cta_faq`, `philosophy_cta_email`. Links without an attribute still report
+`outbound_click` (other origins) and `contact_click` (inline mailto links).
+
+**Enable Google Analytics.** Create a GA4 web data stream, copy its `G-XXXXXXXXXX` measurement ID,
+and add it as `NEXT_PUBLIC_GA_MEASUREMENT_ID` for the Vercel **Production** environment (or in
+`.env.local` for a local production build). No code change is needed; the CSP widens for Google's
+origins only when the ID is present at build time, so redeploy after adding or removing it.
 
 **Add a page.** Create `src/app/<route>/page.tsx`, wrap the content in `<Layout>`, export
 `metadata` from `buildPageMetadata()`, render a JSON-LD graph, and register the route in
@@ -160,8 +185,11 @@ for palette, typography, spacing, motion, copy voice and the accessibility check
   `Permissions-Policy` that disables camera, microphone, geolocation, payment and USB.
 - Development builds add `'unsafe-eval'` to `script-src` (selected by the Next.js config phase,
   never by `NODE_ENV`), so production servers keep the strict policy.
-- The site sets no first-party cookies and runs no advertising trackers. `@vercel/analytics` is
-  cookieless and only mounts when `VERCEL=1`, outside of which its script is not served.
+- `@vercel/analytics` is cookieless and only mounts when `VERCEL=1`, outside of which its script is
+  not served. Google Analytics 4 is optional and mounts only with a valid
+  `NEXT_PUBLIC_GA_MEASUREMENT_ID` in a production build; when enabled it sets first-party `_ga`
+  cookies and its origins are added to `script-src`, `img-src` and `connect-src` in
+  `next.config.mjs`. No advertising trackers run, and the Privacy Policy describes both tools.
 - JSON-LD is serialised with `<` escaped so content can never close the script tag.
 - Applications are handled by Google Forms, not by this codebase; the Privacy Policy describes what
   is collected and how founders can exercise their rights.
@@ -186,9 +214,11 @@ build refuses to fall back to localhost outside Vercel.
 ## Deployment
 
 Deploy on Vercel; no configuration is needed beyond the platform defaults. The production origin is
-read from Vercel's own environment variables, analytics switches on automatically, and every route
-(including the llms files) is statically generated. For a non-Vercel host, set
-`NEXT_PUBLIC_SITE_URL` in the build environment.
+read from Vercel's own environment variables, Vercel Web Analytics switches on automatically, and
+every route (including the llms files) is statically generated. For a non-Vercel host, set
+`NEXT_PUBLIC_SITE_URL` in the build environment. To add Google Analytics, set
+`NEXT_PUBLIC_GA_MEASUREMENT_ID` for Production only and redeploy — previews and local dev builds
+stay silent even when the variable exists in their environment.
 
 ## Documentation map
 

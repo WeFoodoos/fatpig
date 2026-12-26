@@ -75,6 +75,7 @@ export default function FaqPage() {
             <a
               key={topic.id}
               href={`#${topic.id}`}
+              data-faq-topic={topic.id}
               aria-label={`${topic.label} ${topic.items.length} answers`}
             >
               <span>{topic.label}</span>
@@ -109,11 +110,21 @@ export default function FaqPage() {
             <h2 id="faq-page-cta-title">Ready to pitch?</h2>
             <p>
               Applications are open. Tell us about your team, your customer and what you’re raising.
-              Questions can go to <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
+              Questions can go to{' '}
+              <a href={CONTACT_HREF} data-cta="faq_page_email">
+                {CONTACT_EMAIL}
+              </a>
+              .
             </p>
           </div>
           <div className="faq-page-actions">
-            <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
+            <a
+              className="cta"
+              href={APPLY_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="faq_page_apply"
+            >
               Apply for funding
             </a>
           </div>
