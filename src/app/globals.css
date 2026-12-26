@@ -282,21 +282,41 @@ footer {
   color: #fffef8;
 }
 .stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  text-align: center;
-  padding: 40px 0;
+  padding: clamp(40px, 5vw, 64px) 0;
 }
-.stats div + div {
-  border-left: 1px solid #ffffff66;
+/* Cells hug their own copy and the rules sit in the middle of the space between them, so the
+   strip fills the row at every width instead of leaving one cell half empty. */
+.stats-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: clamp(10px, 1.6vw, 24px);
+}
+.stats-rule {
+  flex: 0 0 1px;
+  background: #ffffff33;
 }
 .stats strong {
   display: block;
-  font-size: clamp(22px, 6.6vw, 68px);
-  line-height: 1.1;
-  letter-spacing: -0.065em;
+  margin-bottom: clamp(8px, 1vw, 14px);
   color: #ffcee0;
-  margin-bottom: 7px;
+  font-size: clamp(36px, 5.6vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+.stats .count-up__unit {
+  margin-left: 0.08em;
+  font-size: 0.5em;
+  letter-spacing: 0;
+}
+.stat-label {
+  display: block;
+  color: #fffef8;
+  font-size: clamp(13px, 0.9vw + 8px, 16px);
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  opacity: 0.74;
 }
 #support {
   padding: 104px 0;
@@ -411,13 +431,7 @@ footer {
 }
 @media (max-width: 760px) {
   .stats {
-    width: 98%;
-    font-size: 14px;
-    line-height: 1.3;
-    padding: 26px 0;
-  }
-  .stats div {
-    padding: 0 5px;
+    padding: 36px 0;
   }
 }
 .overview {
@@ -562,7 +576,22 @@ footer {
     margin-bottom: 22px;
   }
 }
-
+/* Between tablet widths the card spans the full row on its own, so its copy and its link share
+   one line instead of leaving the right half of the pink block empty. Below 761px the link goes
+   full width under the copy and the card stacks again. */
+@media (min-width: 761px) and (max-width: 860px) {
+  .eligibility-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(24px, 4vw, 56px);
+  }
+  .eligibility-card .guide-link {
+    align-self: center;
+    flex: 0 0 auto;
+    margin-top: 0;
+  }
+}
 html {
   scroll-padding-top: calc(clamp(64px, 11svh, 90px) + 28px);
 }
@@ -835,7 +864,6 @@ html {
 .fund-fact {
   padding: 18px 20px 20px;
   border: 1px solid #d9d3cd;
-  border-radius: 16px;
 }
 .fund-fact h3 {
   font-size: 17px;
@@ -1253,9 +1281,6 @@ body {
 }
 .cta {
   font-size: clamp(16px, 4.2vw, 17px);
-}
-.stats {
-  font-size: clamp(14px, 4vw, 17px);
 }
 .legal {
   padding: clamp(32px, 6vw, 60px) 0;
@@ -2144,12 +2169,25 @@ header .cta {
     transition: none;
   }
 }
-.stats strong {
-  white-space: nowrap;
-}
-@media (max-width: 760px) {
+/* Phones keep three equal columns so long labels wrap instead of pushing the row off-screen. */
+@media (max-width: 560px) {
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .stats-rule {
+    display: none;
+  }
+  .stats-rule + .stat {
+    padding-left: 12px;
+    border-left: 1px solid #ffffff33;
+  }
   .stats strong {
-    font-size: clamp(16px, 5.4vw, 42px);
+    font-size: clamp(26px, 8.6vw, 40px);
+  }
+  .stat-label {
+    font-size: 13px;
   }
 }
 a,

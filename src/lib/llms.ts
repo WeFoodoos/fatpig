@@ -24,7 +24,7 @@ import {
 } from './site'
 import { absoluteUrl } from './site-url'
 
-const RESPONSE_TIME_LABEL = 'Target response time'
+const RESPONSE_TIME_LABEL = 'Target first response'
 
 /**
  * Plain-text response for the generated llms routes. Both files are static, so the browser may

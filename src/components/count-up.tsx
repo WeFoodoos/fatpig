@@ -12,10 +12,12 @@ type CountUpProps = {
 
 /**
  * Counts the digits inside a stat value up from zero the first time it scrolls into view, e.g.
- * "48 Hours". Values without digits, or with reduced motion requested, render unchanged.
+ * "48h". Prefix and suffix render as static text around the animated digits so the unit can be
+ * styled separately. Values without digits, or with reduced motion requested, render unchanged.
  */
 export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null)
+  const [, prefix = value, digits = '', suffix = ''] = value.match(COUNTABLE) ?? []
 
   useEffect(() => {
     const element = ref.current
@@ -24,12 +26,10 @@ export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!('IntersectionObserver' in window)) return
 
-    const [, prefix, digits, suffix] = match
-    const target = Number(digits)
+    const [, , rawDigits] = match
+    const target = Number(rawDigits)
     if (!Number.isFinite(target) || target <= 0) return
 
-    const full = `${prefix}${digits}${suffix}`
-    const zero = `${prefix}0${suffix}`
     let frame = 0
     let timer: ReturnType<typeof setTimeout> | undefined
     let started = false
@@ -40,11 +40,11 @@ export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
         const progress = Math.min((now - startedAt) / duration, 1)
         if (progress < 1) {
           const eased = 1 - (1 - progress) ** 3
-          element.textContent = `${prefix}${Math.round(target * eased)}${suffix}`
+          element.textContent = String(Math.round(target * eased))
           frame = requestAnimationFrame(step)
           return
         }
-        element.textContent = full
+        element.textContent = rawDigits
       }
       frame = requestAnimationFrame(step)
     }
@@ -55,12 +55,12 @@ export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
       (entries) => {
         if (started) return
         if (!entries.some((entry) => entry.isIntersecting)) {
-          element.textContent = zero
+          element.textContent = '0'
           return
         }
         started = true
         observer.disconnect()
-        element.textContent = zero
+        element.textContent = '0'
         timer = setTimeout(animate, delay)
       },
       { threshold: 0, rootMargin: '0px 0px -8% 0px' },
@@ -71,15 +71,17 @@ export function CountUp({ value, duration = 1400, delay = 0 }: CountUpProps) {
       observer.disconnect()
       clearTimeout(timer)
       cancelAnimationFrame(frame)
-      element.textContent = full
+      element.textContent = rawDigits
     }
   }, [value, duration, delay])
 
   return (
     <>
       <span className="sr-only">{value}</span>
-      <span ref={ref} className="count-up" aria-hidden="true">
-        {value}
+      <span className="count-up" aria-hidden="true">
+        {prefix}
+        <span ref={ref}>{digits}</span>
+        {suffix ? <span className="count-up__unit">{suffix}</span> : null}
       </span>
     </>
   )
