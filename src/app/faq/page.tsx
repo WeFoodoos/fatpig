@@ -16,7 +16,7 @@ import { breadcrumbSchema, faqPageSchema, graphSchema, webPageSchema } from '@/l
 
 const title = 'Pre-seed Funding FAQ for Early-Stage Founders | Fatpig Fund'
 const description =
-  'Answers on how much pre-seed funding Fatpig Fund offers, who can apply, what to prepare for a pitch, support beyond funding and how to apply.'
+  'Answers on how much pre-seed funding Fatpig Fund offers, who can apply, what to prepare for a pitch, application fees, confidentiality and how to apply.'
 
 export const metadata: Metadata = buildPageMetadata({
   title,
