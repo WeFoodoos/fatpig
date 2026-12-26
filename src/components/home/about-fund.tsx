@@ -18,14 +18,14 @@ export function AboutFund() {
         <p className="fund-kicker">{fundIntro.kicker}</p>
         <h2>{fundIntro.title}</h2>
         <p className="fund-lead">{fundIntro.lead}</p>
-        <div className="fund-facts">
+        <ul className="fund-facts">
           {fundFacts.map((fact) => (
-            <article key={fact.title}>
+            <li className="fund-fact" key={fact.title}>
               <h3>{fact.title}</h3>
               <p>{fact.description}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

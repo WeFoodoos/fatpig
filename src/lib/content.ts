@@ -57,16 +57,15 @@ export const fundIntro = {
 export const fundFacts = [
   {
     title: 'Sector agnostic',
-    description: 'Software, services, hardware or a shop on the street — we don’t pick industries.',
+    description: 'Software, services, hardware, retail — all welcome.',
   },
   {
     title: 'Up to ₹25 lakh',
-    description:
-      'Pre-seed funding per selected startup; the amount and terms are set in the investment agreement.',
+    description: 'Pre-seed funding per startup. Terms in the agreement.',
   },
   {
     title: 'Early-stage founders',
-    description: 'Apply with an idea, a prototype or your first customers — solo or with a team.',
+    description: 'An idea, prototype or first customers — solo or a team.',
   },
 ]
 
