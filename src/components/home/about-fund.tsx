@@ -11,7 +11,7 @@ export function AboutFund() {
           alt="Fatpig mascot pointing at a flipchart with a lightbulb and bar chart while standing on a cloud"
           width={773}
           height={760}
-          sizes="(max-width: 760px) 56vw, (max-width: 960px) 230px, 300px"
+          sizes="(max-width: 857px) 180px, (min-width: 1429px) 300px, 21vw"
         />
       </div>
       <div className="fund-copy">

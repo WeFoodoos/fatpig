@@ -1,6 +1,10 @@
 * {
   box-sizing: border-box;
 }
+:root {
+  /* Every mascot art renders at this width so all of them match at any viewport. */
+  --mascot: clamp(180px, 21vw, 300px);
+}
 body {
   margin: 0;
   background: #fffef8;
@@ -200,8 +204,6 @@ article p {
   border-radius: 4px;
 }
 .end-art {
-  width: 100%;
-  max-width: 420px;
   justify-self: end;
 }
 .end-art img {
@@ -301,7 +303,7 @@ footer {
 }
 .support-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(200px, 17vw, 235px);
+  grid-template-columns: minmax(0, 1fr) var(--mascot);
   align-items: center;
   gap: clamp(28px, 4vw, 64px);
   margin-bottom: clamp(36px, 3vw, 44px);
@@ -657,7 +659,6 @@ html {
   }
   .end-art {
     justify-self: start;
-    max-width: 460px;
   }
 }
 @media (max-width: 760px) {
@@ -692,8 +693,6 @@ html {
     line-height: 1.55;
   }
   .end-art {
-    width: 100%;
-    max-width: min(72vw, 280px);
     justify-self: center;
   }
 }
@@ -730,11 +729,8 @@ html {
     padding: 76px 0;
   }
   .support-intro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 190px);
+    grid-template-columns: minmax(0, 1fr) var(--mascot);
     gap: clamp(20px, 3vw, 40px);
-  }
-  .support-intro .section-art {
-    max-width: 190px;
   }
   #support .support-lead {
     max-width: 34ch;
@@ -780,8 +776,6 @@ html {
   margin-bottom: 30px;
 }
 .section-art {
-  width: 100%;
-  max-width: 340px;
   margin-top: 32px;
 }
 .section-art img {
@@ -791,9 +785,6 @@ html {
 }
 .row-intro .section-art {
   margin-top: 0;
-}
-.faq-art {
-  max-width: 315px;
 }
 .fund-kicker {
   display: inline-block;
@@ -808,14 +799,13 @@ html {
 }
 .fund {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  grid-template-columns: var(--mascot) minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 5vw, 80px);
   padding: 108px 0 84px;
 }
 .fund-art {
-  width: 100%;
-  max-width: 300px;
+  justify-self: start;
 }
 .fund-art img {
   display: block;
@@ -992,17 +982,13 @@ html {
 }
 .support-intro .section-art {
   justify-self: end;
-  width: 100%;
-  max-width: clamp(200px, 17vw, 235px);
   margin: 0;
-  padding-right: clamp(8px, 1.6vw, 24px);
 }
 @media (max-width: 960px) {
   .row-intro {
     padding-right: 32px;
   }
   .fund {
-    grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
     gap: 32px;
   }
   .fund-facts {
@@ -1040,7 +1026,6 @@ html {
   .section-art,
   .support-intro .section-art,
   .faq-art {
-    max-width: clamp(170px, 46vw, 230px);
     margin-left: auto;
     margin-right: auto;
   }
@@ -1050,9 +1035,7 @@ html {
     padding: 80px 0 60px;
   }
   .fund-art {
-    max-width: clamp(190px, 56vw, 260px);
-    margin: 0 auto;
-    padding-right: 0;
+    justify-self: center;
   }
   .fund-kicker {
     margin-bottom: 14px;
@@ -1072,9 +1055,7 @@ html {
     margin-top: 0;
   }
   .support-intro .section-art {
-    max-width: clamp(150px, 42vw, 190px);
     margin-top: 20px;
-    padding-right: 0;
   }
   article h3 {
     font-size: clamp(20px, 6vw, 24px);
@@ -1415,8 +1396,6 @@ html {
   letter-spacing: -0.015em;
 }
 .faq-hero-art {
-  width: 100%;
-  max-width: clamp(200px, min(26vw, calc(100svh - 380px)), 380px);
   justify-self: end;
 }
 .faq-hero-art img {
@@ -1567,7 +1546,6 @@ html {
   }
   .faq-hero-art {
     justify-self: center;
-    max-width: min(clamp(128px, 38vw, 200px), 42svh);
   }
   .faq-page-kicker {
     margin-bottom: 10px;
@@ -1642,12 +1620,7 @@ html {
 .philosophy-hero-actions .guide-link {
   margin-top: 0;
 }
-/* The hero mascot scales with both viewport width and height: it tracks the column on wide
-   screens, shrinks on short ones so the copy and CTA stay in view, and never drops below a
-   legible size. */
 .philosophy-hero-art {
-  width: 100%;
-  max-width: clamp(200px, min(27vw, calc(100svh - 340px)), 400px);
   justify-self: end;
 }
 .philosophy-hero-art img {
@@ -1806,7 +1779,6 @@ html {
   }
   .philosophy-hero-art {
     justify-self: center;
-    max-width: min(clamp(128px, 38vw, 200px), 42svh);
   }
   .philosophy-hero h1 {
     font-size: clamp(32px, 8.8vw, 44px);
@@ -2010,7 +1982,6 @@ header .cta {
   }
   .end-art {
     justify-self: center;
-    max-width: min(46vw, 340px);
   }
 }
 .stats .count-up {
@@ -2239,4 +2210,26 @@ button,
     background: #fff;
     color: #191716;
   }
+}
+/* Mascot scale: every mascot art renders at --mascot, so all of them are the same size at any
+   viewport. Placement (grid column, self-alignment, margins) stays with each section. */
+.fund-art,
+.section-art,
+.end-art,
+.faq-hero-art,
+.philosophy-hero-art {
+  width: var(--mascot);
+  max-width: 100%;
+  padding-right: 0;
+  padding-left: 0;
+}
+.fund-art img,
+.section-art img,
+.end-art img,
+.faq-hero-art img,
+.philosophy-hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
 }

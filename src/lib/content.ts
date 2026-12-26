@@ -51,7 +51,7 @@ export const supportServices = [
 export const fundIntro = {
   kicker: 'About the fund',
   title: 'Every sector. One fund.',
-  lead: 'Pre-seed funding of up to ₹25 lakh for early-stage founders, in any sector.',
+  lead: 'Pre-seed funding up to ₹25 lakh, any sector.',
 }
 
 export const fundFacts = [

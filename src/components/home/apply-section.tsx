@@ -48,7 +48,7 @@ export function ApplySection() {
             alt="A pink pig in aviator goggles and a scarf holding a paper airplane while standing on a cloud"
             width={869}
             height={801}
-            sizes="(max-width: 760px) 88vw, 420px"
+            sizes="(max-width: 857px) 180px, (min-width: 1429px) 300px, 21vw"
           />
         </div>
       </section>

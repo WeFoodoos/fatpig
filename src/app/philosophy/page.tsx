@@ -65,7 +65,7 @@ export default function PhilosophyPage() {
               width={668}
               height={841}
               priority
-              sizes="(max-width: 760px) 38vw, 400px"
+              sizes="(max-width: 857px) 180px, (min-width: 1429px) 300px, 21vw"
             />
           </div>
         </section>
