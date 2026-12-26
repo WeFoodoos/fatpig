@@ -8,9 +8,16 @@ type Faq = {
   answer: string
 }
 
-/** Single-open accordion for FAQ answers; the first item starts expanded. */
-export function FaqAccordion({ items }: { items: Faq[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
+/** Single-open accordion for FAQ answers; the first item starts expanded unless told otherwise. */
+export function FaqAccordion({
+  items,
+  initialOpenIndex = 0,
+}: {
+  items: Faq[]
+  /** Index of the answer expanded on first render; `null` starts with every answer closed. */
+  initialOpenIndex?: number | null
+}) {
+  const [openIndex, setOpenIndex] = useState<number | null>(initialOpenIndex)
   const baseId = useId()
 
   return (

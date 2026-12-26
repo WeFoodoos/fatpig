@@ -5,18 +5,12 @@ import { JsonLd } from '@/components/json-ld'
 import { Layout } from '@/components/layout'
 import { faqTopics, faqs } from '@/lib/content'
 import { buildPageMetadata } from '@/lib/metadata'
-import {
-  APPLY_HREF,
-  CONTACT_EMAIL,
-  CONTACT_HREF,
-  CONTENT_LAST_UPDATED,
-  CONTENT_LAST_UPDATED_LABEL,
-} from '@/lib/site'
+import { APPLY_HREF, CONTACT_EMAIL, CONTACT_HREF, CONTENT_LAST_UPDATED } from '@/lib/site'
 import { breadcrumbSchema, faqPageSchema, graphSchema, webPageSchema } from '@/lib/structured-data'
 
 const title = 'Pre-seed Funding FAQ for Early-Stage Founders | Fatpig Fund'
 const description =
-  'Answers on how much pre-seed funding Fatpig Fund offers, who can apply, what to prepare for a pitch, support beyond funding and how to apply.'
+  'Answers on how much pre-seed funding Fatpig Fund offers, who can apply, what to prepare for a pitch, application fees, confidentiality and how to apply.'
 
 export const metadata: Metadata = buildPageMetadata({
   title,
@@ -63,11 +57,6 @@ export default function FaqPage() {
               How much pre-seed funding you can raise, who can apply, what to put in your pitch and
               what happens after you apply.
             </p>
-            <p className="faq-hero-meta">
-              <strong>{faqs.length} answers</strong>
-              <span aria-hidden="true">·</span>
-              <span>Updated {CONTENT_LAST_UPDATED_LABEL}</span>
-            </p>
           </div>
           <div className="faq-hero-art">
             <Image
@@ -109,7 +98,7 @@ export default function FaqPage() {
                 <p>{topic.description}</p>
               </div>
               <div className="faq-group-items">
-                <FaqAccordion items={topic.items} />
+                <FaqAccordion items={topic.items} initialOpenIndex={null} />
               </div>
             </section>
           ))}

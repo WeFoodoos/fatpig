@@ -107,7 +107,8 @@ export const faqTopics = [
   {
     id: 'pitch',
     label: 'Pitch & support',
-    description: 'What to prepare before you apply and the help that follows funding.',
+    description:
+      'What to prepare before you apply, how your pitch is handled and the help that follows funding.',
   },
   {
     id: 'applying',
@@ -139,10 +140,34 @@ export const faqs: Faq[] = [
       'Early-stage founders in any sector can apply if they are building or growing a startup and raising pre-seed funding. Tell us who needs your product, what you’ve learned so far and what funding would help you achieve next.',
   },
   {
+    topic: 'funding',
+    question: 'Can solo founders apply?',
+    answer:
+      'Yes. You can apply as a solo founder — there’s no requirement to have co-founders. Tell us about yourself and anyone else working on the startup, and explain in your pitch how you plan to cover the work ahead.',
+  },
+  {
+    topic: 'funding',
+    question: 'Is company registration mandatory?',
+    answer:
+      'No. You don’t need a registered company to apply — early-stage founders can pitch the startup as it exists today. If your application moves forward, the amount and terms are set out in an investment agreement you sign before any funds are released.',
+  },
+  {
+    topic: 'funding',
+    question: 'Can idea-stage startups apply?',
+    answer:
+      'Yes. You can apply at the idea stage — you don’t need a finished product, customers or revenue to pitch. Start with the problem you know well, who needs your product and what you’ve learned from customer conversations so far, then explain what funding would help you build first.',
+  },
+  {
     topic: 'pitch',
     question: 'What should I prepare for my pitch?',
     answer:
       'Prepare a short pitch covering your team, your customer and your next milestone. Have a link to a demo or deck handy if you have one, and explain how much you’re raising and what it would pay for.',
+  },
+  {
+    topic: 'pitch',
+    question: 'How is my pitch deck kept confidential?',
+    answer:
+      'Only the people reviewing applications for Fatpig Fund see what you send, and we use it only to evaluate your pitch, follow up with you and keep records of our funding decisions. We don’t publish or sell your deck. Applications are submitted and stored through Google Forms, so please leave out anything you’re not comfortable sharing, such as trade secrets or sensitive personal details. Our Privacy Policy sets out how your information is handled.',
   },
   {
     topic: 'funding',
@@ -186,5 +211,29 @@ export const faqs: Faq[] = [
     question: 'Is the funding equity, debt or a grant?',
     answer:
       'We don’t publish fixed terms on this site. If we invite you to proceed, the amount, structure and terms are set out in an investment agreement that you sign before any funds are released.',
+  },
+  {
+    topic: 'funding',
+    question: 'How much equity does Fatpig Fund take?',
+    answer:
+      'We don’t publish a fixed equity percentage. If your application moves forward, the amount, structure and terms — including any equity — are agreed with you and set out in an investment agreement before any funds are released.',
+  },
+  {
+    topic: 'applying',
+    question: 'Is there an application fee?',
+    answer:
+      'No. Applying to Fatpig Fund is free. We don’t charge a fee to submit your pitch or to have it reviewed.',
+  },
+  {
+    topic: 'applying',
+    question: 'Can rejected founders reapply?',
+    answer:
+      'Yes. If we don’t move forward with your application, you’re welcome to apply again. When you do, tell us what has changed since your last pitch — a working prototype, new customer conversations or early sales help us see your progress.',
+  },
+  {
+    topic: 'applying',
+    question: 'How long does funding disbursement take?',
+    answer:
+      'We don’t promise a fixed disbursement date. If you’re selected, we first agree the amount and terms and sign the investment agreement; funds are released after that. We’ll share the expected timeline with you at that stage.',
   },
 ]
