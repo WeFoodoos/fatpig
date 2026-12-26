@@ -29,7 +29,7 @@ export function FaqSection() {
       </div>
       <div className="faq-col">
         <FaqAccordion items={homeFaqs} />
-        <Link className="faq-more" href="/faq">
+        <Link className="faq-more" href="/faq" data-cta="home_faq_more">
           Read all founder FAQs
           <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
         </Link>

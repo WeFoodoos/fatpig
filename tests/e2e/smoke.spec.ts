@@ -186,6 +186,44 @@ test.describe('Runtime health', () => {
   })
 })
 
+test.describe('Analytics', () => {
+  test('stays off and keeps the CSP tight without a measurement ID', async ({ page, request }) => {
+    test.skip(
+      Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID),
+      'Google Analytics is configured in this build',
+    )
+
+    const googleRequests: string[] = []
+    page.on('request', (req) => {
+      if (/googletagmanager|google-analytics/.test(req.url())) googleRequests.push(req.url())
+    })
+
+    await page.goto('/')
+    await page.locator('.faq-trigger').first().click()
+
+    // A CTA click with analytics disabled must not throw or queue anything.
+    await page.evaluate(() => {
+      const cta = document.querySelector<HTMLAnchorElement>('a[data-cta]')
+      if (!cta) throw new Error('expected a tracked CTA on the home page')
+      cta.removeAttribute('target')
+      cta.setAttribute('href', '#')
+      cta.click()
+    })
+
+    await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0)
+    const globals = await page.evaluate(() => ({
+      dataLayer: 'dataLayer' in window,
+      gtag: 'gtag' in window,
+    }))
+    expect(globals).toEqual({ dataLayer: false, gtag: false })
+    expect(googleRequests).toEqual([])
+
+    const csp = (await request.get('/')).headers()['content-security-policy']
+    expect(csp).not.toContain('googletagmanager')
+    expect(csp).not.toContain('google-analytics')
+  })
+})
+
 test.describe('404', () => {
   test('has its own metadata and is not indexed', async ({ page }) => {
     const response = await page.goto('/this-page-does-not-exist')

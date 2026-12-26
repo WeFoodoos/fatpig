@@ -12,7 +12,7 @@ import { breadcrumbSchema, graphSchema, webPageSchema } from '@/lib/structured-d
 
 const title = 'Privacy Policy | Fatpig Fund'
 const description =
-  'How Fatpig Fund handles founder information, Google Forms application responses, hosting logs, cookieless analytics and privacy requests.'
+  'How Fatpig Fund handles founder information, Google Forms application responses, hosting logs, analytics and privacy requests.'
 
 export const metadata: Metadata = buildPageMetadata({
   title,
@@ -52,7 +52,23 @@ export default function PrivacyPage() {
           Our hosting providers may process technical details such as your IP address, browser
           information and request times to deliver and secure the site. We count page views with
           cookieless analytics (Vercel Web Analytics) that does not set cookies, profile you or
-          follow you across other sites. We do not run advertising trackers.
+          follow you across other sites.
+        </p>
+        <p>
+          When we have configured a Google Analytics measurement ID, we also use Google Analytics 4
+          to understand which pages founders read and which funding links they open. It sets
+          first-party cookies named _ga and _ga_ID, and sends page views, link clicks, an
+          approximate location, device details and your IP address to Google. We use it only for
+          aggregate traffic reporting, not for advertising, and the site works the same when no
+          measurement ID is configured. You can block cookies in your browser or install Google’s{' '}
+          <a
+            href="https://tools.google.com/dlpage/gaoptout"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            opt-out browser add-on
+          </a>
+          .
         </p>
         <h2>When you apply</h2>
         <p>

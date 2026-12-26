@@ -58,10 +58,16 @@ export default function PhilosophyPage() {
               ₹25 lakh — and practical help with the work that follows.
             </p>
             <div className="philosophy-hero-actions">
-              <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
+              <a
+                className="cta"
+                href={APPLY_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="philosophy_hero_apply"
+              >
                 Apply for funding
               </a>
-              <Link className="guide-link" href="/faq">
+              <Link className="guide-link" href="/faq" data-cta="philosophy_hero_faq">
                 Read the FAQ
                 <ArrowRight size={17} strokeWidth={2.5} aria-hidden="true" />
               </Link>
@@ -124,14 +130,23 @@ export default function PhilosophyPage() {
             <h2 id="philosophy-cta-title">Tell us what you’re building.</h2>
             <p>
               Applications are open to early-stage founders in every sector. Questions? Email{' '}
-              <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
+              <a href={CONTACT_HREF} data-cta="philosophy_cta_email">
+                {CONTACT_EMAIL}
+              </a>
+              .
             </p>
           </div>
           <div className="philosophy-cta-actions">
-            <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
+            <a
+              className="cta"
+              href={APPLY_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="philosophy_cta_apply"
+            >
               Apply for funding
             </a>
-            <Link className="guide-link" href="/faq">
+            <Link className="guide-link" href="/faq" data-cta="philosophy_cta_faq">
               Read the FAQ
             </Link>
           </div>

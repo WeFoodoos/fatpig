@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { trackEvent } from '@/lib/analytics'
 import { FaqAnswer } from './faq-answer'
 
 type Faq = {
@@ -36,7 +37,10 @@ export function FaqAccordion({
                 id={triggerId}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => setOpenIndex(isOpen ? null : index)}
+                onClick={() => {
+                  setOpenIndex(isOpen ? null : index)
+                  if (!isOpen) trackEvent('faq_open', { question: faq.question })
+                }}
               >
                 <span>{faq.question}</span>
                 <span className="faq-icon" aria-hidden="true" />

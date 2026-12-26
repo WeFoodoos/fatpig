@@ -131,7 +131,13 @@ export function SiteHeader({ current }: { current?: HeaderSection }) {
               </Link>
             ))}
           </div>
-          <a className="cta" href={APPLY_HREF} target="_blank" rel="noopener noreferrer">
+          <a
+            className="cta"
+            href={APPLY_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="header_apply"
+          >
             Apply
           </a>
           <button
@@ -172,6 +178,7 @@ export function SiteHeader({ current }: { current?: HeaderSection }) {
                 href={APPLY_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cta="header_mobile_apply"
                 onClick={closeMenu}
               >
                 Apply

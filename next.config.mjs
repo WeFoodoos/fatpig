@@ -12,6 +12,25 @@ export default function nextConfig(phase) {
   // whereas NODE_ENV !== 'production' could leak 'unsafe-eval' into a production server.
   const isDev = phase === PHASE_DEVELOPMENT_SERVER
 
+  // Google Analytics 4 (src/lib/analytics.ts) loads gtag.js from googletagmanager.com and sends
+  // hits to *.google-analytics.com. Those origins are only allowed when a well-formed measurement
+  // ID is configured, so deployments without one keep the tighter policy. Keep this pattern in
+  // step with MEASUREMENT_ID_PATTERN in src/lib/analytics.ts.
+  const gaEnabled = /^G-[A-Z0-9]{4,}$/.test(
+    (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? '').trim(),
+  )
+  const gaScriptSource = gaEnabled ? ['https://www.googletagmanager.com'] : []
+  const gaBeaconSources = gaEnabled
+    ? ['https://*.google-analytics.com', 'https://*.googletagmanager.com']
+    : []
+  const gaConnectSources = gaEnabled
+    ? [
+        'https://*.google-analytics.com',
+        'https://*.analytics.google.com',
+        'https://*.googletagmanager.com',
+      ]
+    : []
+
   // Next.js streams hydration data through inline <script> tags, so script-src keeps
   // 'unsafe-inline'. Nonces would force every page to render dynamically per request.
   const contentSecurityPolicy = [
@@ -20,11 +39,17 @@ export default function nextConfig(phase) {
     "object-src 'none'",
     "frame-src 'none'",
     "manifest-src 'self'",
-    "img-src 'self' data:",
+    ['img-src', "'self'", 'data:', ...gaBeaconSources].join(' '),
     "style-src 'self' 'unsafe-inline'",
-    isDev ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self' 'unsafe-inline'",
+    [
+      'script-src',
+      "'self'",
+      "'unsafe-inline'",
+      ...(isDev ? ["'unsafe-eval'"] : []),
+      ...gaScriptSource,
+    ].join(' '),
     "font-src 'self'",
-    "connect-src 'self'",
+    ['connect-src', "'self'", ...gaConnectSources].join(' '),
     "frame-ancestors 'self'",
     "form-action 'self'",
   ].join('; ')
