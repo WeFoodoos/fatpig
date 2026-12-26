@@ -73,6 +73,11 @@ test.describe('FAQ page', () => {
     await expect(page.getByText('Is the funding equity, debt or a grant?')).toBeVisible()
     await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveCount(0)
 
+    await expect(page.locator('.faq-page .faq-hero-meta')).toHaveCount(0)
+    await expect(page.locator('.faq-trigger[aria-expanded="true"]')).toHaveCount(0)
+    await page.locator('.faq-trigger').first().click()
+    await expect(page.locator('.faq-trigger').first()).toHaveAttribute('aria-expanded', 'true')
+
     const graph = await readGraph(page)
     const faq = graph.find((node) => node['@type'] === 'FAQPage')
     const webPage = graph.find((node) => node['@type'] === 'WebPage')

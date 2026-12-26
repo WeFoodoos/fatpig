@@ -1303,20 +1303,6 @@ html {
   line-height: 1.45;
   letter-spacing: -0.015em;
 }
-.faq-hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: clamp(10px, 1.8svh, 16px);
-  font-size: 13px;
-  line-height: 1.4;
-  color: #49433f;
-}
-.faq-hero-meta strong {
-  font-weight: bold;
-  color: #191716;
-}
 .faq-hero-art {
   width: 100%;
   max-width: clamp(200px, min(26vw, calc(100svh - 380px)), 380px);
@@ -1484,9 +1470,6 @@ html {
     font-size: clamp(15px, 4.2vw, 17px);
     line-height: 1.48;
     max-width: 40ch;
-  }
-  .faq-hero-meta {
-    margin-top: 12px;
   }
 }
 @media (min-width: 641px) and (max-height: 620px) {
