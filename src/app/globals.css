@@ -1772,6 +1772,7 @@ html {
 }
 .philosophy-list h3 {
   margin-top: 8px;
+  text-wrap: balance;
 }
 .philosophy-list article + article {
   padding-top: clamp(22px, 2.2vw, 28px);
