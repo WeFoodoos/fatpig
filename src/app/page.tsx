@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
+import { AboutFund } from '@/components/home/about-fund'
 import { ApplySection } from '@/components/home/apply-section'
 import { FaqSection } from '@/components/home/faq-section'
 import { Hero } from '@/components/home/hero'
 import { Overview } from '@/components/home/overview'
-import { PitchGuide } from '@/components/home/pitch-guide'
 import { StatsBand } from '@/components/home/stats-band'
 import { SupportSection } from '@/components/home/support-section'
 import { JsonLd } from '@/components/json-ld'
@@ -44,8 +44,8 @@ export default function HomePage() {
         </div>
         <StatsBand />
         <Overview />
+        <AboutFund />
         <SupportSection />
-        <PitchGuide />
         <FaqSection />
         <ApplySection />
       </Layout>

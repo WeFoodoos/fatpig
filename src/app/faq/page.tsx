@@ -98,7 +98,7 @@ export default function FaqPage() {
                 <p>{topic.description}</p>
               </div>
               <div className="faq-group-items">
-                <FaqAccordion items={topic.items} initialOpenIndex={null} />
+                <FaqAccordion items={topic.items} />
               </div>
             </section>
           ))}

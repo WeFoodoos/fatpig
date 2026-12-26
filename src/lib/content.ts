@@ -1,6 +1,6 @@
 /**
- * All editable page copy in one place: stats, process steps, support services, pitch tips and
- * FAQs. Components render these arrays; they should never hard-code their own marketing copy.
+ * All editable page copy in one place: stats, process steps, support services, the fund section
+ * and FAQs. Components render these arrays; they should never hard-code their own marketing copy.
  */
 
 import { APPLICATION_FORM_URL } from './site'
@@ -48,21 +48,25 @@ export const supportServices = [
   },
 ]
 
-export const pitchTips = [
+export const fundIntro = {
+  kicker: 'About the fund',
+  title: 'Every sector. One fund.',
+  lead: 'Pre-seed funding of up to ₹25 lakh for early-stage founders, in any sector.',
+}
+
+export const fundFacts = [
   {
-    title: 'The problem you know well',
-    description:
-      'Start with one person who needs your product. What are they trying to do, and where does their current solution fall short?',
+    title: 'Sector agnostic',
+    description: 'Software, services, hardware or a shop on the street — we don’t pick industries.',
   },
   {
-    title: 'What you’ve learned so far',
+    title: 'Up to ₹25 lakh',
     description:
-      'Share a customer conversation, a prototype test or a first sale. Explain how it changed what you’re building and why your team can deliver it.',
+      'Pre-seed funding per selected startup; the amount and terms are set in the investment agreement.',
   },
   {
-    title: 'What funding would unlock',
-    description:
-      'Tell us how much you’re raising and what it would pay for. Pick a concrete milestone, like getting a working prototype into the hands of five customers.',
+    title: 'Early-stage founders',
+    description: 'Apply with an idea, a prototype or your first customers — solo or with a team.',
   },
 ]
 
@@ -188,7 +192,7 @@ export const faqs: Faq[] = [
     question: 'How do I apply for startup funding?',
     answer: APPLICATION_FORM_URL
       ? `Submit your pitch through our online application form: ${APPLICATION_FORM_URL}. We review every application and may reach out to discuss your plans or request more details.`
-      : 'Applications are open. Start with the pitch guide to prepare your team, your customer and your next milestone.',
+      : 'Applications are open. Read about the fund and who can apply, then prepare a short pitch covering your team, your customer and your next milestone.',
   },
   {
     topic: 'funding',

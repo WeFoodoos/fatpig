@@ -6,9 +6,10 @@
 
 import {
   faqs,
+  fundFacts,
+  fundIntro,
   philosophyBelief,
   philosophyPrinciples,
-  pitchTips,
   processSteps,
   stats,
   supportServices,
@@ -43,7 +44,7 @@ function applicationStatus() {
     return `Applications are accepted through Google Forms: ${APPLICATION_FORM_URL}`
   }
 
-  return 'Applications are open. Founders can use the pitch guide on the homepage to prepare a pitch covering their team, customer and next milestone.'
+  return 'Applications are open. Founders can read about the fund and its sectors on the homepage before applying.'
 }
 
 function faqBlock() {
@@ -108,7 +109,7 @@ export function buildLlmsFullTxt() {
   const services = supportServices
     .map((service) => `- **${service.title}:** ${service.description}`)
     .join('\n')
-  const tips = pitchTips.map((tip) => `- **${tip.title}:** ${tip.description}`).join('\n')
+  const facts = fundFacts.map((fact) => `- **${fact.title}:** ${fact.description}`).join('\n')
   const principles = philosophyPrinciples
     .map((principle) => `- **${principle.title}:** ${principle.description}`)
     .join('\n')
@@ -147,9 +148,11 @@ ${steps}
 
 ${services}
 
-## What to share in a pitch
+## About the fund and sectors
 
-${tips}
+${fundIntro.lead}
+
+${facts}
 
 ## Application status
 

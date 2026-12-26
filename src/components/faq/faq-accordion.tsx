@@ -8,10 +8,10 @@ type Faq = {
   answer: string
 }
 
-/** Single-open accordion for FAQ answers; the first item starts expanded unless told otherwise. */
+/** Single-open accordion for FAQ answers; every item starts closed unless told otherwise. */
 export function FaqAccordion({
   items,
-  initialOpenIndex = 0,
+  initialOpenIndex = null,
 }: {
   items: Faq[]
   /** Index of the answer expanded on first render; `null` starts with every answer closed. */

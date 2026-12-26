@@ -53,8 +53,11 @@ test.describe('Home', () => {
     const first = triggers.nth(0)
     const second = triggers.nth(1)
 
-    await expect(first).toHaveAttribute('aria-expanded', 'true')
+    await expect(first).toHaveAttribute('aria-expanded', 'false')
     await expect(second).toHaveAttribute('aria-expanded', 'false')
+
+    await first.click()
+    await expect(first).toHaveAttribute('aria-expanded', 'true')
 
     await second.click()
     await expect(second).toHaveAttribute('aria-expanded', 'true')

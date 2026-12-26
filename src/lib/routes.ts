@@ -27,7 +27,7 @@ export const siteRoutes: SiteRoute[] = [
     path: '/',
     name: 'Home',
     description:
-      'funding overview, eligibility, process, support, pitch guide and application status.',
+      'funding overview, eligibility, process, support, about the fund and sectors, application status.',
     lastModified: CONTENT_LAST_UPDATED,
     changeFrequency: 'monthly',
     priority: 1,
@@ -36,7 +36,7 @@ export const siteRoutes: SiteRoute[] = [
     images: [
       OG_IMAGE_PATH,
       '/images/support-pig.png',
-      '/images/pitch-pig.png',
+      '/images/fund-pig.png',
       '/images/faq-pig.png',
       '/images/cta-pig.png',
     ],
