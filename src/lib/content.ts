@@ -1,14 +1,14 @@
 /**
- * All editable page copy in one place: stats, process steps, support services, pitch tips and
- * FAQs. Components render these arrays; they should never hard-code their own marketing copy.
+ * All editable page copy in one place: stats, process steps, support services, the fund section
+ * and FAQs. Components render these arrays; they should never hard-code their own marketing copy.
  */
 
 import { APPLICATION_FORM_URL } from './site'
 
 export const stats = [
-  { value: '10+', label: 'Startups funded' },
-  { value: '300+', label: 'Applications received' },
-  { value: '48 Hours', label: 'Target response time' },
+  { value: '10+', label: 'Startups backed' },
+  { value: '300+', label: 'Founder applications' },
+  { value: '48h', label: 'Target first response' },
 ]
 
 export const processSteps = [
@@ -32,69 +32,69 @@ export const processSteps = [
 export const supportServices = [
   {
     title: 'Hiring',
-    description:
-      'Decide which role to fill first, write the job description and plan interviews around the skills you need.',
+    description: 'Pick the first role, write the description, plan interviews.',
   },
   {
     title: 'Operations',
-    description:
-      'Set up a weekly routine to track spending, assign responsibilities and spot delays before they affect customers.',
+    description: 'Set a weekly routine for spending, owners and delays.',
   },
   {
     title: 'Compliance',
-    description:
-      'Organise business records and build a calendar of filing deadlines with a clear owner for each task.',
+    description: 'Keep records in order and filing deadlines on a calendar.',
   },
   {
     title: 'Legal support',
-    description:
-      'Prepare for conversations with a lawyer by gathering documents and identifying questions about founder agreements, contracts and ownership.',
+    description: 'Gather documents and questions before you meet a lawyer.',
   },
 ]
 
-export const pitchTips = [
+export const fundIntro = {
+  kicker: 'About the fund',
+  title: 'Every sector. One fund.',
+  lead: 'Pre-seed funding up to ₹25 lakh, any sector.',
+}
+
+export const fundFacts = [
   {
-    title: 'The problem you know well',
-    description:
-      'Start with one person who needs your product. What are they trying to do, and where does their current solution fall short?',
+    title: 'Sector agnostic',
+    description: 'Software, services, hardware, retail — all welcome.',
   },
   {
-    title: 'What you’ve learned so far',
-    description:
-      'Share a customer conversation, a prototype test or a first sale. Explain how it changed what you’re building and why your team can deliver it.',
+    title: 'Up to ₹25 lakh',
+    description: 'Pre-seed funding per startup. Terms in the agreement.',
   },
   {
-    title: 'What funding would unlock',
-    description:
-      'Tell us how much you’re raising and what it would pay for. Pick a concrete milestone, like getting a working prototype into the hands of five customers.',
+    title: 'Early-stage founders',
+    description: 'An idea, prototype or first customers — solo or a team.',
   },
 ]
 
 export const philosophyBelief = {
   statement: 'A plain pitch from a real founder beats a polished deck with no customers in it.',
-  body: 'We are a pre-seed fund, not a pitch competition. We read every application to understand who your customer is, what you have learned and what you plan to build next.',
+  label: 'How we read an application',
+  body: 'We are a pre-seed fund, not a pitch competition. Every application is read to understand who your customer is, what you have learned and what you plan to build next.',
 }
 
 export const philosophyPrinciples = [
   {
     title: 'The founder, not the buzzwords',
     description:
-      'We back early-stage founders in every sector. What we look for is simple: a team that knows who needs its product and what it has learned from them.',
+      'We back early-stage founders in every sector. What matters is a team that knows who needs its product and what it has learned from them.',
   },
   {
     title: 'Plain pitches win',
     description:
-      'A short pitch covering your team, your customer and your next milestone tells us more than a long deck. Write it the way you would explain it to a friend.',
+      'A short pitch on your team, your customer and your next milestone tells us more than a long deck.',
   },
   {
     title: 'Money and the work around it',
     description:
-      'Alongside pre-seed funding of up to ₹25 lakh, we help with hiring, operations, compliance and legal support — the everyday work that turns a plan into a company.',
+      'Alongside up to ₹25 lakh in pre-seed funding, we help with hiring, operations, compliance and legal support — the work that turns a plan into a company.',
   },
   {
     title: 'No promises we cannot sign',
     description:
-      'An application starts a conversation. It does not guarantee funding, a meeting or a response. We aim to reply within 48 hours, and if we proceed, the amount and terms are set out in an investment agreement you sign before any funds are released.',
+      'An application is not a promise of funding, a meeting or a reply. We aim to answer within 48 hours, and if we proceed, the amount and terms are set out in an investment agreement you sign before any funds are released.',
   },
 ]
 
@@ -192,7 +192,7 @@ export const faqs: Faq[] = [
     question: 'How do I apply for startup funding?',
     answer: APPLICATION_FORM_URL
       ? `Submit your pitch through our online application form: ${APPLICATION_FORM_URL}. We review every application and may reach out to discuss your plans or request more details.`
-      : 'Applications are open. Start with the pitch guide to prepare your team, your customer and your next milestone.',
+      : 'Applications are open. Read about the fund and who can apply, then prepare a short pitch covering your team, your customer and your next milestone.',
   },
   {
     topic: 'funding',

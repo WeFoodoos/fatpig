@@ -65,7 +65,7 @@ export default function FaqPage() {
               width={852}
               height={898}
               priority
-              sizes="(max-width: 640px) 38vw, 380px"
+              sizes="(max-width: 857px) 180px, (min-width: 1429px) 300px, 21vw"
             />
           </div>
         </div>
@@ -98,7 +98,7 @@ export default function FaqPage() {
                 <p>{topic.description}</p>
               </div>
               <div className="faq-group-items">
-                <FaqAccordion items={topic.items} initialOpenIndex={null} />
+                <FaqAccordion items={topic.items} />
               </div>
             </section>
           ))}

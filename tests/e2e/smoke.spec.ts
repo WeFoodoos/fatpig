@@ -36,7 +36,7 @@ test.describe('Home', () => {
     await page.goto('/')
     const stats = page.locator('.stats')
     await stats.scrollIntoViewIfNeeded()
-    await expect(page.locator('.stats strong')).toContainText(['10+', '300+', '48 Hours'])
+    await expect(page.locator('.stats strong')).toContainText(['10+', '300+', '48h'])
   })
 
   test('eligibility card links through to the FAQ page', async ({ page }) => {
@@ -53,8 +53,11 @@ test.describe('Home', () => {
     const first = triggers.nth(0)
     const second = triggers.nth(1)
 
-    await expect(first).toHaveAttribute('aria-expanded', 'true')
+    await expect(first).toHaveAttribute('aria-expanded', 'false')
     await expect(second).toHaveAttribute('aria-expanded', 'false')
+
+    await first.click()
+    await expect(first).toHaveAttribute('aria-expanded', 'true')
 
     await second.click()
     await expect(second).toHaveAttribute('aria-expanded', 'true')

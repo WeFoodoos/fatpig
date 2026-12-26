@@ -77,7 +77,7 @@ src/
 │   │   ├── logo-mark.tsx        Inline brand SVG (pig head)
 │   │   ├── scroll-reveal.tsx    Reveal-on-scroll observer
 │   │   └── index.ts             Barrel: `import { Layout } from '@/components/layout'`
-│   ├── home/                    Homepage sections (hero, stats, overview, support, pitch, FAQ, apply)
+│   ├── home/                    Homepage sections (hero, stats, overview, support, fund, FAQ, apply)
 │   ├── faq/                     Accordion and answer renderer
 │   ├── scroll-manager.tsx       Same-page link handling (mounted in the root layout)
 │   ├── click-flow.tsx           Click ripple + navigation bar
@@ -109,7 +109,7 @@ src/
   the skip link and mounts the scroll-reveal observer. Pass `current="faq"` to mark the active nav
   item and `mainClassName` for the narrower page columns (`legal`, `faq-page`).
 - **Copy.** Marketing copy lives in `src/lib/content.ts` (stats, process steps, support services,
-  pitch tips, FAQ topics and questions) and brand/contact constants in `src/lib/site.ts`.
+  the fund section, FAQ topics and questions) and brand/contact constants in `src/lib/site.ts`.
   Components render these arrays rather than hard-coding text.
 - **Routes and SEO.** `src/lib/routes.ts` is the single registry of public pages. `sitemap.ts`,
   `robots.ts`, the WebSite JSON-LD navigation and both llms files are generated from it, so adding
@@ -132,7 +132,7 @@ jump chip.
 
 **Change the application form.** Update `APPLICATION_FORM_URL` in `src/lib/site.ts`. Every CTA
 (`APPLY_HREF`), the closing section and the llms files read from it; setting it to `''` falls back
-to the on-page pitch guide.
+to the founder FAQ.
 
 **Add a page.** Create `src/app/<route>/page.tsx`, wrap the content in `<Layout>`, export
 `metadata` from `buildPageMetadata()`, render a JSON-LD graph, and register the route in

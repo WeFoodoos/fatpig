@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { CountUp } from '@/components/count-up'
 import { stats } from '@/lib/content'
 
@@ -6,14 +7,19 @@ export function StatsBand() {
   return (
     <div className="band">
       <section className="stats" aria-label="Fatpig Fund in numbers" data-reveal>
-        {stats.map((stat, index) => (
-          <div key={stat.label}>
-            <strong>
-              <CountUp value={stat.value} delay={index * 140} />
-            </strong>
-            {stat.label}
-          </div>
-        ))}
+        <div className="stats-row">
+          {stats.map((stat, index) => (
+            <Fragment key={stat.label}>
+              {index > 0 && <span className="stats-rule" aria-hidden="true" />}
+              <div className="stat">
+                <strong>
+                  <CountUp value={stat.value} delay={index * 140} />
+                </strong>
+                <span className="stat-label">{stat.label}</span>
+              </div>
+            </Fragment>
+          ))}
+        </div>
       </section>
     </div>
   )

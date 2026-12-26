@@ -1,7 +1,14 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Eye } from 'lucide-react'
+import {
+  ArrowRight,
+  Eye,
+  FileSignature,
+  HandCoins,
+  MessageSquareText,
+  UserRound,
+} from 'lucide-react'
 import { JsonLd } from '@/components/json-ld'
 import { Layout } from '@/components/layout'
 import { philosophyBelief, philosophyPrinciples } from '@/lib/content'
@@ -35,6 +42,8 @@ const philosophyJsonLd = graphSchema([
   ]),
 ])
 
+const principleIcons = [UserRound, MessageSquareText, HandCoins, FileSignature]
+
 export default function PhilosophyPage() {
   return (
     <>
@@ -65,7 +74,7 @@ export default function PhilosophyPage() {
               width={668}
               height={841}
               priority
-              sizes="(max-width: 760px) 38vw, 400px"
+              sizes="(max-width: 857px) 180px, (min-width: 1429px) 300px, 21vw"
             />
           </div>
         </section>
@@ -75,9 +84,12 @@ export default function PhilosophyPage() {
             <p className="philosophy-kicker">What we believe</p>
             <h2 id="philosophy-statement-title">{philosophyBelief.statement}</h2>
             <div className="philosophy-statement-aside">
-              <span className="philosophy-statement-icon" aria-hidden="true">
-                <Eye size={20} strokeWidth={2.5} aria-hidden="true" />
-              </span>
+              <div className="philosophy-statement-label">
+                <span className="philosophy-statement-icon" aria-hidden="true">
+                  <Eye size={20} strokeWidth={2.5} aria-hidden="true" />
+                </span>
+                {philosophyBelief.label}
+              </div>
               <p>{philosophyBelief.body}</p>
             </div>
           </section>
@@ -86,16 +98,24 @@ export default function PhilosophyPage() {
         <section className="philosophy-principles" aria-labelledby="philosophy-principles-title">
           <div className="philosophy-principles-head">
             <p className="philosophy-kicker">Principles</p>
-            <h2 id="philosophy-principles-title">How that shapes our work</h2>
-            <p>Four beliefs guide how we read pitches and what happens after funding.</p>
+            <h2 id="philosophy-principles-title">Four rules we work by</h2>
+            <p>How that belief shapes the way we read pitches and support founders.</p>
           </div>
           <div className="philosophy-list">
-            {philosophyPrinciples.map((principle) => (
-              <article key={principle.title}>
-                <h3>{principle.title}</h3>
-                <p>{principle.description}</p>
-              </article>
-            ))}
+            {philosophyPrinciples.map((principle, index) => {
+              const Icon = principleIcons[index] ?? UserRound
+              return (
+                <article key={principle.title}>
+                  <span className="philosophy-list-icon" aria-hidden="true">
+                    <Icon size={20} strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3>{principle.title}</h3>
+                    <p>{principle.description}</p>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </section>
 
@@ -103,7 +123,7 @@ export default function PhilosophyPage() {
           <div>
             <h2 id="philosophy-cta-title">Tell us what you’re building.</h2>
             <p>
-              Applications are open to early-stage founders in every sector. Questions can go to{' '}
+              Applications are open to early-stage founders in every sector. Questions? Email{' '}
               <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
             </p>
           </div>

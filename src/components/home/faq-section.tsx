@@ -14,8 +14,8 @@ export function FaqSection() {
       <div className="row-intro">
         <h2 id="faq-title">Founder FAQ</h2>
         <p className="faq-intro">
-          Quick answers on pre-seed funding: how much you can raise, who can apply, what to pitch
-          and what happens after you apply.
+          Quick answers on pre-seed funding: how much you can raise, who can apply and what happens
+          next.
         </p>
         <div className="section-art faq-art">
           <Image
@@ -23,7 +23,7 @@ export function FaqSection() {
             alt="Fatpig mascot sitting on a cloud with a magnifying glass and question bubbles"
             width={769}
             height={820}
-            sizes="(max-width: 760px) 46vw, 315px"
+            sizes="(max-width: 857px) 180px, (min-width: 1429px) 300px, 21vw"
           />
         </div>
       </div>

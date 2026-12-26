@@ -5,7 +5,7 @@ import { APPLICATION_FORM_URL } from '@/lib/site'
 
 /**
  * Closing CTA band. Links to the application form when `APPLICATION_FORM_URL` is set, and falls
- * back to the on-page pitch guide when it is empty.
+ * back to the founder FAQ when it is empty.
  */
 export function ApplySection() {
   const hasForm = Boolean(APPLICATION_FORM_URL)
@@ -18,7 +18,7 @@ export function ApplySection() {
           <p className="end-lead">
             {hasForm
               ? 'Tell us about your team, your customer and what you’re raising. Share who needs your product, what you’ve learned and what funding would unlock.'
-              : 'Applications are open. Use the pitch guide to shape who needs your product, what you’ve learned and what funding would unlock.'}
+              : 'Applications are open. Read the FAQ to see who can apply, what we fund and how the process works.'}
           </p>
           {hasForm ? (
             <a
@@ -31,15 +31,15 @@ export function ApplySection() {
               <ArrowUpRight size={18} strokeWidth={2.5} aria-hidden="true" />
             </a>
           ) : (
-            <Link className="cta end-cta" href="#pitch">
-              Pitch Now
+            <Link className="cta end-cta" href="/faq">
+              Read the FAQ
               <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
             </Link>
           )}
           <p className="end-legal">
             Read our <Link href="/terms">Terms</Link> and{' '}
-            <Link href="/privacy">Privacy Policy</Link> before applying. We only use your details to
-            review your pitch and follow up.
+            <Link href="/privacy">Privacy Policy</Link>. We only use your details to review your
+            pitch.
           </p>
         </div>
         <div className="end-art">
@@ -48,7 +48,7 @@ export function ApplySection() {
             alt="A pink pig in aviator goggles and a scarf holding a paper airplane while standing on a cloud"
             width={869}
             height={801}
-            sizes="(max-width: 760px) 88vw, 420px"
+            sizes="(max-width: 857px) 180px, (min-width: 1429px) 300px, 21vw"
           />
         </div>
       </section>

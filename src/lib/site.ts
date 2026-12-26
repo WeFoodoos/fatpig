@@ -23,7 +23,7 @@ export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`
 /**
  * Google Form linked from the "Apply" calls to action. Typed as `string` rather than a literal so
  * the empty-string checks in `APPLY_HREF`, `apply-section.tsx`, `content.ts` and `llms.ts` stay
- * meaningful: set it to '' to point every CTA at the on-page pitch guide instead.
+ * meaningful: set it to '' to send every CTA to the FAQ instead.
  */
 export const APPLICATION_FORM_URL: string = 'https://forms.gle/QwZy4QU1fZTsfV6e9'
 
