@@ -99,6 +99,28 @@ test.describe('FAQ page', () => {
     await expect(target).toHaveAttribute('tabindex', '-1')
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(50)
   })
+
+  test('keeps the group heading sticky beside its questions until the section ends', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 720 })
+    await page.goto('/faq')
+
+    const head = page.locator('#funding .faq-group-head')
+
+    // Deep inside the funding group the heading is pinned below the sticky header.
+    await page.locator('#funding .faq-trigger').nth(6).scrollIntoViewIfNeeded()
+    const stuckTop = await head.evaluate((el) => el.getBoundingClientRect().top)
+    expect(stuckTop).toBeGreaterThan(60)
+    expect(stuckTop).toBeLessThan(180)
+
+    // Once the last question has scrolled past, the heading leaves with its section.
+    await page.locator('.faq-page-cta').scrollIntoViewIfNeeded()
+    await expect.poll(() => head.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(0)
+
+    await page.setViewportSize({ width: 390, height: 780 })
+    expect(await head.evaluate((el) => getComputedStyle(el).position)).toBe('static')
+  })
 })
 
 test.describe('Our Philosophy page', () => {

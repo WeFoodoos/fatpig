@@ -1371,7 +1371,7 @@ html {
 .faq-group {
   display: grid;
   grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(24px, 4.5vw, 64px);
   width: 100%;
   margin: 0;
@@ -1393,6 +1393,14 @@ html {
 }
 .faq-group-items {
   min-width: 0;
+}
+/* On two-column layouts the group heading stays beside its questions until the section ends.
+   The top offset matches `scroll-padding-top`, so it clears the sticky header when it returns. */
+@media (min-width: 861px) {
+  .faq-group-head {
+    position: sticky;
+    top: calc(clamp(64px, 11svh, 90px) + 28px);
+  }
 }
 .faq-page a:focus-visible {
   outline-color: #191716;
